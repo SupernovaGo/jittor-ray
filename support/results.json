@@ -740,6 +740,14 @@
       "raw_sha256": "ea518a97e0d12b84b4557a4068e1033c75e269b2615d719abd5ae8a86da89608"
     }
   ],
+  "l1_baseline": {
+    "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+    "core_commit": "e05f8d44e83587449fd4287a0c171065f17fdcab",
+    "base_commit": "f9a958c077d437aca43c29d9a4947fb09211c4bf",
+    "sha256": "cf0e82ac03ad34b3462e877371c8e4ed848aa969c3a56875e2b6344986b994cc",
+    "upstream_merge": "307663f936ac0fbaad7082e2b486276901fd4a87",
+    "source_tree": "9b5f2c68c2b82559bc308d1e902fbe1c68bc2e2c"
+  },
   "comparison": {
     "status": "passed",
     "device": "cpu",

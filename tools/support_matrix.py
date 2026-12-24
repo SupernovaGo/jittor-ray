@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 import re
+
+import l1_baseline
 from runtime import ROOT, verify_sources, measurement_hashes, payload_digest
 
 
@@ -128,9 +130,19 @@ def render(config,results,en):
     validate(results,config);items=tasks(config);suffix='.en' if en else '';states={'unverified':'Unverified' if en else '未验证','partial':'Partially verified' if en else '部分验证','blocked':'Blocked' if en else '阻塞'}
     support=[('# Function and device support' if en else '# 功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',('Click a device status for tested configurations and results. Ordered by recommended implementation priority; complete the tasks above first.' if en else '点击芯片状态查看已测配置与结果。按建议实施优先级排序，优先完成上方任务。'),'',(f'[Testing](testing{suffix}.md) · [Validation](validation{suffix}.md) · [Official examples](upstream-guide{suffix}.md)' if en else '[测试验收](testing.md) · [验证记录](validation.md) · [官方示例](upstream-guide.md)'),'',('| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |' if en else '| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |'),'|---|---|---|---|---|']
     validation=[('# Validation records' if en else '# 验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',('Ordered by recommended implementation priority; complete the tasks above first.' if en else '按建议实施优先级排序，优先完成上方任务。'),'',(f'[Support](support{suffix}.md) · [Acceptance criteria](testing{suffix}.md#acceptance-criteria)' if en else '[功能支持](support.md) · [验收标准](testing.md#acceptance-criteria)'),'']
+    table = {}
+    meta = results.get('l1_baseline')
+    if meta:
+        table = l1_baseline.load(meta, config, items[1:])
+        legend = l1_baseline.legend(meta, config, en)
+        support[4:4] = [l1_baseline.summary(table, en), '', legend, '']
+        validation += [legend, '']
     for task in items:
         cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
-        title=task['en' if en else 'zh'];url=f'testing{suffix}.md' if task['url']=='testing' else task['url'];support.append('| ['+title+']('+url+') | '+' | '.join('['+states[state(task,d,results)]+'](validation'+suffix+'.md#'+task['id']+')' for d in ['CPU','CUDA','ROCm','Ascend'])+' |')
+        title = task['en' if en else 'zh']
+        url = f'testing{suffix}.md' if task['url'] == 'testing' else task['url']
+        cells = table.get(task['id'], {})
+        links = []
         validation += ['<a id="'+task['id']+'"></a>','',f'## {title}','',('| Device | Selected scope | Result | Evidence | Not covered |' if en else '| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |'),'|---|---|---|---|---|']
         for d in ['CPU','CUDA','ROCm','Ascend']:
             status=state(task,d,results);scope='—';evidence='—';uncovered='Other configurations' if en else '其他配置'
@@ -162,7 +174,21 @@ def render(config,results,en):
                          f'单卡 {single} 项、双卡 {dual} 项')
                 evidence = ('Pinned Jittor · ' if en else '锁定版 Jittor · ') + cuda_evidence.counts(pinned, en)
                 uncovered = 'Other configurations' if en else '其他配置'
-            validation.append(f'| {d} | {scope} | {states[status]} | {evidence} | {uncovered} |')
+            label = states[status]
+            trial = l1_baseline.device_result(cells, d, meta['core_commit'], en) if cells else None
+            if trial:
+                trial_label, trial_scope, trial_evidence = trial
+                if status == 'unverified':
+                    label, scope, evidence = trial
+                    uncovered = 'Pinned build and other configurations' if en else '锁定版及其他配置'
+                else:
+                    pin_label = 'Pinned ' if en else '锁定版'
+                    label = f'{pin_label}{label}<br>{trial_label}'
+                    scope += '<br>' + trial_scope
+                    evidence += '<br>' + trial_evidence
+            links.append(f"[{label}](validation{suffix}.md#{task['id']})")
+            validation.append(f'| {d} | {scope} | {label} | {evidence} | {uncovered} |')
+        support.append(f'| [{title}]({url}) | ' + ' | '.join(links) + ' |')
         if task['id']=='unit-tests':
             validation += ['',('Selected CPU nodes: ' if en else 'CPU 选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
             if 'cuda_units' in results:
@@ -191,7 +217,13 @@ def render(config,results,en):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--update',action='store_true');a=p.parse_args();config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text())
     for en in [False,True]:
-        for kind,text in zip(['support','validation'],render(config,results,en)):
+        pages = dict(zip(['support','validation'],render(config,results,en)))
+        if 'l1_baseline' in results:
+            examples = tasks(config)[1:]
+            meta = results['l1_baseline']
+            table = l1_baseline.load(meta, config, examples)
+            pages['l1-baseline'] = l1_baseline.render(meta, table, examples, en)
+        for kind,text in pages.items():
             path=ROOT/('docs/'+kind+('.en' if en else '')+'.md')
             if a.update:path.write_bytes(text.encode('utf-8'))
             elif not path.exists() or path.read_text(encoding='utf-8')!=text:raise ValueError('Generated document is stale: '+str(path))
