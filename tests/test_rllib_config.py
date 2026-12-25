@@ -8,7 +8,18 @@ import pytest
 from tools.rllib_config import torch_model_config
 
 
-@pytest.mark.parametrize("key", ["fcnet_activation", "head_fcnet_activation", "conv_activation"])
+@pytest.mark.parametrize(
+    "key",
+    [
+        "fcnet_activation",
+        "head_fcnet_activation",
+        "conv_activation",
+        "hidden_layer_activation",
+        "feature_net_activation",
+        "inverse_net_activation",
+        "forward_net_activation",
+    ],
+)
 @pytest.mark.parametrize("name, expected", [("relu", "ReLU"), ("elu", "ELU"), ("silu", "SiLU")])
 def test_explicit_activation_classes(key, name, expected):
     source = {key: name, "custom_name": name, "head_fcnet_hiddens": [64, 64]}

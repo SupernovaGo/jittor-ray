@@ -1130,5 +1130,759 @@
         "oracle": "1a9aa0bb59cd449ddd44c880a9d7d4ef3df63584485ec2a2711bb4fb5e5782cc"
       }
     }
+  },
+  "l1_retests": {
+    "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+    "core_commit": "2f78cfaa593c7d59a8bd4f055f0a7369fdef71ed",
+    "runs": [
+      {
+        "task_id": "task-5bd94c415348",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "1f21967df3e2762255d29d5a5cf8aed05a8402d02ac35699724913588bfa3008"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "c95078b863f013e71686689a5e4de4a78a4a96eea2f8bc919ee21e465a7db8a8"
+          }
+        }
+      },
+      {
+        "task_id": "task-5bd94c415348",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "8b8ceebc85be5b86beb4aee36b231af8636902c2a219f50b63694781799816d7"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "5973f4cf1a52dc3634aa2e727bc41eab3b940ed6bd73fac7ef4cde323dba4d49"
+          }
+        }
+      },
+      {
+        "task_id": "task-2c4f93f7e272",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "fcc5ab84b97802e7cffd2905c836ec1eab0812a259426d4ca55248f4e771baa0"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "30d6bed53a02f8071f344c18b3f1f36e378a7c669a4d12df15ae08e64f2ae70f"
+          }
+        }
+      },
+      {
+        "task_id": "task-2c4f93f7e272",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "3fff2e14bdb2c140031e2b89cde780110a00a01b9c67af645abec16e9428b19b"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "dbbd368a560870b3b5a5e2f862a426e262f6f3664590cd315b7b0f62f7700d0c"
+          }
+        }
+      },
+      {
+        "task_id": "task-985bb70c8b7a",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "tiny_bert",
+        "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "844a53f970b4f3a46b8c69ca8172dca198e0efada64b1e4993514eba6710a0f0"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "8b8334fce2358d2a866cfa5a5de50fb380ad98162209bad3e6345c96d147c31e"
+          }
+        }
+      },
+      {
+        "task_id": "task-985bb70c8b7a",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "tiny_bert",
+        "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "7733f2bcb5c765aa048e30975c63b8456719851ed8f95b07eef0e5a2f8dffaa8"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "9e5c9ce6f516bae06a8f6361504160029fdf321907ef13ba4ed6f4cff2921c80"
+          }
+        }
+      },
+      {
+        "task_id": "task-acf30101121c",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "tiny_gpt2",
+        "source_sha256": "1f678efae5410c4ec79ee6ebf74072b174360d708bcf0ba2cd53a8537064cc41",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "14fa329c08c88b92dafef06dd310bcb790a0f7797666cda22b50aaed58a8c29a"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "fa4d4cf3f8a9fb6ad1169ec852dff5917d856dd0817191c621b6bf82274ec183"
+          }
+        }
+      },
+      {
+        "task_id": "task-acf30101121c",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "tiny_gpt2",
+        "source_sha256": "1f678efae5410c4ec79ee6ebf74072b174360d708bcf0ba2cd53a8537064cc41",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "f65809b973951472437fe18a32967c9faa3b0fe9937fc63fce9f6043f0725452"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "a51731712d854d69dc66ba23108bdfa9285fa7ef4085f45972cee5b65f233855"
+          }
+        }
+      },
+      {
+        "task_id": "task-714564f3dc09",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "offline_detection",
+        "source_sha256": "45b4769cd99d051cacb347cd265280b255cc4bac59280c891224df07428a8304",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "12a022cdf8008f90ca87dbc1e4fe32ea41502b21a99abc937a69ed336817e398"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "15b21d0c3feb05ce72fe540ccab99b20af0071dc7adb74a814ca5dc1b949d361"
+          }
+        }
+      },
+      {
+        "task_id": "task-714564f3dc09",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "offline_detection",
+        "source_sha256": "45b4769cd99d051cacb347cd265280b255cc4bac59280c891224df07428a8304",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "75ee899758bbcd265d45c65c867e0efdd74781eb8ac3ee1aa93770737cf318b8"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "101596a8d5ba4e036c65257f550ee2359a9449e820a0b48acaa5dd108091dfa6"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a331d320704",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "tiny_distilbert",
+        "source_sha256": "cf82a839b20af727eb079aeda150bbd91e69714ad63da747daa88e7d65e05822",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "7d5385d311fb00973709b7df95296ca222d1b8d52dbded88b5d05e9370d0c867"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "2eb2582f8c4c3cd55c562360394a55febf50130bc54883ca7ab45105df718fde"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a331d320704",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "tiny_distilbert",
+        "source_sha256": "cf82a839b20af727eb079aeda150bbd91e69714ad63da747daa88e7d65e05822",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "5a21a7ff8d1e3f953c0484642097f1049ae5e20757461779b3bc24774adef283"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "d4069f9e560664c48717d9b9d4461f43d647542e07f58e4eca5432ae736d83f2"
+          }
+        }
+      },
+      {
+        "task_id": "task-a924e3d86df8",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "8f9b163e6df30928765323b2d809709cf481fdbc5f869fe77ac99be35817afaf",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "46e03e401c70caa6f520c65b0cfb6279c4f60a0b1aa35420d06f034cf5f63279"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "9b75426ee5cff61934f2c05e5e3d7fbaef8899cfd3515831bd488b7763c87300"
+          }
+        }
+      },
+      {
+        "task_id": "task-f3a70e69fddc",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "dc16f87c1c08209be691cd00fd885e53b9b83f740ad9229da1943e31bd33126d",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "da7dbf84ee01bef32bcbf711c361643b6e1bac8cb93aff51508e255f462dea31"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "228afb89e416cbf834bbc242216a523c19f6b23751d978bc707c4fad796a87a4"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a8692e0bc24",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "c6afa07fdfc1cbdc2b2f2cc5c6f8dad9ffc5a3525f92adf07a3e8107c7822dda"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "bed537d53983354f0d2a03a007aac3ec72e41aff688785902aa7e2cff9e17a5e"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a8692e0bc24",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "622284f9b3c53b83d7d0a769737443437416f47143db56eba22662c126278006"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "c5d2356a6c39b9ad64de2d842b26a2c808360dfa0bf021c0c1ad61c3f13cc403"
+          }
+        }
+      },
+      {
+        "task_id": "task-42257cdb709f",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "db25d1512c13a74b89e67bd12c3243ec76d936fde1e68caa4383fa3c79c21443"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "f437ccb868758ca3f3ae938249e41a813094504b3d5d4934289ccfe44c918709"
+          }
+        }
+      },
+      {
+        "task_id": "task-4acc5348affb",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "3a6be50d3546e70dbd1dd1a62b3b86a35328813e568016be198ab60fc6a94b47"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "ddd77d5ab75cb3fafab3b0837e325504cde91f789311b464205bb10790f51634"
+          }
+        }
+      },
+      {
+        "task_id": "task-4acc5348affb",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "8512003a29573b2922742287510c09e8b611d106848e69bf0b64c0d42d9022d0"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "1698623b231aae7269617ecf2721f1372afb8f443125ec19d282d3a63425f858"
+          }
+        }
+      },
+      {
+        "task_id": "task-dc308a3b7848",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "7aec72b443b930682f77a90a4b11254cb0f8edee246a43510af9dc67959192d5"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "9388b645316c65096a0e2ed87255f28df7084da68348c0c87295a91852916dc1"
+          }
+        }
+      },
+      {
+        "task_id": "task-dc308a3b7848",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "5b78366e230ea320ca91449bafd6a6c9952d1832a8fcede83712bf2325a61180"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "ac09aa035edd4a69a96b2106bf360183fa0d46421ea6399cfb1192ef8035304f"
+          }
+        }
+      },
+      {
+        "task_id": "task-3841760fff69",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "f1ea6f926eeaf274f82f613cb1dbe3c4107456f2308d4007453a8cd98fb948bb"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "1fabd4dc266e10d952be6d586d2859413c4d8b12bb80194840b552743aa03cf3"
+          }
+        }
+      },
+      {
+        "task_id": "task-3841760fff69",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "98af2102050d6714fe44d4f4aa76a4241f12a075efb33bace8036659c4054ea0"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "d666d2bab8e6d1cfe63a7f4cc052f0224dbb87a5daf5ec18efb9fecc4be2a7c8"
+          }
+        }
+      },
+      {
+        "task_id": "task-b736c79bfa12",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "1a93b78573a1e6a008b84af2ea621c1ea51373449ab29887c5ed1e3614e417f5"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "4beafedae740dd249859bd0352c71d4a8d47eaca3b1de00f36702f0cbbd8322f"
+          }
+        }
+      },
+      {
+        "task_id": "task-b736c79bfa12",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "21bb903667eefb4c972ac348fd9a580cdbf784d5ea1ca8a5e92f34af37e38e1f"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "7a4214a9c140c9b429eb069a0f41a07ca718beddd67325d0178785c2ab951ef1"
+          }
+        }
+      },
+      {
+        "task_id": "task-e4f17d8f4722",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "0dd063eab61e20921b1401a557efa5e585fb41dcf8f6b41569d0ad7232812997",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "92a284633d5adfa9227a6eca13e2f81789891d114dda53df8df6e44feab39def"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "d49b5d1cbc0120cc48319c09ca86a49ab96624023ea5798d9373906a10a2eee0"
+          }
+        }
+      },
+      {
+        "task_id": "task-70417023bb7c",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "591414a35acb0fc4ec45699341aa1a1411a032fad8e5dbac42bc7c24c8b286ad"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "c4452b000de6fbbc32af6a9c0ba163a235ec8e24049651a0dd584de7acf827db"
+          }
+        }
+      },
+      {
+        "task_id": "task-ebf3b19687c6",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "2375acac0c4b1392297d728be43ffd9b9c17759bab9a544e046c9f93bf82f8bc"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "ceff4123446ee4f499eb516b1fd5e2c6ac84606862f810cbe81532109fa86cf8"
+          }
+        }
+      },
+      {
+        "task_id": "task-c511febc74e3",
+        "device": "cpu",
+        "job": "304831",
+        "mode": "representative",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "ee00129237e56e92514a90d1229bcdff40e46d8a46b375f544008062502d75b1"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "427a0b379911bf057c7ea8225af59d0d71ff1428c97f9fa02c2b261642304ce1"
+          }
+        }
+      },
+      {
+        "task_id": "task-c511febc74e3",
+        "device": "cuda",
+        "job": "304830",
+        "mode": "representative",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "169352b291110029638b3fbc8f67ae94eade5ebb86a1c6d1e27657c387e04e3f"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "f1ff69d3999abd47c92f765f751e9d99db17c52fcf55b8578911dfd0907f455f"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a8692e0bc24",
+        "device": "cpu",
+        "job": "304845",
+        "mode": "explicit_activation",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "b6a4990965032ed11c220d06ed4224867a6cacd9ea49984d2e78e64e045fffcc"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "db8bf3fd5c58f20c3b7a6558d8ef14b527aeea36d212d7f42e0fcf8763ef8046"
+          }
+        }
+      },
+      {
+        "task_id": "task-dc308a3b7848",
+        "device": "cpu",
+        "job": "304845",
+        "mode": "explicit_activation",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "76d305fac5ce18c5103044f1dde33f29c01e5e53d3f84bf8d007fbfcac758ca0"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "9df162b845fb507453e99f7c90993cd7273d50f7809978b1022d001f162a1b3a"
+          }
+        }
+      },
+      {
+        "task_id": "task-3841760fff69",
+        "device": "cpu",
+        "job": "304845",
+        "mode": "explicit_activation",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "238a71c14fc5bab962461d8fbc2d2d721516995024597d0756d29248d0cd07ca"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "1879efac3af0c8240abe6b2b62dc8db1dfca99eb84ae61ad4d3fe517c305bcce"
+          }
+        }
+      },
+      {
+        "task_id": "task-e4f17d8f4722",
+        "device": "cpu",
+        "job": "304845",
+        "mode": "explicit_activation",
+        "source_sha256": "0dd063eab61e20921b1401a557efa5e585fb41dcf8f6b41569d0ad7232812997",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "c4e0ae660f05134142d0b93b941ac70cf226e5d3050d4720cebf6d899e265a6c"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "c9b2d09ad244bd14c8ccf1e37ab832f1e85365dd071e158c7e9b2febb156cefe"
+          }
+        }
+      },
+      {
+        "task_id": "task-c511febc74e3",
+        "device": "cpu",
+        "job": "304845",
+        "mode": "explicit_activation",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "fde59ddbcd15d87aa6deb6507686b34acc5d6156f5ed94971361c2d24118fe87"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "70d1c519fa4d89564d6522f7bc01d1f2230881bfed66a9c2ac9e1938e355332a"
+          }
+        }
+      },
+      {
+        "task_id": "task-5bd94c415348",
+        "device": "cpu",
+        "job": "304922",
+        "mode": "vision_source",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "7edb31a6890b462f073a178b6cbff2378138cf8bf1f0453dfa1b478fe4f44428"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "60e740f7d6dc068af3dae1f1a07464fe73e2adede6e9280041ac4df048c1c6fe"
+          }
+        }
+      },
+      {
+        "task_id": "task-5bd94c415348",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "vision_source",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "bba7e5cdb1118233c5d54c7afd391174d143c47d4890e9df7c9f378d19694305"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "f82ae9ff2df57fb9ca669155b217f64d252825a6d8463e07ac5d5a6ca98774de"
+          }
+        }
+      },
+      {
+        "task_id": "task-2c4f93f7e272",
+        "device": "cpu",
+        "job": "304922",
+        "mode": "vision_source",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "e771cbc93b8f548becb170deea2fffcb3b4f208074cacf895de98046a115435f"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "db42409139ca11a8cc96148235aa4ce3f10bd596ca32e07d180412f3230c0331"
+          }
+        }
+      },
+      {
+        "task_id": "task-2c4f93f7e272",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "vision_source",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "34a56cd86bb5e73a708f8594214fefd7cf5b439bc207a1f853eca184ee3c7bde"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "1173116be12af7f9381c16b7d9ba9608fd9667ecd3d9e09da939ad611a348ad6"
+          }
+        }
+      },
+      {
+        "task_id": "task-1a8692e0bc24",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "explicit_activation",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "84b6e755df635f91e541b3268fba36f5596550d72ff99ee632ecc80ea0b5d1c5"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "e949eb01934d8dc2db435ce19dea1cb9de0d65208ff7549cd42ca96e96d11cb0"
+          }
+        }
+      },
+      {
+        "task_id": "task-dc308a3b7848",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "explicit_activation",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "b932f90a85d206b56b7a3aa88aa50d5c1540e8a9acf0a3b635a159ec2f71a941"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "805f151f2fc9326bcd1b2b72e75b6c51fb63d24e8fd4b075f13a5be710ba8dbb"
+          }
+        }
+      },
+      {
+        "task_id": "task-3841760fff69",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "explicit_activation",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "c6a9e67508502d0163654f0666c7f089e9e7c2a1f9eaf6808c823281750d65cb"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "7f0268c1ab12cf5cb0477b5dcdc37f75a081398391e050970f5263c87753d559"
+          }
+        }
+      },
+      {
+        "task_id": "task-c511febc74e3",
+        "device": "cuda",
+        "job": "304963",
+        "mode": "explicit_activation",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "outcomes": {
+          "jittor": {
+            "status": "passed",
+            "artifact_sha256": "8805ba03fe866cfb87312a0dbe34aa7f6645f8c6ecb1d34bb6276f89c2bea6e2"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "f54e2314f75392f8b099712e5fc656a084e91525bd0409fdf7c04a7fc8b77900"
+          }
+        }
+      },
+      {
+        "task_id": "task-70417023bb7c",
+        "device": "cpu",
+        "job": "305135",
+        "mode": "explicit_activation",
+        "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+        "outcomes": {
+          "jittor": {
+            "status": "failed",
+            "artifact_sha256": "9790feeda35c72ade739ecf7b492b683ff3e519070f0fd0a8a2684aa58a6d205"
+          },
+          "torch": {
+            "status": "passed",
+            "artifact_sha256": "293b693aa17ad1e1fad50b08e950bf64b7e4a86b6af9468e827ef785a942912b"
+          }
+        }
+      }
+    ]
   }
 }

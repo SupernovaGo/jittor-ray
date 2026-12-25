@@ -39,6 +39,37 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 内置任务使用 CPU 及固定 float32 权重/输入。原始观测、缓存与报告放在 `$STATE`，每次运行使用新的输出文件。GPU 任务需要相应平台 SDK 和独立验收。
 
+## 在 Ray 训练进程中使用 FashionMNIST
+
+分布式训练入门和图像分类复测使用 Jittor `2f78cfaa`。将 `VISION_SOURCE` 设为各训练进程均可读取的 [torchvision 源码根目录](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707)，其下应有 `torchvision/`。复测使用该提交的 Windows 检出副本，换行符为 CRLF。
+
+在 Jittor 环境中先导入 Torch 兼容层，再选择视觉库。对每个会导入 torchvision 的进程，在第一次导入前执行以下代码。
+
+```python
+from pathlib import Path
+import os
+import sys
+
+
+def select_vision():
+    import torch
+
+    root = Path(os.environ["VISION_SOURCE"]).resolve()
+    sys.path.insert(0, str(root))
+    try:
+        import torchvision
+        from torchvision.datasets import FashionMNIST
+    finally:
+        sys.path.remove(str(root))
+    assert Path(torchvision.__file__).resolve() == root / "torchvision/__init__.py"
+    assert FashionMNIST.__module__ == "torchvision.datasets.mnist"
+
+
+select_vision()
+```
+
+若示例自行创建训练进程，可在调用示例之前用 `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` 注册初始化函数。复测从本地 FashionMNIST 文件读取数据，保留了训练集的随机打乱。该设置只处理数据集导入。离线目标检测另行绑定了 Jittor 的 NMS、分组 NMS 和 RoIAlign 算子。
+
 ## RLlib 的 Torch 激活层配置
 
 Ray 2.48 的部分模型需要一个可无参构造的激活层。当 `relu` 解析到需要输入张量的函数时，可在创建模块前显式选择层名。在已安装 RLlib 的环境中，从仓库根目录运行以下代码。
@@ -53,6 +84,6 @@ spec = RLModuleSpec(model_config=torch_model_config(settings))
 assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
-`torch_model_config` 接受字典或 `DefaultModelConfig` 实例，返回浅拷贝的字典。只在顶层的 `fcnet_activation`、`conv_activation` 和 `head_fcnet_activation` 中将 `relu`、`elu`、`silu` 转成 `ReLU`、`ELU`、`SiLU`。保留自定义对象和原配置。验收时单独记录显式配置与默认配置。
+`torch_model_config` 接受字典或 `DefaultModelConfig` 实例，返回浅拷贝的字典。只在顶层的 `fcnet_activation`、`conv_activation`、`head_fcnet_activation`、`hidden_layer_activation`、`feature_net_activation`、`inverse_net_activation` 和 `forward_net_activation` 中将 `relu`、`elu`、`silu` 转成 `ReLU`、`ELU`、`SiLU`。保留自定义对象和原配置。验收时单独记录显式配置与默认配置。
 
 [官方示例](upstream-guide.md) · [测试](testing.md)

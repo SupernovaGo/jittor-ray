@@ -13,7 +13,15 @@ def torch_model_config(config) -> dict:
     else:
         raise TypeError("Expected a model configuration mapping or dataclass instance")
     layers = {"relu": "ReLU", "elu": "ELU", "silu": "SiLU"}
-    for field in ("fcnet_activation", "head_fcnet_activation", "conv_activation"):
+    for field in (
+        "fcnet_activation",
+        "head_fcnet_activation",
+        "conv_activation",
+        "hidden_layer_activation",
+        "feature_net_activation",
+        "inverse_net_activation",
+        "forward_net_activation",
+    ):
         value = result.get(field)
         if isinstance(value, str) and value in layers:
             result[field] = layers[value]

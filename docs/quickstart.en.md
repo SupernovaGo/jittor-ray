@@ -39,6 +39,37 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 The included task uses CPU and fixed float32 weights/inputs. Raw observations, caches and reports live under `$STATE`; use a new output filename for each run. GPU tasks require their platform SDK and separate validation.
 
+## Use FashionMNIST in Ray training workers
+
+The distributed training and image classification retests used Jittor `2f78cfaa`. Set `VISION_SOURCE` to the [torchvision source root](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) on storage accessible to each worker. It should contain the `torchvision/` directory. The retest used a Windows checkout with CRLF line endings.
+
+In the Jittor environment, load the Torch compatibility layer before selecting the vision package. Run this code before the first torchvision import in each process that uses it.
+
+```python
+from pathlib import Path
+import os
+import sys
+
+
+def select_vision():
+    import torch
+
+    root = Path(os.environ["VISION_SOURCE"]).resolve()
+    sys.path.insert(0, str(root))
+    try:
+        import torchvision
+        from torchvision.datasets import FashionMNIST
+    finally:
+        sys.path.remove(str(root))
+    assert Path(torchvision.__file__).resolve() == root / "torchvision/__init__.py"
+    assert FashionMNIST.__module__ == "torchvision.datasets.mnist"
+
+
+select_vision()
+```
+
+For examples that create workers, register the setup function with `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` before running the example. Retests used local FashionMNIST data with training shuffling enabled. This setup covers dataset imports only. Offline object detection also used explicit bindings for Jittor NMS, batched NMS and RoIAlign.
+
 ## Torch activation settings for RLlib
 
 Some Ray 2.48 models expect an activation layer that can be constructed without arguments. If `relu` resolves to a function requiring a tensor, specify the layer name before building the module. Run this from the repository root with RLlib installed.
@@ -53,6 +84,6 @@ spec = RLModuleSpec(model_config=torch_model_config(settings))
 assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
-`torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation` and `head_fcnet_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
+`torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation`, `head_fcnet_activation`, `hidden_layer_activation`, `feature_net_activation`, `inverse_net_activation` and `forward_net_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
 
 [Official examples](upstream-guide.en.md) · [Testing](testing.en.md)

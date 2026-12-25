@@ -8,6 +8,8 @@ Ordered by recommended implementation priority; complete the tasks above first.
 
 L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
 
+Retest on `2f78cfaa` · 9/18 tasks passed with both backends using the same configuration on all selected devices. Includes explicit settings and offline inference. The historical L1 totals are unchanged.
+
 <a id="unit-tests"></a>
 
 ## Unit tests
@@ -80,8 +82,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py` | L1 Fail | Jittor Fail (`258703`) · PyTorch Pass (`258703`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>Representative<br>torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304922` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>Representative<br>torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -93,8 +95,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py` | L1 Fail | Jittor Fail (`258703`) · PyTorch Pass (`258703`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>Representative<br>torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304922` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>Representative<br>torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -145,8 +147,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py` | L1 Fail | Jittor Fail (`258703`) · PyTorch Pass (`258703`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Pass · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -236,8 +238,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>Tiny GPT-2 | Baseline L1 Pass<br>2f78cfaa Tiny GPT-2 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>Tiny GPT-2 | Baseline L1 Fail<br>2f78cfaa Tiny GPT-2 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -262,8 +264,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>2f78cfaa Offline detection Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>2f78cfaa Offline detection Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -288,8 +290,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `distilbert.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>Tiny DistilBERT | Baseline L1 Pass<br>2f78cfaa Tiny DistilBERT Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>Tiny DistilBERT | Baseline L1 Fail<br>2f78cfaa Tiny DistilBERT Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -418,7 +420,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py` | L1 Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -574,7 +576,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py` | L1 Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1016,8 +1018,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1029,7 +1031,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1055,8 +1057,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1081,8 +1083,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1094,8 +1096,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1107,8 +1109,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1367,7 +1369,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `offline_rl.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1380,7 +1382,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Fail · PyTorch Pass · Slurm `305135` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1562,7 +1564,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py` | L1 Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1770,8 +1772,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>Representative<br>Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
