@@ -73,11 +73,15 @@ def counts(retests, baseline):
 def summary(retests, baseline, revision, en):
     passed, total = counts(retests, baseline)
     if en:
+        note = " Includes explicit settings and offline inference." if any(
+            "offline_detection" in modes for modes in retests.values()) else ""
         return (f"Retest on `{revision[:8]}` · {passed}/{total} tasks passed with both backends "
-                "using the same configuration on all selected devices. Includes explicit settings "
-                "and offline inference. The historical L1 totals are unchanged.")
+                f"using the same configuration on all selected devices.{note} "
+                "The historical L1 totals are unchanged.")
+    note = "含显式配置和离线推理。" if any(
+        "offline_detection" in modes for modes in retests.values()) else ""
     return (f"`{revision[:8]}` 复测 · {passed}/{total} 项在同一配置下，两端均通过全部所选设备。"
-            "含显式配置和离线推理，单独统计，不改变 L1 基线总数。")
+            f"{note}单独统计，不改变 L1 基线总数。")
 
 
 def details(run, revision, en):
@@ -97,5 +101,5 @@ def details(run, revision, en):
                 "4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子")
     else:
         note = scope
-    return (f"{revision[:8]} {scope} {jt}", note,
+    return (f"{revision[:8]} {scope} {jt}", f"`{revision[:8]}` · {note}",
             f"Jittor {jt} · PyTorch {torch} · Slurm `{run['job']}`")
