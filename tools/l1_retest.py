@@ -11,10 +11,18 @@ SCOPES = {
     "tiny_distilbert": ("小型 DistilBERT", "Tiny DistilBERT"),
     "offline_detection": ("离线检测", "Offline detection"),
     "vision_source": ("真实 torchvision", "Pinned torchvision"),
+    "ax_search": ("Ax 搜索", "Ax search"),
+    "tensorboard_cpu": ("双进程训练", "Two-worker training"),
+    "migration": ("策略迁移", "Policy migration"),
+    "synthetic_mnist": ("合成数据", "Synthetic data"),
 }
 
 
 SOURCE_FILES = {
+    "ax_search": {"ax_example.py"},
+    "tensorboard_cpu": {"lightning_exp_tracking_tensorboard.py"},
+    "migration": {"migrate_modelv2_to_new_api_stack_by_config.py"},
+    "synthetic_mnist": {"mnist_ptl_mini.py"},
     "tiny_bert": {"transformers_torch_trainer_basic.py"},
     "tiny_gpt2": {"streaming_tutorial.py"},
     "tiny_distilbert": {"distilbert.py"},
@@ -89,7 +97,22 @@ def details(run, revision, en):
     outcomes = run["outcomes"]
     torch = LABELS[outcomes["torch"]["status"]][en]
     jt = LABELS[outcomes["jittor"]["status"]][en]
-    if run["mode"] == "explicit_activation":
+    if run["mode"] == "ax_search":
+        note = "Ax search, 10 trials" if en else "Ax 搜索，10 次试验"
+    elif run["mode"] == "tensorboard_cpu":
+        note = ("Lightning TensorBoard, two CPU workers, 5 epochs" if en else
+                "Lightning TensorBoard，两个 CPU 训练进程，5 轮")
+    elif run["mode"] == "migration":
+        note = "Policy migration, return threshold 350" if en else "策略迁移，回报阈值 350"
+    elif run["mode"] == "synthetic_mnist":
+        note = ("Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch"
+                if en else "Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮")
+    elif run["mode"] in ("tiny_gpt2", "tiny_distilbert"):
+        response = (("流式响应分块", "streamed response chunks") if run["mode"] == "tiny_gpt2"
+                    else ("分类标签和分数范围", "class label and score range"))
+        note = (f"{scope}, offline random weights, HTTP 200 and {response[1]}, no quality check"
+                if en else f"{scope}，离线随机权重，验证 HTTP 200 和{response[0]}，不评估模型质量")
+    elif run["mode"] == "explicit_activation":
         note = "Explicit ReLU in Torch model settings" if en else "在 Torch 模型配置中显式选用 ReLU"
     elif run["mode"] == "tiny_bert":
         note = ("Tiny BERT, synthetic text, two workers, three steps and a checkpoint" if en else

@@ -240,8 +240,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · Tiny GPT-2<br>`2f78cfaa` · Tiny GPT-2 | Baseline L1 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · Tiny GPT-2<br>`2f78cfaa` · Tiny GPT-2 | Baseline L1 Fail<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Fail<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -292,8 +292,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · Tiny DistilBERT<br>`2f78cfaa` · Tiny DistilBERT | Baseline L1 Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · Tiny DistilBERT<br>`2f78cfaa` · Tiny DistilBERT | Baseline L1 Fail<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Fail<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -422,7 +422,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · Ax search, 10 trials | Baseline L1 Fail<br>2f78cfaa Ax search Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -578,7 +578,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>2f78cfaa Two-worker training Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1033,7 +1033,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · Policy migration, return threshold 350 | Baseline L1 Fail<br>2f78cfaa Policy migration Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1566,7 +1566,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>2f78cfaa Representative Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch | Baseline L1 Fail<br>2f78cfaa Synthetic data Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |

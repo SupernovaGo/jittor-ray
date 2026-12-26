@@ -1486,7 +1486,7 @@
           "task_id": "task-a924e3d86df8",
           "device": "cpu",
           "job": "304831",
-          "mode": "representative",
+          "mode": "ax_search",
           "source_sha256": "8f9b163e6df30928765323b2d809709cf481fdbc5f869fe77ac99be35817afaf",
           "outcomes": {
             "jittor": {
@@ -1503,7 +1503,7 @@
           "task_id": "task-f3a70e69fddc",
           "device": "cpu",
           "job": "304831",
-          "mode": "representative",
+          "mode": "tensorboard_cpu",
           "source_sha256": "dc16f87c1c08209be691cd00fd885e53b9b83f740ad9229da1943e31bd33126d",
           "outcomes": {
             "jittor": {
@@ -1554,7 +1554,7 @@
           "task_id": "task-42257cdb709f",
           "device": "cpu",
           "job": "304831",
-          "mode": "representative",
+          "mode": "migration",
           "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
           "outcomes": {
             "jittor": {
@@ -1741,7 +1741,7 @@
           "task_id": "task-ebf3b19687c6",
           "device": "cpu",
           "job": "304831",
-          "mode": "representative",
+          "mode": "synthetic_mnist",
           "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
           "outcomes": {
             "jittor": {

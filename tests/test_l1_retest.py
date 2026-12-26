@@ -91,3 +91,36 @@ def test_reject_duplicate_revision(evidence):
     results["l1_retests"].append(results["l1_retests"][0])
     with pytest.raises(ValueError, match="Duplicate L1 retest revision"):
         render(config, results, False)
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_retest_scope_describes_actual_inputs(evidence, en):
+    config, results, table = evidence
+    _, ledger = render(config, results, en)
+    expected = {
+        "mnist_ptl_mini.py": ("合成灰度图", "synthetic grayscale images"),
+        "lightning_exp_tracking_tensorboard.py": ("两个 CPU 训练进程", "two CPU workers"),
+        "streaming_tutorial.py": ("流式响应分块", "streamed response chunks"),
+        "distilbert.py": ("分类标签和分数范围", "class label and score range"),
+        "ax_example.py": ("10 次试验", "10 trials"),
+        "migrate_modelv2_to_new_api_stack_by_config.py": ("回报阈值 350", "return threshold 350"),
+    }
+    found = set()
+    for task, entries in table.items():
+        source = next(iter(entries.values()))["source"].rsplit("/", 1)[-1]
+        if source not in expected:
+            continue
+        section = ledger.split(f'<a id="{task}"></a>')[1].split("<a id=")[0]
+        assert expected[source][en] in section
+        found.add(source)
+    assert found == set(expected)
+
+
+def test_reject_interchanged_lightning_sources(evidence):
+    config, results, table = evidence
+    batch = next(batch for batch in results["l1_retests"]
+                 if any(run["mode"] == "synthetic_mnist" for run in batch["runs"]))
+    run = next(run for run in batch["runs"] if run["mode"] == "synthetic_mnist")
+    run["mode"] = "tensorboard_cpu"
+    with pytest.raises(ValueError, match="scope"):
+        l1_retest.index(batch, config, table)

@@ -240,8 +240,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2<br>`2f78cfaa` · 小型 GPT-2 | 基线 L1 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2<br>`2f78cfaa` · 小型 GPT-2 | 基线 L1 失败<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 失败<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -292,8 +292,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT<br>`2f78cfaa` · 小型 DistilBERT | 基线 L1 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT<br>`2f78cfaa` · 小型 DistilBERT | 基线 L1 失败<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 失败<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -422,7 +422,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -578,7 +578,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1033,7 +1033,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1566,7 +1566,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
