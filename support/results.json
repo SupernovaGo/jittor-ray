@@ -1134,6 +1134,63 @@
   "l1_retests": [
     {
       "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "core_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "runs": [
+        {
+          "task_id": "task-a924e3d86df8",
+          "device": "cpu",
+          "job": "306576",
+          "mode": "ax_search",
+          "source_sha256": "8f9b163e6df30928765323b2d809709cf481fdbc5f869fe77ac99be35817afaf",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "2e5bd748c6ad771a8bd2dff1811213d92fc60d7e09d34544d432fde852d3d846"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "a58c9f31a91cdde0a4b8bf073505e8935cf776860b886fa4cd3701f7cd6894b4"
+            }
+          }
+        },
+        {
+          "task_id": "task-f3a70e69fddc",
+          "device": "cpu",
+          "job": "306576",
+          "mode": "tensorboard_cpu",
+          "source_sha256": "dc16f87c1c08209be691cd00fd885e53b9b83f740ad9229da1943e31bd33126d",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "1d074b2853329308a77e2f02fc73960e24fcd4a183041b048b25857b99276cb9"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "37920425fb6a0ead380d275acadb6d0806537665154c3393b20b05a072282a4f"
+            }
+          }
+        },
+        {
+          "task_id": "task-ebf3b19687c6",
+          "device": "cpu",
+          "job": "306576",
+          "mode": "synthetic_mnist",
+          "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "b45a5caf4219d40dd5cdd47ce5482db99f2f05eaf71bfd96635ffb2cc9225833"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "c1456ee243d4c202c2a9b6993a11df44714e847480427ea1585b94516be25361"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
       "core_commit": "90c501d0c1153fdce3961a0a383433756648d6f9",
       "runs": [
         {

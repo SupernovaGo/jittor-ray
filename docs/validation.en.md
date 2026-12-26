@@ -8,6 +8,8 @@ Ordered by recommended implementation priority; complete the tasks above first.
 
 L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
 
+Retest on `5683a577` · 1/3 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
+
 Retest on `90c501d0` · 4/4 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
 Retest on `2f78cfaa` · 9/18 tasks passed with both backends using the same configuration on all selected devices. Includes explicit settings and offline inference. The historical L1 totals are unchanged.
@@ -422,7 +424,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · Ax search, 10 trials | Baseline L1 Fail<br>2f78cfaa Ax search Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`5683a577` · Ax search, 10 trials<br>`2f78cfaa` · Ax search, 10 trials | Baseline L1 Fail<br>5683a577 Ax search Fail<br>2f78cfaa Ax search Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -578,7 +580,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>2f78cfaa Two-worker training Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`5683a577` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>5683a577 Two-worker training Pass<br>2f78cfaa Two-worker training Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Pass · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1566,7 +1568,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch | Baseline L1 Fail<br>2f78cfaa Synthetic data Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`5683a577` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch | Baseline L1 Fail<br>5683a577 Synthetic data Fail<br>2f78cfaa Synthetic data Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |

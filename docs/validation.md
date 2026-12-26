@@ -8,6 +8,8 @@
 
 L1 结果来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87) 一致。仅列 L1 结果时，仓库锁定版 `0a23c241` 在该设备上仍未验证。† 使用外部框架，仅验证环境。
 
+`5683a577` 复测 · 1/3 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
+
 `90c501d0` 复测 · 4/4 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
 `2f78cfaa` 复测 · 9/18 项在同一配置下，两端均通过全部所选设备。含显式配置和离线推理。单独统计，不改变 L1 基线总数。
@@ -422,7 +424,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`5683a577` · Ax 搜索，10 次试验<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>5683a577 Ax 搜索 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -578,7 +580,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 通过 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1566,7 +1568,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
