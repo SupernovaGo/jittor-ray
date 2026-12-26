@@ -8,7 +8,7 @@ Ordered by recommended implementation priority; complete the tasks above first.
 
 L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
 
-Retest on `5683a577` · 1/3 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
+Retest on `5683a577` · 1/5 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
 Retest on `90c501d0` · 4/4 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
@@ -1035,7 +1035,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · Policy migration, return threshold 350 | Baseline L1 Fail<br>2f78cfaa Policy migration Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`5683a577` · Policy migration, return threshold 350<br>`2f78cfaa` · Policy migration, return threshold 350 | Baseline L1 Fail<br>5683a577 Policy migration Fail<br>2f78cfaa Policy migration Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `306733`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1386,7 +1386,7 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Fail · PyTorch Pass · Slurm `305135` | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`5683a577` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>5683a577 Explicit activation Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `306733`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Fail · PyTorch Pass · Slurm `305135` | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |

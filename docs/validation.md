@@ -8,7 +8,7 @@
 
 L1 结果来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87) 一致。仅列 L1 结果时，仓库锁定版 `0a23c241` 在该设备上仍未验证。† 使用外部框架，仅验证环境。
 
-`5683a577` 复测 · 1/3 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
+`5683a577` 复测 · 1/5 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
 `90c501d0` 复测 · 4/4 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
@@ -1035,7 +1035,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`5683a577` · 策略迁移，回报阈值 350<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>5683a577 策略迁移 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1386,7 +1386,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 失败 · PyTorch 通过 · Slurm `305135` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`5683a577` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>5683a577 显式激活层 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 失败 · PyTorch 通过 · Slurm `305135` | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |

@@ -1171,6 +1171,40 @@
           }
         },
         {
+          "task_id": "task-42257cdb709f",
+          "device": "cpu",
+          "job": "306733",
+          "mode": "migration",
+          "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "efc5c71b333e1dc784ba3578190188795d3d0785568d8c521102e0b6a1b46c28"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "32d5bbade7d1aeed21ce005ce196418aed24391f30c1fde093d57fe71d60bb67"
+            }
+          }
+        },
+        {
+          "task_id": "task-70417023bb7c",
+          "device": "cpu",
+          "job": "306733",
+          "mode": "explicit_activation",
+          "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "605ad5c291491e70206c051b4675e64fd3447fc2a24a63a0c690839e92b744b2"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "20bb850f553f5ec4caabcf7481a2d573a9099b7bbc91f07a0a07ca5e8c61f007"
+            }
+          }
+        },
+        {
           "task_id": "task-ebf3b19687c6",
           "device": "cpu",
           "job": "306576",
