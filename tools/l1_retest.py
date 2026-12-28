@@ -1,7 +1,7 @@
 """Render paired example retests without replacing the original L1 totals."""
 import re
 
-from l1_baseline import BACKENDS, DEVICES, LABELS
+from l1_baseline import BACKENDS, DEVICES, LABELS, passed
 
 SCOPES = {
     "representative": ("代表配置", "Representative"),
@@ -61,10 +61,10 @@ def index(meta, config, baseline):
     return by_device
 
 
-def counts(retests, baseline):
+def passed_tasks(retests, baseline):
     """Count a task once, requiring the same paired scope on all selected devices."""
     selected = {task for task, _ in retests}
-    passed = 0
+    completed = set()
     for task in selected:
         modes = []
         for device in DEVICES:
@@ -74,8 +74,69 @@ def counts(retests, baseline):
             modes.append({name for name, run in runs.items()
                           if all(r["status"] == "passed" for r in run["outcomes"].values())})
         if modes and set.intersection(*modes):
-            passed += 1
-    return passed, len(selected)
+            completed.add(task)
+    return completed
+
+
+def counts(retests, baseline):
+    return len(passed_tasks(retests, baseline)), len({task for task, _ in retests})
+
+
+def coverage(revisions, baseline):
+    """A revision must pass on its own. Never join devices across revisions."""
+    original = {task for task, cells in baseline.items() if passed(cells, "jittor")}
+    completed = set(original)
+    for batch in revisions.values():
+        completed.update(passed_tasks(batch, baseline))
+    return completed, completed - original
+
+
+def coverage_summary(revisions, baseline, en):
+    completed, added = coverage(revisions, baseline)
+    external = {task for task, cells in baseline.items()
+                if any(row["external"] for row in cells.values())}
+    total = len(baseline)
+    internal = f"{len(completed - external)}/{total - len(external)}"
+    if en:
+        return (f"**Jittor L1 · {len(completed)}/{total} tasks passed across revisions** "
+                f"({len(added)} additional tasks from retests). Excluding external framework "
+                f"checks, the count is {internal}. Each retest requires both backends to pass "
+                "the same configuration on all selected devices at one revision. "
+                "This includes offline inference and explicit model settings.")
+    return (f"**Jittor L1 跨版本累计通过 {len(completed)}/{total} 项**，"
+            f"其中复测新增 {len(added)} 项。扣除外部框架环境检查后为 {internal}。"
+            "复测要求在同一版本、同一配置下，两个框架均通过全部所选设备。"
+            "包含离线推理和显式模型配置。")
+
+
+def progress_section(revisions, baseline, tasks, en):
+    """Link each newly covered task to the runs that establish its status."""
+    if not revisions:
+        return ""
+    _, added = coverage(revisions, baseline)
+    lines = [coverage_summary(revisions, baseline, en)]
+    if added:
+        lines.extend(["", "| Additional passes | Jittor revisions |" if en else
+                      "| 复测新增通过任务 | Jittor 版本 |", "|---|---|"])
+        page = "validation.en.md" if en else "validation.md"
+        by_revision = {ref: passed_tasks(batch, baseline) for ref, batch in revisions.items()}
+        for task in tasks:
+            key = task["id"]
+            if key in added:
+                title = task["en" if en else "zh"]
+                refs = ", ".join(f"`{ref[:8]}`" for ref, ids in by_revision.items() if key in ids)
+                lines.append(f"| [{title}]({page}#{key}) | {refs} |")
+    return "\n".join(lines)
+
+
+def index_revisions(results, config, table):
+    revisions = {}
+    for batch in results.get("l1_retests", []):
+        revision = batch["core_commit"]
+        if revision in revisions:
+            raise ValueError("Duplicate L1 retest revision")
+        revisions[revision] = index(batch, config, table)
+    return revisions
 
 
 def summary(retests, baseline, revision, en):

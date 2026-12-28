@@ -2,6 +2,27 @@
 
 [中文](l1-baseline.md) · [English](l1-baseline.en.md)
 
+**Jittor L1 · 111/142 tasks passed across revisions** (14 additional tasks from retests). Excluding external framework checks, the count is 100/131. Each retest requires both backends to pass the same configuration on all selected devices at one revision. This includes offline inference and explicit model settings.
+
+| Additional passes | Jittor revisions |
+|---|---|
+| [Distributed PyTorch training basics](validation.en.md#task-5bd94c415348) | `2f78cfaa` |
+| [Distributed image classification training](validation.en.md#task-2c4f93f7e272) | `2f78cfaa` |
+| [Distributed Transformers training](validation.en.md#task-985bb70c8b7a) | `2f78cfaa` |
+| [Streaming generation serving](validation.en.md#task-acf30101121c) | `90c501d0` |
+| [Batch object detection](validation.en.md#task-714564f3dc09) | `2f78cfaa` |
+| [Text-classification serving](validation.en.md#task-1a331d320704) | `90c501d0` |
+| [TensorBoard training monitoring](validation.en.md#task-f3a70e69fddc) | `5683a577` |
+| [Policy action masking](validation.en.md#task-1a8692e0bc24) | `2f78cfaa` |
+| [Custom observation preprocessing](validation.en.md#task-4acc5348affb) | `90c501d0` |
+| [Observation frame stacking](validation.en.md#task-dc308a3b7848) | `2f78cfaa` |
+| [Observation normalization](validation.en.md#task-3841760fff69) | `2f78cfaa` |
+| [Previous actions and rewards](validation.en.md#task-b736c79bfa12) | `90c501d0` |
+| [Offline reinforcement learning](validation.en.md#task-e4f17d8f4722) | `2f78cfaa` |
+| [Intrinsic curiosity model exploration](validation.en.md#task-c511febc74e3) | `2f78cfaa` |
+
+## Historical baseline
+
 Jittor 97/142 · PyTorch 120/142
 
 The totals include 11 tasks marked † for external frameworks. Excluding these tasks, the counts are Jittor 86/131 · PyTorch 109/131.

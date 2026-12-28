@@ -2,6 +2,27 @@
 
 [中文](l1-baseline.md) · [English](l1-baseline.en.md)
 
+**Jittor L1 跨版本累计通过 111/142 项**，其中复测新增 14 项。扣除外部框架环境检查后为 100/131。复测要求在同一版本、同一配置下，两个框架均通过全部所选设备。包含离线推理和显式模型配置。
+
+| 复测新增通过任务 | Jittor 版本 |
+|---|---|
+| [PyTorch 分布式训练入门](validation.md#task-5bd94c415348) | `2f78cfaa` |
+| [分布式图像分类训练](validation.md#task-2c4f93f7e272) | `2f78cfaa` |
+| [Transformers 分布式训练](validation.md#task-985bb70c8b7a) | `2f78cfaa` |
+| [生成结果流式服务](validation.md#task-acf30101121c) | `90c501d0` |
+| [目标检测批量推理](validation.md#task-714564f3dc09) | `2f78cfaa` |
+| [文本分类服务](validation.md#task-1a331d320704) | `90c501d0` |
+| [TensorBoard 训练监控](validation.md#task-f3a70e69fddc) | `5683a577` |
+| [策略动作掩码](validation.md#task-1a8692e0bc24) | `2f78cfaa` |
+| [自定义观测预处理](validation.md#task-4acc5348affb) | `90c501d0` |
+| [观测帧堆叠](validation.md#task-dc308a3b7848) | `2f78cfaa` |
+| [观测均值方差归一化](validation.md#task-3841760fff69) | `2f78cfaa` |
+| [历史动作与奖励连接](validation.md#task-b736c79bfa12) | `90c501d0` |
+| [离线强化学习](validation.md#task-e4f17d8f4722) | `2f78cfaa` |
+| [内在好奇心模型探索](validation.md#task-c511febc74e3) | `2f78cfaa` |
+
+## 历史基线
+
 Jittor 97/142 · PyTorch 120/142
 
 总数包含 11 项标有 † 的外部框架任务。单独扣除这些任务后，结果为 Jittor 86/131 · PyTorch 109/131。

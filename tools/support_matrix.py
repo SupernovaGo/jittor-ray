@@ -141,16 +141,16 @@ def render(config,results,en):
         legend = l1_baseline.legend(meta, config, en)
         support[4:4] = [l1_baseline.summary(table, en), '', legend, '']
         validation += [legend, '']
-    retests = {}
-    notes = []
-    for batch in results.get('l1_retests', []):
-        revision = batch['core_commit']
-        if revision in retests:
-            raise ValueError('Duplicate L1 retest revision')
-        retests[revision] = l1_retest.index(batch, config, table)
-        notes += [l1_retest.summary(retests[revision], table, revision, en), '']
-    support[8:8] = notes
-    validation += notes
+    retests = l1_retest.index_revisions(results, config, table)
+    if retests:
+        notes = []
+        for revision, batch in retests.items():
+            notes += [l1_retest.summary(batch, table, revision, en), '']
+        progress = l1_retest.coverage_summary(retests, table, en)
+        support[8:8] = notes
+        support[4:4] = [progress, '']
+        validation[4:4] = [progress, '']
+        validation += notes
     for task in items:
         cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
         title = task['en' if en else 'zh']
@@ -261,7 +261,9 @@ def main():
             examples = tasks(config)[1:]
             meta = results['l1_baseline']
             table = l1_baseline.load(meta, config, examples)
-            pages['l1-baseline'] = l1_baseline.render(meta, table, examples, en)
+            retests = l1_retest.index_revisions(results, config, table)
+            progress = l1_retest.progress_section(retests, table, examples, en)
+            pages['l1-baseline'] = l1_baseline.render(meta, table, examples, en, progress)
         for kind,text in pages.items():
             path=ROOT/('docs/'+kind+('.en' if en else '')+'.md')
             if a.update:path.write_bytes(text.encode('utf-8'))

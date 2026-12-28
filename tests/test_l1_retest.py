@@ -124,3 +124,29 @@ def test_reject_interchanged_lightning_sources(evidence):
     run["mode"] = "tensorboard_cpu"
     with pytest.raises(ValueError, match="scope"):
         l1_retest.index(batch, config, table)
+
+
+def test_coverage_does_not_combine_revisions_or_count_tasks_twice():
+    devices = ("cpu", "cuda")
+    table = {name: {(device, "jittor"): {"status": status} for device in devices}
+             for name, status in (("new", "failed"), ("old", "passed"))}
+    ok = {"outcomes": {"torch": {"status": "passed"}, "jittor": {"status": "passed"}}}
+    cpu = {("new", "cpu"): {"representative": ok}}
+    cuda = {("new", "cuda"): {"representative": ok}}
+    revisions = {"a": cpu, "b": cuda}
+    assert l1_retest.coverage(revisions, table) == ({"old"}, set())
+    both = {(name, device): {"representative": ok} for name in table for device in devices}
+    revisions.update(c=both, d=both)
+    assert l1_retest.coverage(revisions, table) == ({"old", "new"}, {"new"})
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_coverage_matches_evidence_and_pages(evidence, en):
+    config, results, table = evidence
+    revisions = l1_retest.index_revisions(results, config, table)
+    completed, added = l1_retest.coverage(revisions, table)
+    assert len(completed) == 111 and len(added) == 14
+    readme = (ROOT / ("README.en.md" if en else "README.md")).read_text(encoding="utf-8")
+    for text in (*render(config, results, en), readme):
+        assert f"{len(completed)}/{len(table)}" in text
+        assert "100/131" in text

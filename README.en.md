@@ -8,6 +8,10 @@ The offline example saves and restores a three-step model through Ray Train Torc
 
 ## Validation progress
 
+**Jittor L1 · 111/142 tasks passed across revisions**, including 14 additional tasks from [retests](docs/support.en.md). Excluding 11 external framework checks, the count is 100/131. Each retest requires both backends to pass the same configuration on all selected devices at one revision. This includes explicit activation settings and offline detection without an accuracy check.
+
+### Historical baseline
+
 The [L1 results for 142 official examples](docs/l1-baseline.en.md) cover Train, Tune, Data, Serve, RLlib, AIR and Util. A task counts once and must pass on every selected device.
 
 | Environment | CPU | CUDA | Distinct tasks |

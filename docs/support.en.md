@@ -2,11 +2,13 @@
 
 [中文](support.md) · [English](support.en.md)
 
-[L1 example baseline](l1-baseline.en.md) · Jittor 97/142 · PyTorch 120/142
+**Jittor L1 · 111/142 tasks passed across revisions** (14 additional tasks from retests). Excluding external framework checks, the count is 100/131. Each retest requires both backends to pass the same configuration on all selected devices at one revision. This includes offline inference and explicit model settings.
+
+[Historical L1 baseline](l1-baseline.en.md) · Jittor 97/142 · PyTorch 120/142
 
 The totals include 11 tasks marked † for external frameworks. Excluding these tasks, the counts are Jittor 86/131 · PyTorch 109/131.
 
-L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
+The historical L1 baseline uses `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
 
 Retest on `5683a577` · 1/5 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 

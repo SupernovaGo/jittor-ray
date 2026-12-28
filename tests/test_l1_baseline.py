@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import l1_baseline as baseline
+import l1_retest
 from runtime import verify_sources
 from support_matrix import state, tasks
 
@@ -31,7 +32,13 @@ def test_example_totals_and_pages(data):
     assert sum(any(r['external'] for r in c.values()) for c in table.values()) == 11
     for en in (True, False):
         name = 'l1-baseline.en.md' if en else 'l1-baseline.md'
-        page = baseline.render(meta, table, examples, en)
+        retests = l1_retest.index_revisions(results, config, table)
+        progress = l1_retest.progress_section(retests, table, examples, en)
+        _, added = l1_retest.coverage(retests, table)
+        assert progress.count("#task-") == len(added)
+        assert all(f"#{task})" in progress for task in added)
+        page = baseline.render(meta, table, examples, en, progress)
+        assert page.index("111/142") < page.index("97/142")
         assert page == (ROOT / 'docs' / name).read_text(encoding='utf-8')
         assert meta['upstream_merge'] in page and meta['source_tree'] in page
         assert meta['core_commit'] in page

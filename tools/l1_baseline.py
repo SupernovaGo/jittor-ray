@@ -69,10 +69,10 @@ def legend(meta, config, en):
     merge = meta['upstream_merge']
     link = f"[`{merge[:8]}`](https://github.com/Jittor/jittor/commit/{merge})"
     if en:
-        return (f'L1 results use `{revision}`, whose source tree matches upstream {link}. '
+        return (f'The historical L1 baseline uses `{revision}`, whose source tree matches upstream {link}. '
                 f'An L1 result alone does not verify the pinned build `{pin}`. '
                 '† External framework, environment check only.')
-    return (f'L1 结果来自实测提交 `{revision}`，源码与上游 {link} 一致。'
+    return (f'L1 历史基线来自实测提交 `{revision}`，源码与上游 {link} 一致。'
             f'仅列 L1 结果时，仓库锁定版 `{pin}` 在该设备上仍未验证。'
             '† 使用外部框架，仅验证环境。')
 
@@ -114,8 +114,8 @@ def external_counts(table, en):
 def summary(table, en):
     counts = overall_counts(table) + '\n\n' + external_counts(table, en)
     if en:
-        return f'[L1 example baseline](l1-baseline.en.md) · {counts}'
-    return f'[L1 示例对照表](l1-baseline.md) · {counts}'
+        return f'[Historical L1 baseline](l1-baseline.en.md) · {counts}'
+    return f'[L1 历史基线](l1-baseline.md) · {counts}'
 
 
 def by_component(table, en):
@@ -164,9 +164,10 @@ def gaps(table, tasks, en):
              '| 任务与证据 | Jittor 未通过的设备及结果 |'), '|---|---|', *rows, '']
 
 
-def render(meta, table, tasks, en):
+def render(meta, table, tasks, en, progress=''):
     header = '# L1 example baseline' if en else '# L1 示例对照表'
     lines = [header, '', '[中文](l1-baseline.md) · [English](l1-baseline.en.md)', '',
+             *([progress, '', '## Historical baseline' if en else '## 历史基线', ''] if progress else []),
              overall_counts(table), '', external_counts(table, en), '',
              f"Ray `{meta['ray_commit']}` · Jittor `{meta['core_commit']}`", '',
              (f"The tested build includes the DDP placement, NCCL timeout and serialization fixes. "

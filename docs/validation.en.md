@@ -2,11 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
+**Jittor L1 · 111/142 tasks passed across revisions** (14 additional tasks from retests). Excluding external framework checks, the count is 100/131. Each retest requires both backends to pass the same configuration on all selected devices at one revision. This includes offline inference and explicit model settings.
+
 Ordered by recommended implementation priority; complete the tasks above first.
 
 [Support](support.en.md) · [Acceptance criteria](testing.en.md#acceptance-criteria)
 
-L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
+The historical L1 baseline uses `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `0a23c241`. † External framework, environment check only.
 
 Retest on `5683a577` · 1/5 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
