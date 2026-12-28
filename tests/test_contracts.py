@@ -1,5 +1,6 @@
 """Evidence, source and documentation contracts without importing runtimes."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -7,9 +8,38 @@ import sys
 import pytest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
-from runtime import verify_sources, external_output, measurement_hashes, payload_digest
+from runtime import _verify_payload_file, verify_sources, external_output, measurement_hashes, payload_digest
 from support_matrix import render, passed_nodes, state, tasks, validate
 from compare import compare
+
+
+@pytest.mark.parametrize('package,installed,source', [
+    ('jittor', 'compat/shim/_entry/torch/__init__.py', 'compat/shim/resources/torch/__init__.py'),
+    ('jittor', 'compat/shim/resources/torch/__init__.py', 'compat/shim/resources/torch/__init__.py'),
+    ('jittor', 'src/a.h', 'python/jittor/src/a.h'),
+    ('jittor', 'backends/a.py', 'backends/a.py'),
+    ('jittor_utils', 'compat/a.py', 'python/jittor_utils/compat/a.py'),
+])
+def test_installed_payload_matches_source_bytes(tmp_path, package, installed, source):
+    path = tmp_path / 'wheel' / installed
+    original = tmp_path / 'source' / source
+    path.parent.mkdir(parents=True)
+    original.parent.mkdir(parents=True)
+    path.write_bytes(b'entry')
+    original.write_bytes(b'entry')
+    args = tmp_path / 'source', package, Path(installed), path
+    assert _verify_payload_file(*args) == hashlib.sha256(b'entry').hexdigest()
+    path.write_bytes(b'changed')
+    with pytest.raises(RuntimeError, match='Installed framework payload differs'):
+        _verify_payload_file(*args)
+
+
+def test_wheel_entry_mapping_does_not_cover_unexpected_files(tmp_path):
+    source = tmp_path / 'compat/shim/resources/torch/extra.py'
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b'extra')
+    with pytest.raises(RuntimeError, match='Installed framework payload differs'):
+        _verify_payload_file(tmp_path, 'jittor', Path('compat/shim/_entry/torch/extra.py'), source)
 
 
 def test_sources_and_generated_pages():

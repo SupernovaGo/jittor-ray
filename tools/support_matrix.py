@@ -206,13 +206,25 @@ def render(config,results,en):
                 outcomes = [v for group in groups for v in data['runs'][group]['jittor']['outcomes'].values()]
                 pin_label = 'Pinned ' if en else '锁定版'
                 retest_label = 'retest' if en else '复测'
-                label = f"{pin_label}{label}<br>{data['core_commit'][:8]} {retest_label} {outcomes.count('passed')}/{len(outcomes)}"
+                if d == 'CPU':
+                    current = [r for r in results['runs'] if r['backend'] == 'jittor' and r['kind'] == 'official-tests']
+                    total = sum(len(r['collected']) for r in current)
+                    passed = sum(len(passed_nodes(r)) for r in current)
+                else:
+                    current = results['cuda_units']['pinned']['outcomes']
+                    total = len(current)
+                    passed = sum(result == 'passed' for result in current.values())
+                label = f"{pin_label}{label} {passed}/{total}<br>{data['core_commit'][:8]} {retest_label} {outcomes.count('passed')}/{len(outcomes)}"
             reruns = [(revision, run) for revision, index in retests.items()
                       for run in index.get((task['id'], d.lower()), {}).values()]
             if reruns and trial:
                 label = label.replace('L1 ', 'Baseline L1 ' if en else '基线 L1 ', 1)
             for revision, run in reruns:
                 name, selection, result = l1_retest.details(run, revision, en)
+                if revision == config['core_commit']:
+                    name = ('Pinned ' if en else '锁定版 ') + name
+                    if status == 'unverified':
+                        uncovered = 'Other configurations' if en else '其他配置'
                 label += '<br>' + name
                 scope += '<br>' + selection
                 evidence += '<br>' + result

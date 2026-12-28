@@ -70,10 +70,10 @@ def legend(meta, config, en):
     link = f"[`{merge[:8]}`](https://github.com/Jittor/jittor/commit/{merge})"
     if en:
         return (f'The historical L1 baseline uses `{revision}`, whose source tree matches upstream {link}. '
-                f'An L1 result alone does not verify the pinned build `{pin}`. '
+                f'A historical result alone does not verify the pinned build `{pin}`. '
                 '† External framework, environment check only.')
     return (f'L1 历史基线来自实测提交 `{revision}`，源码与上游 {link} 一致。'
-            f'仅列 L1 结果时，仓库锁定版 `{pin}` 在该设备上仍未验证。'
+            f'仅列历史结果时，仓库锁定版 `{pin}` 在该设备上仍未验证。'
             '† 使用外部框架，仅验证环境。')
 
 

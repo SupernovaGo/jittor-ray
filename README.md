@@ -10,6 +10,10 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 **Jittor L1 跨版本累计通过 111/142 项**，其中[分版本复测](docs/support.md)新增 14 项。扣除 11 项外部框架环境检查后为 100/131。复测按任务去重，要求在同一版本、同一配置下，两个框架均通过全部所选设备。包含显式激活层配置和离线目标检测流程，未验证检测精度。
 
+本轮在锁定版本 `92efde5b` 上复测 18 个重点示例。Jittor 在 CPU 上通过 14/18，在 CUDA 上通过 12/12，原生 PyTorch 分别通过 18/18 和 12/12。上述新增的 14 项均已在这一版本跑通，其余 124 项沿用历史记录。
+
+[CPU 单测通过 11/11，CUDA 通过 20/23](docs/validation.md#unit-tests)。双卡 6 项全部通过。两项 Arrow 用例跳过，自动搬运耗时断言失败，独立检查的 30 个输出均正确。[CPU 三步训练对照](docs/validation.md#offline-training)的 60 个观测值最大绝对差为 0。
+
 ### 历史基线
 
 [142 项官方示例的 L1 对照表](docs/l1-baseline.md)按 Train、Tune、Data、Serve、RLlib、AIR 和 Util 汇总。每个任务在所选设备上全部跑通才计为通过。
@@ -23,7 +27,7 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 示例实测源码与上游 `307663f9` 相同。[官方单测复测](docs/validation.md#unit-retest)另用 `f722430a`，Jittor 在 CPU 上 11 项全部通过，在 CUDA 上 20 项通过、2 项跳过、1 项搬运计时失败。该版本的 [CPU 三步训练对照](docs/validation.md#offline-training)达到 L3。仓库锁定版的状态单列在[支持表](docs/support.md)中。
 
-[锁定版 CPU 运行记录](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · 两端均通过 11/11 项官方单测，三步训练的 60 个观测值最大绝对差为 0。
+[历史版本 `0a23c241` 的 CPU 运行记录](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · 两端均通过 11/11 项官方单测，三步训练的 60 个观测值最大绝对差为 0。
 
 ## 仓库内容
 
@@ -46,7 +50,7 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 | 组件 | 版本 |
 |---|---|
 | Ray | `2.48.0` / [`03491225d59a`](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd) |
-| Jittor / jittor-compat | `2.0.2` / [`0a23c2410cf3`](https://github.com/Jittor/jittor/tree/0a23c2410cf3571e15200466b4caf4019f90d8cf) |
+| Jittor / jittor-compat | `2.0.0` / [`92efde5bfc62`](https://github.com/Jittor/jittor/tree/92efde5bfc62848c13f9512ad85567c223f8bb7d) |
 | 原生参考 | PyTorch `2.11.0+cpu` |
 | Python | 3.11 |
 

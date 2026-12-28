@@ -150,3 +150,24 @@ def test_coverage_matches_evidence_and_pages(evidence, en):
     for text in (*render(config, results, en), readme):
         assert f"{len(completed)}/{len(table)}" in text
         assert "100/131" in text
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_pinned_retest_identifies_only_the_measured_device(evidence, en):
+    config, results, _ = evidence
+    support, validation = render(config, results, en)
+    revision = config["core_commit"]
+    batch, = [b for b in results["l1_retests"] if b["core_commit"] == revision]
+    selected = {(r["task_id"], r["device"]) for r in batch["runs"]}
+    label = ("Pinned " if en else "锁定版 ") + revision[:8]
+    for task in tasks(config)[1:]:
+        key = task["id"]
+        row, = [line for line in support.splitlines() if f"#{key})" in line]
+        section = validation.split(f'id="{key}"')[1].split("<a id=")[0]
+        for device, cell in zip(("CPU", "CUDA", "ROCm", "Ascend"), row.split("|")[2:6], strict=True):
+            measured = (key, device.lower()) in selected
+            assert (label in cell) == measured
+            if measured:
+                line, = [line for line in section.splitlines() if line.startswith(f"| {device} |")]
+                assert label in line
+                assert ("Pinned build and other configurations" if en else "锁定版及其他配置") not in line

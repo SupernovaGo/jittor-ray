@@ -6,20 +6,20 @@
 
 | 复测新增通过任务 | Jittor 版本 |
 |---|---|
-| [PyTorch 分布式训练入门](validation.md#task-5bd94c415348) | `2f78cfaa` |
-| [分布式图像分类训练](validation.md#task-2c4f93f7e272) | `2f78cfaa` |
-| [Transformers 分布式训练](validation.md#task-985bb70c8b7a) | `2f78cfaa` |
-| [生成结果流式服务](validation.md#task-acf30101121c) | `90c501d0` |
-| [目标检测批量推理](validation.md#task-714564f3dc09) | `2f78cfaa` |
-| [文本分类服务](validation.md#task-1a331d320704) | `90c501d0` |
-| [TensorBoard 训练监控](validation.md#task-f3a70e69fddc) | `5683a577` |
-| [策略动作掩码](validation.md#task-1a8692e0bc24) | `2f78cfaa` |
-| [自定义观测预处理](validation.md#task-4acc5348affb) | `90c501d0` |
-| [观测帧堆叠](validation.md#task-dc308a3b7848) | `2f78cfaa` |
-| [观测均值方差归一化](validation.md#task-3841760fff69) | `2f78cfaa` |
-| [历史动作与奖励连接](validation.md#task-b736c79bfa12) | `90c501d0` |
-| [离线强化学习](validation.md#task-e4f17d8f4722) | `2f78cfaa` |
-| [内在好奇心模型探索](validation.md#task-c511febc74e3) | `2f78cfaa` |
+| [PyTorch 分布式训练入门](validation.md#task-5bd94c415348) | `92efde5b`, `2f78cfaa` |
+| [分布式图像分类训练](validation.md#task-2c4f93f7e272) | `92efde5b`, `2f78cfaa` |
+| [Transformers 分布式训练](validation.md#task-985bb70c8b7a) | `92efde5b`, `2f78cfaa` |
+| [生成结果流式服务](validation.md#task-acf30101121c) | `92efde5b`, `90c501d0` |
+| [目标检测批量推理](validation.md#task-714564f3dc09) | `92efde5b`, `2f78cfaa` |
+| [文本分类服务](validation.md#task-1a331d320704) | `92efde5b`, `90c501d0` |
+| [TensorBoard 训练监控](validation.md#task-f3a70e69fddc) | `92efde5b`, `5683a577` |
+| [策略动作掩码](validation.md#task-1a8692e0bc24) | `92efde5b`, `2f78cfaa` |
+| [自定义观测预处理](validation.md#task-4acc5348affb) | `92efde5b`, `90c501d0` |
+| [观测帧堆叠](validation.md#task-dc308a3b7848) | `92efde5b`, `2f78cfaa` |
+| [观测均值方差归一化](validation.md#task-3841760fff69) | `92efde5b`, `2f78cfaa` |
+| [历史动作与奖励连接](validation.md#task-b736c79bfa12) | `92efde5b`, `90c501d0` |
+| [离线强化学习](validation.md#task-e4f17d8f4722) | `92efde5b`, `2f78cfaa` |
+| [内在好奇心模型探索](validation.md#task-c511febc74e3) | `92efde5b`, `2f78cfaa` |
 
 ## 历史基线
 

@@ -8,7 +8,9 @@
 
 [功能支持](support.md) · [验收标准](testing.md#acceptance-criteria)
 
-L1 历史基线来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87) 一致。仅列 L1 结果时，仓库锁定版 `0a23c241` 在该设备上仍未验证。† 使用外部框架，仅验证环境。
+L1 历史基线来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87) 一致。仅列历史结果时，仓库锁定版 `92efde5b` 在该设备上仍未验证。† 使用外部框架，仅验证环境。
+
+`92efde5b` 复测 · 14/18 项在同一配置下，两端均通过全部所选设备。含显式配置和离线推理。单独统计，不改变 L1 基线总数。
 
 `5683a577` 复测 · 1/5 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
@@ -22,8 +24,8 @@ L1 历史基线来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](http
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 11 个官方节点 | 锁定版部分验证<br>f722430a 复测 11/11 | jittor: 11/11 通过; torch: 11/11 通过 | 其余官方测试及分布式 worker |
-| CUDA | 单卡 17 项、双卡 6 项 | 锁定版阻塞<br>f722430a 复测 20/23 | 锁定版 Jittor · 14 通过，7 失败，2 跳过 | 其他配置 |
+| CPU | 11 个官方节点 | 锁定版部分验证 11/11<br>f722430a 复测 11/11 | jittor: 11/11 通过; torch: 11/11 通过 | 其余官方测试及分布式 worker |
+| CUDA | 单卡 17 项、双卡 6 项 | 锁定版阻塞 20/23<br>f722430a 复测 20/23 | 锁定版 Jittor · 20 通过，1 失败，2 跳过 | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -55,30 +57,35 @@ AMD EPYC 7763 64-Core Processor · 2 × NVIDIA GeForce RTX 4090 · driver 580.17
 
 | 环境 | 版本 | 结果 | 作业 |
 |---|---|---|---|
-| 锁定版 Jittor | `0a23c2410cf3571e15200466b4caf4019f90d8cf` | 14 通过，7 失败，2 跳过 | 232406, 232447 |
+| 锁定版 Jittor | `92efde5bfc62848c13f9512ad85567c223f8bb7d` | 20 通过，1 失败，2 跳过 | 312910 |
+| 原生 PyTorch | `2.11.0+cu128` | 21 通过，0 失败，2 跳过 | 313010 |
+| 旧锁定版 Jittor | `0a23c2410cf3571e15200466b4caf4019f90d8cf` | 14 通过，7 失败，2 跳过 | 232406, 232447 |
 | Jittor 复测 | `747ac151baf7bb123c3bfea418c70473f6f62b81` | 20 通过，1 失败，2 跳过 | 263590 |
-| 原生 PyTorch | `2.11.0+cu128` | 20 通过，1 失败，2 跳过 | 263590 |
+| 原 PyTorch 记录 | `2.11.0+cu128` | 20 通过，1 失败，2 跳过 | 263590 |
 
 **失败项**
 
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.3169998526573181 >= 27.446444146335125`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_model` · `TypeError: cannot pickle 'TorchNamespace' object`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device` · `TypeError: cannot pickle 'TorchNamespace' object`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
-- 锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout` · `TypeError: cannot pickle 'TorchNamespace' object`
+- 锁定版 Jittor · `python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.11961600184440613 >= 27.204639434814453`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.3169998526573181 >= 27.446444146335125`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_model` · `TypeError: cannot pickle 'TorchNamespace' object`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device` · `TypeError: cannot pickle 'TorchNamespace' object`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]` · `ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.`
+- 旧锁定版 Jittor · `python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout` · `TypeError: cannot pickle 'TorchNamespace' object`
 - Jittor 复测 · `python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.3330239951610565 >= 29.812480926513672`
-- 原生 PyTorch · `python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout` · `Failed: Timeout >180.0s`
+- 原 PyTorch 记录 · `python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout` · `Failed: Timeout >180.0s`
 
 **跳过项**
 
 - `python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]` · `Collate function not found for (arrow, default)`
 - `python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]` · `Collate function not found for (arrow, default)`
 
+NVIDIA GeForce RTX 4090 (2 GPUs) · Driver 580.178.04 · Slurm 312910.1 (Jittor), 313010 (PyTorch)
+
 NVIDIA GeForce RTX 4090 (2 GPUs) · Driver 580.178.04 · Slurm 263590
 
-Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬运、关闭自动搬运、开启自动搬运各 10 次，30/30 个输出的设备、类型、形状和数值均符合预期。性能优化待处理。
+Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的独立检查中，手动搬运、关闭自动搬运、开启自动搬运各 10 次，30/30 个输出的设备、类型、形状和数值均符合预期。性能优化待处理。
 
 [逐项结果和报告哈希](../support/results.json)
 
@@ -88,8 +95,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -101,8 +108,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -114,7 +121,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | `--smoke-test`，10 次试验，每次 5 条报告<br>L1 · `e05f8d44` · `tune_basic_example.py` | 锁定版部分验证<br>L1 通过 | L1 · jittor 最优 `mean_loss=-7.08734297` · torch 最优 `mean_loss=-7.08734297` · Slurm `237913`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 模型训练及其他配置 |
+| CPU | `--smoke-test`，10 次试验，每次 5 条报告<br>L1 · `e05f8d44` · `tune_basic_example.py` | 锁定版部分验证<br>L1 通过 | L1 · jittor 最优 `mean_loss=-7.08734297` · torch 最优 `mean_loss=-7.08734297` · Slurm `312910`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 模型训练及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -153,8 +160,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -166,7 +173,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境均完整读取 0–9 共 10 行，每行一次 · Slurm `242046`<br>Jittor 通过 (`259692`) · PyTorch 通过 (`259692`) | 其他配置 |
+| CPU | 4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境均完整读取 0–9 共 10 行，每行一次 · Slurm `312910`<br>Jittor 通过 (`259692`) · PyTorch 通过 (`259692`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -179,7 +186,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 官方分片、缩放、缺失值填补、自定义变换和列拼接片段<br>L1 · `e05f8d44` · `preprocessors.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境各通过 9/9 项检查 · Slurm `242148`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | XGBoost 训练段及其他配置 |
+| CPU | 官方分片、缩放、缺失值填补、自定义变换和列拼接片段<br>L1 · `e05f8d44` · `preprocessors.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境各通过 9/9 项检查 · Slurm `312910`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | XGBoost 训练段及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -244,8 +251,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 失败<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -270,8 +277,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -296,8 +303,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 失败<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -426,7 +433,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`5683a577` · Ax 搜索，10 次试验<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>5683a577 Ax 搜索 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`92efde5b` · Ax 搜索，10 次试验<br>`5683a577` · Ax 搜索，10 次试验<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>锁定版 92efde5b Ax 搜索 失败<br>5683a577 Ax 搜索 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -582,7 +589,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 通过 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>锁定版 92efde5b 双进程训练 通过<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1024,8 +1031,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1037,7 +1044,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`5683a577` · 策略迁移，回报阈值 350<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>5683a577 策略迁移 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`92efde5b` · 策略迁移，回报阈值 350<br>`5683a577` · 策略迁移，回报阈值 350<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>锁定版 92efde5b 策略迁移 失败<br>5683a577 策略迁移 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1063,8 +1070,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1089,8 +1096,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1102,8 +1109,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1115,8 +1122,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1375,7 +1382,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1388,7 +1395,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`5683a577` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>5683a577 显式激活层 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 失败 · PyTorch 通过 · Slurm `305135` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`5683a577` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 失败<br>5683a577 显式激活层 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 失败 · PyTorch 通过 · Slurm `305135` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1570,7 +1577,7 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>锁定版 92efde5b 合成数据 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1778,8 +1785,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1944,5 +1951,5 @@ CPU 复测 · `f722430a` · Slurm 300983 · L3 · n=60 · max abs error=0 · ato
 
 ## 执行证据
 
-- jittor CPU: 11/11 官方节点通过; upstream 2.48.0; framework 2.0.2; AMD EPYC 9554 64-Core Processor; SHA256 `1d44f22f18bfdb7acfe8bfef5b7f4294e19cccd29511c3f1b3746ffaa1945fa0`.
-- torch CPU: 11/11 官方节点通过; upstream 2.48.0; framework 2.11.0+cpu; AMD EPYC 9554 64-Core Processor; SHA256 `ea518a97e0d12b84b4557a4068e1033c75e269b2615d719abd5ae8a86da89608`.
+- jittor CPU: 11/11 官方节点通过; upstream 2.48.0; framework 2.0.0; AMD EPYC 7763 64-Core Processor; SHA256 `4d81fa515c2c06c86e0fa01dc57ece19bc8a7c913cbcc72f6bc83543317bac8c`.
+- torch CPU: 11/11 官方节点通过; upstream 2.48.0; framework 2.11.0+cu128; AMD EPYC 7763 64-Core Processor; SHA256 `c508e4dad1cc86a2654ae6d9aa17b710a1b77d14a16535755a6501c35c856eea`.

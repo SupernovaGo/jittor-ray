@@ -7,7 +7,7 @@
   "version": "2.48.0",
   "upstream": "https://github.com/ray-project/ray",
   "commit": "03491225d59a1ffde99c3628969ccf456be13efd",
-  "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
   "official_nodes": [
     "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
     "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",

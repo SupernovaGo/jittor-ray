@@ -32,6 +32,20 @@ def measurement_hashes():
     return {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['tools/runtime.py','tools/run_upstream_tests.py','examples/offline_training.py']}
 
 
+def _verify_payload_file(root, package, rel, installed):
+    source = root / 'python' / package / rel
+    if package == 'jittor' and rel.parts[0] in ('compat', 'src', 'backends'):
+        # A non-editable compat wheel relocates its public torch entry via a .pth.
+        if rel.as_posix() == 'compat/shim/_entry/torch/__init__.py':
+            source = root / 'compat/shim/resources/torch/__init__.py'
+        elif (root / rel).exists():
+            source = root / rel
+    data = installed.read_bytes()
+    if not source.is_file() or source.read_bytes() != data:
+        raise RuntimeError('Installed framework payload differs: ' + str(rel))
+    return hashlib.sha256(data).hexdigest()
+
+
 def initialize(backend):
     config = verify_sources()
     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', ACCELERATE_USE_CPU='true', CUDA_VISIBLE_DEVICES='', JT_BACKEND='cpu', JT_USE_CUDA='0', use_cuda='0', JT_BUILD_USE_MPI='0', JT_BUILD_USE_NCCL='0', JT_BUILD_USE_MKL='0', JT_BUILD_USE_CUTT='0', JT_BUILD_NVCC_PATH='', nvcc_path='', DISABLE_MULTIPROCESSING='1', JT_USE_PARALLEL_OP_COMPILER='0', OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2')
@@ -75,12 +89,8 @@ def initialize(backend):
                 if not path.is_file() or path.suffix not in ('.py','.pyi','.h','.cc','.c','.cu','.hpp','.cpp','.cuh','.inl'):
                     continue
                 rel = path.relative_to(package_root)
-                source = source_root/rel if package_name=='jittor' and rel.parts[0] in ('compat','src','backends') else source_root/'python'/package_name/rel
-                if not source.exists():
-                    source = source_root/'python'/package_name/rel
-                if not source.is_file() or source.read_bytes()!=path.read_bytes():
-                    raise RuntimeError('Installed framework payload differs: '+str(rel))
-                payload[package_name+'/'+rel.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+                payload[package_name+'/'+rel.as_posix()] = _verify_payload_file(
+                    source_root, package_name, rel, path)
         identity.update(core_commit=commit, framework_payload_digest=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest(), framework_payload_files=len(payload), jittor_version=jittor.__version__, jittor_file=jittor.__file__)
     return torch, identity
 

@@ -6,11 +6,11 @@
           "backend": "jittor",
           "source_sha256": "5f7cce8626d9fe60fd38ac84c065e3ddeb1447d9c5fee929f3a738271a83be9a",
           "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
-          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
           "device": "cpu",
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "fallback_delta": 0,
-          "ray_cpu": 4,
+          "ray_cpu": 4.0,
           "level": "L1",
           "workload": "Python scalar objective",
           "best_mean_loss": -7.087342965946587,
@@ -23,8 +23,8 @@
           "script_args": [
             "--smoke-test"
           ],
-          "job_id": 237913,
-          "raw_sha256": "696ffe9c37ecb8f4dd245caacad6c64c40fe30eb31b54887d710ff15a18a5e55",
+          "job_id": 312910,
+          "raw_sha256": "2d058f1933cc87bfe28bc5e934087afd39fc064116d164748898f5f878fb8a5a",
           "trials": 10,
           "reports_per_trial": [
             5,
@@ -47,7 +47,7 @@
           "device": "cpu",
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "fallback_delta": null,
-          "ray_cpu": 4,
+          "ray_cpu": 4.0,
           "level": "L1",
           "workload": "Python scalar objective",
           "best_mean_loss": -7.087342965946587,
@@ -60,8 +60,8 @@
           "script_args": [
             "--smoke-test"
           ],
-          "job_id": 237913,
-          "raw_sha256": "98579dbf4213fb0e7f75a9e57c6250e25fb20db0634fda09e9bf6503bb4ef807",
+          "job_id": 312910,
+          "raw_sha256": "8f2166c17140e14523ba9fce948200eb89cd0f4249a08b027083bde80d1951ab",
           "trials": 10,
           "reports_per_trial": [
             5,
@@ -87,7 +87,7 @@
           "source_sha256": "d6bf79dadd3b5b22ec1d7c311c83ce558cc2c18cb654b33d3330ae66844befa2",
           "git_blob": "5625d61f45b658ff00c965116626b85b59f03234",
           "device": "cpu",
-          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "fallback_delta": 0,
           "level": "L1",
@@ -104,9 +104,9 @@
             8,
             9
           ],
-          "ray_cpu": 4,
-          "raw_sha256": "957cb04c43654dc40c698de7a4f5ffdad8fd40f25230fae2bdecca14db20d309",
-          "job_id": 242046
+          "ray_cpu": 4.0,
+          "raw_sha256": "3c84e86cda0cebfe154ce8c302dabafc457cde2c69a1736ff47750b9ed0882d6",
+          "job_id": 312910
         },
         "torch": {
           "backend": "torch",
@@ -132,9 +132,9 @@
             8,
             9
           ],
-          "ray_cpu": 4,
-          "raw_sha256": "d3dd07fe0e90eace76cecb838114c2365038845dd621b8814911cce1fc97af41",
-          "job_id": 242046
+          "ray_cpu": 4.0,
+          "raw_sha256": "a7937f354a090aed85d4d654a9c391e7cc14c5c67f684789b9114f39dcf012d6",
+          "job_id": 312910
         }
       }
     },
@@ -147,14 +147,14 @@
           "source_sha256": "40cf096fd2ebc2ade8f092aa03aa3628d12995b23d74980f56954ea18dc212ff",
           "git_blob": "3ff41460a730cfe62f14da5c62827d540d4ae024",
           "device": "cpu",
-          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
           "hardware": "AMD EPYC 7763 64-Core Processor",
           "fallback_delta": 0,
           "level": "L1",
           "excluded_section": "trainer",
-          "ray_cpu": 4,
-          "raw_sha256": "1bca7acd2dac8101b429359330f0773512af68eb18190a4602ead9ee3671e87d",
-          "job_id": 242148,
+          "ray_cpu": 4.0,
+          "raw_sha256": "c5aecb9ebb0e6e0ef060b6a406f4866105bd0e84bc0cdd8df615f051cf50bafa",
+          "job_id": 312910,
           "checks_passed": [
             "chain",
             "concatenate",
@@ -194,9 +194,9 @@
           "fallback_delta": null,
           "level": "L1",
           "excluded_section": "trainer",
-          "ray_cpu": 4,
-          "raw_sha256": "18936994bb4419c7b5a636e6662f8f7e90bcc1b5978d05eb57e10f8ab89a7417",
-          "job_id": 242148,
+          "ray_cpu": 4.0,
+          "raw_sha256": "842b528c51a21405c3e06126a66cafe77f66e0e732fc1e60ce30a1abe88f0ddf",
+          "job_id": 312910,
           "checks_passed": [
             "chain",
             "concatenate",
@@ -224,17 +224,16 @@
             ]
           ]
         }
-      },
-      "prior_job_id": 242062
+      }
     }
   },
   "runs": [
     {
-      "hardware": "AMD EPYC 9554 64-Core Processor",
-      "python_version": "3.11.16",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python_version": "3.11.18",
       "numpy_version": "1.26.4",
       "measurement_sha256": {
-        "tools/runtime.py": "009b7b8a06112fbd79efa59673ef74e7b5b6b4829b9962f65fae2a2936f52dd0",
+        "tools/runtime.py": "b2c3668f594efb69910e6e3e5b09573c3081fd91e8dc314d5d1b2aac7bb4de44",
         "tools/run_upstream_tests.py": "4c65d14373209133f95fb4b2dc3d1af332af43dde4a443884fc9b6e4e9f50667",
         "examples/offline_training.py": "8482e041ac79f4f7a7b3e4af2765d58c981e21316a9d384e553c3f710cbcc318"
       },
@@ -242,13 +241,13 @@
       "placement_scope": "CPU probe in the test process; selected nodes have explicit CPU inputs",
       "backend": "jittor",
       "device": "cpu",
-      "torch_version": "2.0.2",
+      "torch_version": "2.0.0",
       "library_version": "2.48.0",
       "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
-      "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-      "framework_payload_digest": "1e4daa1cbe0a8354e4490da2367674ff67d98da0354ca76d67ff2d9380c79914",
-      "framework_payload_files": 1343,
-      "jittor_version": "2.0.2",
+      "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
+      "framework_payload_digest": "2274a9c4ec8ec82a61f7d031add2e1804e4b6d72b9c83868c3282eded592f71f",
+      "framework_payload_files": 1904,
+      "jittor_version": "2.0.0",
       "fallback_delta": 0,
       "kind": "official-tests",
       "selected": [
@@ -484,14 +483,14 @@
         "python/ray/train/tests/test_torch_checkpoint.py": "eff489c5d1090a32f65da627c6acf3f7b128e9fd43f8c3b5d873e6177a3bcfc4",
         "python/ray/train/tests/test_torch_utils.py": "06e866dc4d72eeee49fdc648df524d2937c5d7e5420dcc1db6b04a88bc06b337"
       },
-      "raw_sha256": "1d44f22f18bfdb7acfe8bfef5b7f4294e19cccd29511c3f1b3746ffaa1945fa0"
+      "raw_sha256": "4d81fa515c2c06c86e0fa01dc57ece19bc8a7c913cbcc72f6bc83543317bac8c"
     },
     {
-      "hardware": "AMD EPYC 9554 64-Core Processor",
-      "python_version": "3.11.16",
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python_version": "3.11.18",
       "numpy_version": "1.26.4",
       "measurement_sha256": {
-        "tools/runtime.py": "009b7b8a06112fbd79efa59673ef74e7b5b6b4829b9962f65fae2a2936f52dd0",
+        "tools/runtime.py": "b2c3668f594efb69910e6e3e5b09573c3081fd91e8dc314d5d1b2aac7bb4de44",
         "tools/run_upstream_tests.py": "4c65d14373209133f95fb4b2dc3d1af332af43dde4a443884fc9b6e4e9f50667",
         "examples/offline_training.py": "8482e041ac79f4f7a7b3e4af2765d58c981e21316a9d384e553c3f710cbcc318"
       },
@@ -499,7 +498,7 @@
       "placement_scope": "CPU probe in the test process; selected nodes have explicit CPU inputs",
       "backend": "torch",
       "device": "cpu",
-      "torch_version": "2.11.0+cpu",
+      "torch_version": "2.11.0+cu128",
       "library_version": "2.48.0",
       "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
       "fallback_delta": null,
@@ -737,7 +736,7 @@
         "python/ray/train/tests/test_torch_checkpoint.py": "eff489c5d1090a32f65da627c6acf3f7b128e9fd43f8c3b5d873e6177a3bcfc4",
         "python/ray/train/tests/test_torch_utils.py": "06e866dc4d72eeee49fdc648df524d2937c5d7e5420dcc1db6b04a88bc06b337"
       },
-      "raw_sha256": "ea518a97e0d12b84b4557a4068e1033c75e269b2615d719abd5ae8a86da89608"
+      "raw_sha256": "c508e4dad1cc86a2654ae6d9aa17b710a1b77d14a16535755a6501c35c856eea"
     }
   ],
   "l1_baseline": {
@@ -762,8 +761,8 @@
     "width": 2,
     "dtype": "float32",
     "input_sha256": {
-      "candidate": "4e1686f9aea2c56387d1c2e242ee453347c63289de3338bab02f6553b04ce73a",
-      "oracle": "cf738ad73302c1eff24c45274ddf2a9bb9a0720bbefb4dd8518400bcf5121e17"
+      "candidate": "d38a7ffcd43fd31b96f94d6fe56ad8c88e36cfbe1fc13b527752862dbe60c08d",
+      "oracle": "60adb79c47e14b29455714e8a6b04d5ace078dc26911c08d27df90c93e318d8c"
     }
   },
   "cuda_units": {
@@ -775,24 +774,22 @@
     },
     "pinned": {
       "backend": "jittor",
-      "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-      "torch_version": "2.0.2",
+      "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
+      "torch_version": "2.0.0",
       "fallback_delta": 0,
       "jobs": [
-        232406,
-        232447
+        312910
       ],
       "raw_sha256": [
-        "74267504dcb271587a656eea9432db353c46d58a594ccf44d1e79b5cc63c00f7",
-        "02d6d450d1044746e8d69e8a7caa30bebf87b58eb285d467179e23d5abe73e32",
-        "f626ff68be1800c8aebf1f191a0deed1cd29d6fd3d151cf0fb182d1c70fdebc8",
-        "a169107900c495a26c3bb56156967fe6e028a78d0b6146569d55874fb908942f",
-        "f5d39c3267ba832ebd90f7b9ed6730213ab97a8f8d0b2f3e9f1168ce6864009a",
-        "2447b38772b9bd0b76e0015da867d19c7653684b7f8ca2b056a4101960ab8c32",
-        "8cc163111a40abf7b222f4bc4465915997b89dc1d92a644cae4c135bbae656ca"
+        "f2a343e3a624b09b3d6d29d5ddd6cae034cd0bd77441999844acb1799a0f89b6",
+        "7cff85eb2773d9a270845be7445207db668d2a2929349efdf1676df55efa18cd",
+        "6e6be226cdf7884896eddd52aaecd7031424d5d66ddda8741dc29a5cbb3dcccc",
+        "8556923dd98c4a9e6e940bd36cdeb97e18bb238f41cd37a5612203bf546beb98",
+        "ba3d0522566b6b910090c7c539b8dabac02935353653b14e87f5e7317b8c09f0",
+        "60aa426902cd71ae19c0affa9b13c9bb7d5817f1ab30937139bb697dfda8c696",
+        "7d1ca8dea3b62fd8f72d9c82bcafca3dc4328f4499d2b769691196684672f673"
       ],
       "outcomes": {
-        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
@@ -806,24 +803,19 @@
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
         "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
-        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped",
-        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "failed",
         "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "failed",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "failed",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "failed",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "failed",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "failed",
-        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "failed"
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "passed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "failed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped"
       },
       "failures": {
-        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "assert 0.3169998526573181 >= 27.446444146335125",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "TypeError: cannot pickle 'TorchNamespace' object",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "TypeError: cannot pickle 'TorchNamespace' object",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
-        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
-        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "TypeError: cannot pickle 'TorchNamespace' object"
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "assert 0.11961600184440613 >= 27.204639434814453"
       }
     },
     "candidate": {
@@ -878,6 +870,128 @@
       "torch_version": "2.11.0+cu128",
       "fallback_delta": null,
       "jobs": [
+        313010
+      ],
+      "raw_sha256": [
+        "4129ddffdba05674b5cedeeb62e69cec0eb06eb06eb69148127c1f4c4b7edefb",
+        "7e7db26aca7ce069a330d7990b1523bf47bd3f564a83dc13b172efa4d47068e7",
+        "0be2407f6075cc7612f08e2a3a1e8bad842e158c4972e531a1110f9583512b3d",
+        "f18ae990560f09bac1ac9a1e89b0a071388d1e62317c3739b541351e52f5d0f0",
+        "c4abc79244e031aea4b9154918b105083e6b2fae7b017769c4ebd0c8bd574126",
+        "4dd96df0094033891a30e86e004c1fdc5e16e5df2eb2b666d04d34ec394e0e85",
+        "cc3d6fb8f081f6134b4176120511a8fe9cef55d1538c573c5342c59861de07b4"
+      ],
+      "outcomes": {
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "passed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped"
+      },
+      "failures": {}
+    },
+    "transfer_check": {
+      "backend": "jittor",
+      "device": "cuda:0",
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "core_commit": "747ac151baf7bb123c3bfea418c70473f6f62b81",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fallback_delta": 0,
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "float32",
+      "verified_outputs": {
+        "manual": 10,
+        "loader-off": 10,
+        "loader-on": 10
+      },
+      "raw_sha256": "11ac915dacf72a7249bee9a405a74248dbaaf162409fe88284ce7f8e54532e9b",
+      "timing_node": "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]"
+    },
+    "skip_reasons": {
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "Collate function not found for (arrow, default)",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "Collate function not found for (arrow, default)"
+    },
+    "retest_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04 \u00b7 Slurm 263590",
+    "prior_pinned": {
+      "backend": "jittor",
+      "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "torch_version": "2.0.2",
+      "fallback_delta": 0,
+      "jobs": [
+        232406,
+        232447
+      ],
+      "raw_sha256": [
+        "74267504dcb271587a656eea9432db353c46d58a594ccf44d1e79b5cc63c00f7",
+        "02d6d450d1044746e8d69e8a7caa30bebf87b58eb285d467179e23d5abe73e32",
+        "f626ff68be1800c8aebf1f191a0deed1cd29d6fd3d151cf0fb182d1c70fdebc8",
+        "a169107900c495a26c3bb56156967fe6e028a78d0b6146569d55874fb908942f",
+        "f5d39c3267ba832ebd90f7b9ed6730213ab97a8f8d0b2f3e9f1168ce6864009a",
+        "2447b38772b9bd0b76e0015da867d19c7653684b7f8ca2b056a4101960ab8c32",
+        "8cc163111a40abf7b222f4bc4465915997b89dc1d92a644cae4c135bbae656ca"
+      ],
+      "outcomes": {
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "failed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "failed"
+      },
+      "failures": {
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "assert 0.3169998526573181 >= 27.446444146335125",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "TypeError: cannot pickle 'TorchNamespace' object",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "TypeError: cannot pickle 'TorchNamespace' object",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "TypeError: cannot pickle 'TorchNamespace' object"
+      }
+    },
+    "prior_reference": {
+      "backend": "torch",
+      "core_commit": null,
+      "torch_version": "2.11.0+cu128",
+      "fallback_delta": null,
+      "jobs": [
         263590
       ],
       "raw_sha256": [
@@ -918,11 +1032,11 @@
         "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "Failed: Timeout >180.0s"
       }
     },
-    "transfer_check": {
+    "pinned_transfer_check": {
       "backend": "jittor",
       "device": "cuda:0",
       "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
-      "core_commit": "747ac151baf7bb123c3bfea418c70473f6f62b81",
+      "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
       "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "fallback_delta": 0,
       "shape": [
@@ -935,14 +1049,10 @@
         "loader-off": 10,
         "loader-on": 10
       },
-      "raw_sha256": "11ac915dacf72a7249bee9a405a74248dbaaf162409fe88284ce7f8e54532e9b",
+      "raw_sha256": "20e910e9fa40760444f4be7ec344fc8b4603824edef17acac62d95a7d94d6a50",
       "timing_node": "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]"
     },
-    "skip_reasons": {
-      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "Collate function not found for (arrow, default)",
-      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "Collate function not found for (arrow, default)"
-    },
-    "retest_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04 \u00b7 Slurm 263590"
+    "pinned_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04 \u00b7 Slurm 312910.1 (Jittor), 313010 (PyTorch)"
   },
   "unit_retest": {
     "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
@@ -1132,6 +1242,522 @@
     }
   },
   "l1_retests": [
+    {
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
+      "runs": [
+        {
+          "task_id": "task-5bd94c415348",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+          "mode": "vision_source",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "abdb6cff0ef142d00fe95e0d2f26ca204f76956e1e03e72346a7adebde467ade"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "16d11fb7f09fb107dca0db28d6058d89a41b528bc03d0a860244fd83de39177c"
+            }
+          }
+        },
+        {
+          "task_id": "task-5bd94c415348",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+          "mode": "vision_source",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "819ff86cae3c91ab41308422ca30641697825f31d5914e53b875dee9b193db8b"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "30c91db33542855aad99874f34df4b0a21a496e3c2147deb60d58c37c01ee77e"
+            }
+          }
+        },
+        {
+          "task_id": "task-2c4f93f7e272",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+          "mode": "vision_source",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "6199744d1ea625eaffcd5268ee0dff6fac23af878a7298c515634a2dc486a93a"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "89fb1a1336beae0db3073578ff3e6bf2c30c93396d2a97ac6160fff647157609"
+            }
+          }
+        },
+        {
+          "task_id": "task-2c4f93f7e272",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+          "mode": "vision_source",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "ef7eccbcbf4874340e84954a186bfc207c960a3ecc43bb0e5bf4f79cba266bdf"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "9163e69ff69a95694d144cc2ddd5866ea09988a6c97048a47215a61c87c918d6"
+            }
+          }
+        },
+        {
+          "task_id": "task-985bb70c8b7a",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+          "mode": "tiny_bert",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "add5fc0ba1609d607f9c2e26ff3d00bc4d580062fcf5a68556bda14dc2752a15"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "8b8334fce2358d2a866cfa5a5de50fb380ad98162209bad3e6345c96d147c31e"
+            }
+          }
+        },
+        {
+          "task_id": "task-985bb70c8b7a",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+          "mode": "tiny_bert",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "8132f04b2fe75c91b35aec4734a8764243f5a36c716815c5cbdfd3f31814fbb2"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "9e5c9ce6f516bae06a8f6361504160029fdf321907ef13ba4ed6f4cff2921c80"
+            }
+          }
+        },
+        {
+          "task_id": "task-acf30101121c",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "1f678efae5410c4ec79ee6ebf74072b174360d708bcf0ba2cd53a8537064cc41",
+          "mode": "tiny_gpt2",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "458fa9338e999891148e2c6f6af17637509acfd0456e77c05881ec9235f5ccf9"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "bebd12a322c7f5af5f14112bcbc7cf6e033ad9b63d3042f72d19d8f05719bb5e"
+            }
+          }
+        },
+        {
+          "task_id": "task-acf30101121c",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "1f678efae5410c4ec79ee6ebf74072b174360d708bcf0ba2cd53a8537064cc41",
+          "mode": "tiny_gpt2",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "05c9e0479e3f43e5a7b82a7e2ecbcc78461ee513547bfed81bc738bf01a9afe2"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "652f636ce7c149de2f6dc9a1146c730989835a0e8dd67366cb7eff41cd6ef814"
+            }
+          }
+        },
+        {
+          "task_id": "task-714564f3dc09",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "45b4769cd99d051cacb347cd265280b255cc4bac59280c891224df07428a8304",
+          "mode": "offline_detection",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "1775a266d190d228e8ef2755fd945062b77ab9c9a25eee6dfdce59d867f085fc"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "5d3c203a3a028dbffc1119b67467981ae8515a77261dcfeb2fbaf93ba91b68df"
+            }
+          }
+        },
+        {
+          "task_id": "task-714564f3dc09",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "45b4769cd99d051cacb347cd265280b255cc4bac59280c891224df07428a8304",
+          "mode": "offline_detection",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "46618987707dd3baf45a2fea099764cb9c220930007641666e46021fef3a7f53"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "28f7decb2368d7a204b6b814a9ba53ecc2bac006f9ba4f24b9e1f2da1bea8403"
+            }
+          }
+        },
+        {
+          "task_id": "task-1a331d320704",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "cf82a839b20af727eb079aeda150bbd91e69714ad63da747daa88e7d65e05822",
+          "mode": "tiny_distilbert",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "960e760842577208e7b156afbe04a7072e1f869fa2f938acbafdd8b86208d2d4"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "783594747bd23bb96f72d1815d3d6714ab293c7e52ef220d8fde07f398061d89"
+            }
+          }
+        },
+        {
+          "task_id": "task-1a331d320704",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "cf82a839b20af727eb079aeda150bbd91e69714ad63da747daa88e7d65e05822",
+          "mode": "tiny_distilbert",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "72d776cea0cb8497adf3a00c55865a0058d5e721c9d995281c36a752f5aad9f8"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "1ae1e443a61a7a72438bc791959553e56b77ba75cd2ca7c8703b7394e303750b"
+            }
+          }
+        },
+        {
+          "task_id": "task-a924e3d86df8",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "8f9b163e6df30928765323b2d809709cf481fdbc5f869fe77ac99be35817afaf",
+          "mode": "ax_search",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "5c22a63ed4bd4917e585c28d207fef1f4c8243a682d50e77c57b82a366386606"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "1446bd55d733998e58af1602072355837fc8d789b0af2c21cab63950ef72ba8d"
+            }
+          }
+        },
+        {
+          "task_id": "task-f3a70e69fddc",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "dc16f87c1c08209be691cd00fd885e53b9b83f740ad9229da1943e31bd33126d",
+          "mode": "tensorboard_cpu",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "ba23c85bbdc3a1d7c7291d142589fb0a4a86deece7747933cfe697b1d55e35e9"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "631d39d564f6b485c0f63d9ba8f92f1f7709f106b86fe5698514afad9a62cb65"
+            }
+          }
+        },
+        {
+          "task_id": "task-1a8692e0bc24",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "f2e190da665306c9a4450ef8508b5c7cac47cafa5c727c80dcfaa794eaa1f321"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "1fa1b3c901edb3ab1edd098c26ed57ed36ffe84178784d164c1cb6515e45a8a8"
+            }
+          }
+        },
+        {
+          "task_id": "task-1a8692e0bc24",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "ed4235f3f083a295d1ba5d078f6914efa80054ed808c8bf8909fe2369121232a"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "e13547465941a468a617ecc07eb95cb9585f170e86bbb495445d5670f1c33919"
+            }
+          }
+        },
+        {
+          "task_id": "task-42257cdb709f",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+          "mode": "migration",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "ae03408dd5fb9e9863d3de0ff1c61aeb39b138ba333f9201df92db62628dab03"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "0d7873f1edb0a0994f7faa0d4efbfa026eb0aef5d050f1406b6652c407c0683a"
+            }
+          }
+        },
+        {
+          "task_id": "task-4acc5348affb",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+          "mode": "representative",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "67b5fdebabdfcd634f0a641f79dce3aa0895b70c714849cea95e9cd2aa2e85a9"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "e20c7aa4ac5ae5bf9b2a34e3b864c3ea3594f81480e6465a25c45b7dd462c9e4"
+            }
+          }
+        },
+        {
+          "task_id": "task-4acc5348affb",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+          "mode": "representative",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "de2c42d32140b44fccbcb204d76532b5bb86a4591108e5eb05047efa5d35fd41"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "d4cb8f1a35df2dec934c827c23b80c4da0cef577f031391009486b65271c8328"
+            }
+          }
+        },
+        {
+          "task_id": "task-dc308a3b7848",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "25a383f4b67b39eb00bf283bfc1fa6540d36506436784f3a1c78f7202c8daceb"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "6c8bfaf308d7b5334517620d21beaf1bfdbc6fd644d320a83dd098464d2f93d5"
+            }
+          }
+        },
+        {
+          "task_id": "task-dc308a3b7848",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "ecad70c46331eb25f257b10d76110871411701caff97a75c989c177cb7521ff9"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "dc6b49b6423219807dd4b035eb70d480efa01a52c896c9a65843885de86c57ce"
+            }
+          }
+        },
+        {
+          "task_id": "task-3841760fff69",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "9c60b0b1db1c579e1feb6626ce203d9b76cc2ac0c0c2ad8f4cc45923e9ea4ca5"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "a9110a312c635bccb87bf24e87c133a8c0c4c299a88ee7341b6be171e3350b89"
+            }
+          }
+        },
+        {
+          "task_id": "task-3841760fff69",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "57e87ee14cc470398a1e000ba642b98dc9bab3a6605ce42c03de2f73caf804b2"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "03cace0344dccbb4674cd2dd4100c93d9227639ee070ef5238eee11ee01fcbd4"
+            }
+          }
+        },
+        {
+          "task_id": "task-b736c79bfa12",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+          "mode": "representative",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "a9cf497b50afb941a1ee1ace8ae0257a1cbd34db64c66f758d8e70f13c15e91b"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "6981b4fb600d1a660d490b5981ae38433d5e46881943a14fac9f3900bb9f8951"
+            }
+          }
+        },
+        {
+          "task_id": "task-b736c79bfa12",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+          "mode": "representative",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "f483669ca478fec3edadb3693b54a4d9edc30fc577841e740f14f8abff6451cb"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "b74eed4bab7cc5fc532716de308c63efa92f93e3f9bc32c6b2f9f04bdbb019ba"
+            }
+          }
+        },
+        {
+          "task_id": "task-e4f17d8f4722",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "0dd063eab61e20921b1401a557efa5e585fb41dcf8f6b41569d0ad7232812997",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "26ff0666d34729792323c3c37b3815378e5948d067c22e3182c2b3cd3941393f"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "c7b17f8720641adc61f83883a5f6b4fca371239910fa1b19889582bb976ab3c8"
+            }
+          }
+        },
+        {
+          "task_id": "task-70417023bb7c",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "d7da0048e9baa5585f7f6f600e3b7d024c391dd43274ac9ab5916e4a4ed35f9d"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "83be78e5e02b35b4da90228c0fe807ed32e540bba5b61dbb50424ba2be206477"
+            }
+          }
+        },
+        {
+          "task_id": "task-ebf3b19687c6",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+          "mode": "synthetic_mnist",
+          "outcomes": {
+            "jittor": {
+              "status": "failed",
+              "artifact_sha256": "f3c14b375a1a5411b9240a6a23fe6d4f11563a074ae61dd30a28e92624b9121e"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "9da3087162ebc936ef9e019644cf1f64afc82215dc0c5312cafa536e7289bc0d"
+            }
+          }
+        },
+        {
+          "task_id": "task-c511febc74e3",
+          "device": "cpu",
+          "job": "312910",
+          "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "1a3782379360c79a178bf0629b9c86c960e79c55053a5f44f8f61cd81c397825"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "79886460c1cdb4e1a2bbbd58255c460dbed78d022bb502a9a02a2c6c18acc954"
+            }
+          }
+        },
+        {
+          "task_id": "task-c511febc74e3",
+          "device": "cuda",
+          "job": "312910",
+          "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+          "mode": "explicit_activation",
+          "outcomes": {
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "7af7461b776d1e033b4b06a60a4f44717d6437cde5998b9c3f955ef5c8be480e"
+            },
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "d704b1beffa389bf468796690f4ece20f907eb886104c91a619ec762666ae50c"
+            }
+          }
+        }
+      ]
+    },
     {
       "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
       "core_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
