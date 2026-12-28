@@ -13,10 +13,10 @@ from compare import compare
 
 
 def test_sources_and_generated_pages():
-    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text())
+    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     for en in [False,True]:
         for kind,text in zip(['support','validation'],render(config,results,en)):
-            assert text==(ROOT/('docs/'+kind+('.en' if en else '')+'.md')).read_text()
+            assert text==(ROOT/('docs/'+kind+('.en' if en else '')+'.md')).read_text(encoding='utf-8')
 
 
 def test_test_suite_first_and_unique_task_anchors():
@@ -58,11 +58,11 @@ def test_bilingual_local_links_and_anchors():
     for p in [*ROOT.glob('README*.md'),*(ROOT/'docs').glob('*.md')]:
         peer=p.with_name(p.name.replace('.en.md','.md')) if p.name.endswith('.en.md') else p.with_name(p.stem+'.en.md')
         assert peer.exists()
-        for link in re.findall(r'\]\(([^)]+)\)',p.read_text()):
+        for link in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf-8')):
             if '://' in link:continue
             name,_,anchor=link.partition('#');target=p.parent/name if name else p
             assert target.exists(),(p,link)
-            if anchor:assert 'id="'+anchor+'"' in target.read_text(),(p,link)
+            if anchor:assert 'id="'+anchor+'"' in target.read_text(encoding='utf-8'),(p,link)
 
 
 def records():
@@ -98,7 +98,7 @@ def test_mixed_suite_preserves_passes_and_failure():
 
 
 def test_recorded_framework_identity_cannot_be_relabelled():
-    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text())
+    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     candidate=next(r for r in results['runs'] if r['backend']=='jittor')
     candidate['core_commit']='not-the-pinned-framework'
     with pytest.raises(ValueError):validate(results,config)
@@ -127,7 +127,7 @@ def test_official_tasks_use_real_sources_and_cover_every_script():
 
 
 def test_template_four_links_and_preserved_local_comparison():
-    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text())
+    config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     for en in (False,True):
         support,ledger=render(config,results,en)
         links=re.findall(r'validation(?:\.en)?\.md#([^)]*)',support)

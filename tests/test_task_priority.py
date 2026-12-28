@@ -10,13 +10,13 @@ import support_matrix as matrix
 
 
 def pages(en):
-    results=json.loads((ROOT/'support/results.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     return matrix.render(matrix.verify_sources(),results,en)
 
 
 @pytest.mark.parametrize('en',[False,True])
 def test_manual_priority_order_on_both_pages(en,monkeypatch):
-    names=json.loads((ROOT/'support/tasks.json').read_text())
+    names=json.loads((ROOT/'support/tasks.json').read_text(encoding='utf-8'))
     def check(expected):
         support,validation=pages(en)
         titles=['Unit tests' if en else '单测']+[v['en' if en else 'zh'] for v in expected.values()]
@@ -42,7 +42,7 @@ def test_manual_priority_order_on_both_pages(en,monkeypatch):
 
 
 def test_common_workflows_precede_specialized_features():
-    names=list(json.loads((ROOT/'support/tasks.json').read_text()))
+    names=list(json.loads((ROOT/'support/tasks.json').read_text(encoding='utf-8')))
     assert names.index('python/ray/train/examples/pytorch/torch_quick_start.py') < names.index('python/ray/tune/examples/pbt_transformers')
     assert names.index('doc/source/serve/doc_code/quickstart.py') < names.index('doc/source/serve/doc_code/intel_gaudi_inference_serve.py')
     assert '/_old_api_stack/' in names[-1]

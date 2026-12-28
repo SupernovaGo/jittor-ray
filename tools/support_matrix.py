@@ -29,7 +29,7 @@ def tasks(config):
     if len(assigned) != len(set(assigned)) or set(assigned) != set(config['examples']):
         raise ValueError('Official examples require complete, unique semantic task classification')
     groups = GROUPS
-    names=json.loads((ROOT/'support/tasks.json').read_text())
+    names=json.loads((ROOT/'support/tasks.json').read_text(encoding='utf-8'))
     if set(names)!=set(groups):
         raise ValueError('Task names must exactly cover official example directories')
     result=[dict(id='unit-tests',en='Unit tests',zh='单测',paths=config['official_nodes'],url='testing')]
@@ -254,7 +254,7 @@ def render(config,results,en):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--update',action='store_true');a=p.parse_args();config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text())
+    p=argparse.ArgumentParser();p.add_argument('--update',action='store_true');a=p.parse_args();config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     for en in [False,True]:
         pages = dict(zip(['support','validation'],render(config,results,en)))
         if 'l1_baseline' in results:
