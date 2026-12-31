@@ -70,6 +70,25 @@ select_vision()
 
 For examples that create workers, register the setup function with `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` before running the example. Retests used local FashionMNIST data with training shuffling enabled. This setup covers dataset imports only. Offline object detection also used explicit bindings for Jittor NMS, batched NMS and RoIAlign.
 
+## Offline Ray Data object detection
+
+The [example](../examples/ray_data_detection.py) reads the preprocessing and inference cells of the pinned Ray notebook. It uses four synthetic images, random weights, a 64-pixel resize and batches of two. It checks image preservation, label counts and box shapes. Empty detections are valid. This exercise does not measure accuracy.
+
+Activate the Jittor environment above, set `VISION_SOURCE` and keep `JITTOR_HOME` set. Each inference actor routes torchvision NMS, batched NMS and RoIAlign to Jittor for one batch and restores the bindings on exit. For a native reference use a separate environment with matching PyTorch and torchvision and pass `--backend torch`. For `--device cuda`, configure CUDA with a separate compilation cache and one visible GPU. Preprocessing always runs on CPU.
+
+```bash
+python -m pip install 'ray[data]==2.48.0' pillow
+mkdir -p "$STATE"
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+curl -fL https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb -o "$STATE/detection.ipynb"
+python examples/ray_data_detection.py --backend jittor --device cpu --notebook "$STATE/detection.ipynb"
+```
+
 ## Torch activation settings for RLlib
 
 Some Ray 2.48 models expect an activation layer that can be constructed without arguments. If `relu` resolves to a function requiring a tensor, specify the layer name before building the module. Run this from the repository root with RLlib installed.

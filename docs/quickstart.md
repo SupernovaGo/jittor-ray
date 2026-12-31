@@ -70,6 +70,25 @@ select_vision()
 
 若示例自行创建训练进程，可在调用示例之前用 `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` 注册初始化函数。复测从本地 FashionMNIST 文件读取数据，保留了训练集的随机打乱。该设置只处理数据集导入。离线目标检测另行绑定了 Jittor 的 NMS、分组 NMS 和 RoIAlign 算子。
 
+## Ray Data 离线目标检测
+
+[运行示例](../examples/ray_data_detection.py)读取固定版 Ray 笔记本的预处理和推理单元。使用 4 张合成图片、随机权重、64 像素缩放和每批 2 张图片，检查返回的图片、标签数量及检测框形状。空检测结果是允许的。这个流程不评估检测精度。
+
+先激活上文的 Jittor 环境，设置 `VISION_SOURCE` 并保留 `JITTOR_HOME`。每个推理进程只在执行单个批次时将 torchvision 的 NMS、分组 NMS 和 RoIAlign 调用转给 Jittor，退出时恢复绑定。原生对照请另用匹配的 PyTorch 和 torchvision 环境，将 `--backend` 改为 `torch`。CUDA 需要可用的单卡环境、独立编译缓存和可见的 GPU，使用 `--device cuda`。预处理始终使用 CPU。
+
+```bash
+python -m pip install 'ray[data]==2.48.0' pillow
+mkdir -p "$STATE"
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+curl -fL https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb -o "$STATE/detection.ipynb"
+python examples/ray_data_detection.py --backend jittor --device cpu --notebook "$STATE/detection.ipynb"
+```
+
 ## RLlib 的 Torch 激活层配置
 
 Ray 2.48 的部分模型需要一个可无参构造的激活层。当 `relu` 解析到需要输入张量的函数时，可在创建模块前显式选择层名。在已安装 RLlib 的环境中，从仓库根目录运行以下代码。
