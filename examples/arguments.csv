@@ -1,0 +1,111 @@
+source,device,arguments,setup
+doc/source/data/doc_code/key_concepts.py,cpu,,
+doc/source/data/doc_code/preprocessors.py,cpu,,
+doc/source/serve/doc_code/app_builder.py,cpu,,serve
+doc/source/serve/doc_code/autoscale_model_comp_example.py,cpu,,serve
+doc/source/serve/doc_code/batching_guide.py,cpu,,serve
+doc/source/serve/doc_code/configure_serve_deployment/model_deployment.py,cpu,,serve
+doc/source/serve/doc_code/custom_request_router_app.py,cpu,,serve
+doc/source/serve/doc_code/fastapi_example.py,cpu,,serve
+doc/source/serve/doc_code/http_guide/http_guide.py,cpu,,serve
+doc/source/serve/doc_code/http_guide/streaming_example.py,cpu,,serve
+doc/source/serve/doc_code/http_guide/websockets_example.py,cpu,,serve
+doc/source/serve/doc_code/load_shedding.py,cpu,,serve
+doc/source/serve/doc_code/model_composition/chaining_example.py,cpu,,serve
+doc/source/serve/doc_code/monitoring/custom_metric_snippet.py,cpu,,serve
+doc/source/serve/doc_code/quickstart.py,cpu,,serve
+doc/source/serve/doc_code/requests_best_practices.py,cpu,,serve
+doc/source/serve/doc_code/sklearn_quickstart.py,cpu,,external
+doc/source/serve/doc_code/varying_deps.py,cpu,,
+python/ray/air/examples/custom_trainer.py,cpu,,
+python/ray/train/examples/tf/tensorflow_mnist_example.py,cpu,--num-workers=2 --epochs=1,external
+python/ray/train/examples/tf/tensorflow_quick_start.py,cpu,,external
+python/ray/train/examples/tf/tune_tensorflow_mnist_example.py,cpu,--smoke-test,external
+python/ray/tune/examples/async_hyperband_example.py,cpu,--smoke-test,
+python/ray/tune/examples/bayesopt_example.py,cpu,--smoke-test,
+python/ray/tune/examples/bohb_example.py,cpu,,
+python/ray/tune/examples/custom_func_checkpointing.py,cpu,--smoke-test,
+python/ray/tune/examples/hyperband_example.py,cpu,--smoke-test,
+python/ray/tune/examples/hyperopt_conditional_search_space_example.py,cpu,--smoke-test,
+python/ray/tune/examples/lightgbm_example.py,cpu,,external
+python/ray/tune/examples/logging_example.py,cpu,--smoke-test,
+python/ray/tune/examples/mlflow_example.py,cpu,--smoke-test,
+python/ray/tune/examples/nevergrad_example.py,cpu,--smoke-test,
+python/ray/tune/examples/optuna_example.py,cpu,--smoke-test,
+python/ray/tune/examples/pb2_example.py,cpu,--smoke-test,
+python/ray/tune/examples/pbt_example.py,cpu,--smoke-test,
+python/ray/tune/examples/tf_mnist_example.py,cpu,--smoke-test,external
+python/ray/tune/examples/tune_basic_example.py,cpu,--smoke-test,
+python/ray/tune/examples/xgboost_example.py,cpu,,external
+python/ray/util/collective/examples/nccl_allreduce_example.py,cuda,,cupy-2gpu
+rllib/examples/actions/autoregressive_actions.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/actions/autoregressive_actions.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/actions/custom_action_distribution.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/actions/custom_action_distribution.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/actions/nested_action_spaces.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/actions/nested_action_spaces.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/algorithms/maml_lr_supervised_learning.py,cpu,--stop-iters=3 --fine-tune-iters=2 --no-plot,
+rllib/examples/algorithms/vpg_custom_algorithm.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/algorithms/vpg_custom_algorithm.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/centralized_critic.py,cpu,--framework=torch --stop-iters=1,
+rllib/examples/checkpoints/checkpoint_by_custom_criteria.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0,
+rllib/examples/connectors/flatten_observations_dict_space.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/connectors/flatten_observations_dict_space.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/connectors/prev_actions_prev_rewards.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/connectors/prev_actions_prev_rewards.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/connectors/single_agent_observation_preprocessor.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/connectors/single_agent_observation_preprocessor.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/curiosity/count_based_curiosity.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/curiosity/count_based_curiosity.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/curiosity/euclidian_distance_based_curiosity.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/curiosity/euclidian_distance_based_curiosity.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/curriculum/curriculum_learning.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/curriculum/curriculum_learning.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/envs/agents_act_in_sequence.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --num-agents=2,
+rllib/examples/envs/agents_act_in_sequence.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --num-agents=2,
+rllib/examples/envs/async_gym_env_vectorization.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/envs/async_gym_env_vectorization.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/envs/classes/multi_agent/bandit_envs_recommender_system.py,cpu,,
+rllib/examples/envs/custom_gym_env.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/envs/custom_gym_env.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/envs/env_rendering_and_recording.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --env=CartPole-v1 --no-tune,
+rllib/examples/envs/env_rendering_and_recording.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --env=CartPole-v1 --no-tune,
+rllib/examples/envs/env_w_protobuf_observations.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/envs/env_w_protobuf_observations.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/evaluation/custom_evaluation.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/evaluation/custom_evaluation.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/evaluation/evaluation_parallel_to_training.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --evaluation-parallel-to-training --evaluation-interval=1 --evaluation-num-env-runners=2,
+rllib/examples/evaluation/evaluation_parallel_to_training.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --evaluation-parallel-to-training --evaluation-interval=1 --evaluation-num-env-runners=2,
+rllib/examples/fault_tolerance/crashing_and_stalling_env.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=4 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/fault_tolerance/crashing_and_stalling_env.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=4 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/gpus/float16_training_and_inference.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/gpus/fractional_gpus_per_learner.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=1 --num-gpus-per-learner=0.25,
+rllib/examples/gpus/gpus_on_env_runners.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/hierarchical/hierarchical_training.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/hierarchical/hierarchical_training.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/inference/policy_inference_after_training.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --num-episodes-during-inference=1,
+rllib/examples/learners/ppo_with_custom_loss_fn.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/learners/ppo_with_custom_loss_fn.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/learners/ppo_with_torch_lr_schedulers.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/learners/ppo_with_torch_lr_schedulers.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/learners/separate_vf_lr_and_optimizer.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/learners/separate_vf_lr_and_optimizer.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/metrics/custom_metrics_in_algorithm_training_step.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/metrics/custom_metrics_in_algorithm_training_step.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/multi_agent/custom_heuristic_policy.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --num-agents=2,
+rllib/examples/multi_agent/custom_heuristic_policy.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --num-agents=2,
+rllib/examples/multi_agent/multi_agent_cartpole.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --num-agents=2,
+rllib/examples/multi_agent/multi_agent_cartpole.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --num-agents=2,
+rllib/examples/multi_agent/pettingzoo_independent_learning.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --num-agents=2,
+rllib/examples/multi_agent/pettingzoo_independent_learning.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --num-agents=2,
+rllib/examples/multi_agent/pettingzoo_parameter_sharing.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune --num-agents=2,
+rllib/examples/multi_agent/pettingzoo_parameter_sharing.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune --num-agents=2,
+rllib/examples/multi_agent/self_play_with_open_spiel.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=0 --num-episodes-human-play=0 --no-tune,
+rllib/examples/multi_agent/self_play_with_open_spiel.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=1 --num-episodes-human-play=0 --no-tune,
+rllib/examples/offline_rl/cartpole_recording.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=2 --num-learners=0 --num-gpus-per-learner=0,
+rllib/examples/ray_tune/custom_experiment.py,cpu,,
+rllib/examples/ray_tune/custom_logger.py,cpu,,
+rllib/examples/ray_tune/custom_progress_reporter.py,cpu,,
+rllib/examples/rl_modules/custom_lstm_rl_module.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
+rllib/examples/rl_modules/custom_lstm_rl_module.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --num-agents=2 --stop-reward-pretraining=10,
