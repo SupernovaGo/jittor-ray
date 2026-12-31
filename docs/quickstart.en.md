@@ -86,4 +86,21 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 
 `torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation`, `head_fcnet_activation`, `hidden_layer_activation`, `feature_net_activation`, `inverse_net_activation` and `forward_net_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
 
+## Lightning and TensorBoard
+
+The [launcher](../examples/lightning_tensorboard.py) runs Ray's original script for five epochs on two CPU workers. The script cleans up its temporary logs when it finishes.
+
+Run from the repository root in a dedicated CPU environment with Torch dependencies installed and the shim configured above. Before importing Lightning, the launcher calls `torch.compat_report_torch_api_version(True)` in the Jittor driver and workers so Lightning can select the appropriate Torch API. This setting is process-local. For a reference run, use a separate native environment and pass `--backend torch`. The native run skips the compatibility call.
+
+```bash
+python -m pip install pytorch-lightning==2.2.5 torchmetrics==0.11.4 tensorboard==2.19.0
+export CUDA_VISIBLE_DEVICES="" RAY_TRAIN_V2_ENABLED=0
+tracking="$STATE/ray-examples/experiment_tracking"
+mkdir -p "$tracking"
+for name in lightning_exp_tracking_tensorboard.py lightning_exp_tracking_model_dl.py; do
+    curl -fL "https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/$name" -o "$tracking/$name"
+done
+python examples/lightning_tensorboard.py --backend jittor --directory "$tracking"
+```
+
 [Official examples](upstream-guide.en.md) · [Testing](testing.en.md)

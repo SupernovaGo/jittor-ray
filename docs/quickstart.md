@@ -86,4 +86,21 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 
 `torch_model_config` 接受字典或 `DefaultModelConfig` 实例，返回浅拷贝的字典。只在顶层的 `fcnet_activation`、`conv_activation`、`head_fcnet_activation`、`hidden_layer_activation`、`feature_net_activation`、`inverse_net_activation` 和 `forward_net_activation` 中将 `relu`、`elu`、`silu` 转成 `ReLU`、`ELU`、`SiLU`。保留自定义对象和原配置。验收时单独记录显式配置与默认配置。
 
+## Lightning 与 TensorBoard
+
+[运行示例](../examples/lightning_tensorboard.py)在两个 CPU 训练进程中执行 Ray 的原始训练脚本，共 5 个 epoch。脚本使用临时目录，结束后清理日志。
+
+从仓库根目录在单独的 CPU 环境中执行。确保已安装 Torch 依赖并完成上文的兼容层设置。启动器在主进程和 Ray 训练进程导入 Lightning 前调用 `torch.compat_report_torch_api_version(True)`，供 Lightning 选择对应的 Torch API。设置仅用于本次运行的 Jittor 进程。使用独立原生环境对照时改为 `--backend torch`，原生环境不会调用该接口。
+
+```bash
+python -m pip install pytorch-lightning==2.2.5 torchmetrics==0.11.4 tensorboard==2.19.0
+export CUDA_VISIBLE_DEVICES="" RAY_TRAIN_V2_ENABLED=0
+tracking="$STATE/ray-examples/experiment_tracking"
+mkdir -p "$tracking"
+for name in lightning_exp_tracking_tensorboard.py lightning_exp_tracking_model_dl.py; do
+    curl -fL "https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/$name" -o "$tracking/$name"
+done
+python examples/lightning_tensorboard.py --backend jittor --directory "$tracking"
+```
+
 [官方示例](upstream-guide.md) · [测试](testing.md)
