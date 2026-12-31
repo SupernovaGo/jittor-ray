@@ -2,6 +2,8 @@
 
 [English](upstream-guide.en.md)
 
+[离线训练与调参](offline-train.md)
+
 使用固定上游提交的教程与命令：
 
 - [Ray 2.48.0](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd)

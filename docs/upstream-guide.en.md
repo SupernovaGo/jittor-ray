@@ -2,6 +2,8 @@
 
 [中文](upstream-guide.md)
 
+[Offline training and tuning](offline-train.en.md)
+
 Use the tutorials and commands from the pinned upstream revision:
 
 - [Ray 2.48.0](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd)
