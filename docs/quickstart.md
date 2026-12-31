@@ -39,6 +39,24 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 内置任务使用 CPU 及固定 float32 权重/输入。原始观测、缓存与报告放在 `$STATE`，每次运行使用新的输出文件。GPU 任务需要相应平台 SDK 和独立验收。
 
+## 运行两个 FashionMNIST 训练示例
+
+[启动器](../examples/train_fashion_mnist.py)在每个 Jittor 训练进程首次导入 torchvision 时选择下方指定的源码。CPU 入门示例运行原脚本，使用 4 个训练进程。图像分类示例调用原训练函数，使用 2 个进程，每个进程的批大小为 64，训练 1 轮。使用各自默认的缓存目录，入门示例读取 `/tmp/data`，分类示例读取 `~/data`。首次下载需要联网。离线时先将解压后的 FashionMNIST 文件放在对应目录的 `FashionMNIST/raw/` 下。
+
+在已配置兼容层的独立 CPU 环境运行以下命令。原生对照请在单独的 PyTorch 环境安装匹配的 torchvision，改用 `--backend torch`。在已配置 CUDA 的环境中可传入 `--device cuda`，两个示例均使用原训练函数和两个单卡进程。
+
+```bash
+python -m pip install pillow tqdm filelock
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
+python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
+```
+
 ## 在 Ray 训练进程中使用 FashionMNIST
 
 分布式训练入门和图像分类复测使用 Jittor `2f78cfaa`。将 `VISION_SOURCE` 设为各训练进程均可读取的 [torchvision 源码根目录](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707)，其下应有 `torchvision/`。复测使用该提交的 Windows 检出副本，换行符为 CRLF。

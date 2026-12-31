@@ -39,6 +39,24 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 The included task uses CPU and fixed float32 weights/inputs. Raw observations, caches and reports live under `$STATE`; use a new output filename for each run. GPU tasks require their platform SDK and separate validation.
 
+## Run the two FashionMNIST training examples
+
+The [launcher](../examples/train_fashion_mnist.py) selects the source tree below on the first torchvision import in each Jittor worker. On CPU the quickstart runs the original script with four workers. Classification runs the upstream training function for one epoch with two workers and a batch size of 64 per worker. The quickstart reads `/tmp/data` and classification reads `~/data`. The first download requires network access. Offline, place the extracted files under `FashionMNIST/raw/` in the respective directories.
+
+Run these commands in the dedicated CPU environment with the shim enabled. For a reference run install a matching torchvision in a separate PyTorch environment and pass `--backend torch`. With CUDA configured, `--device cuda` runs both training functions with two workers and one GPU per worker.
+
+```bash
+python -m pip install pillow tqdm filelock
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
+python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
+```
+
 ## Use FashionMNIST in Ray training workers
 
 The distributed training and image classification retests used Jittor `2f78cfaa`. Set `VISION_SOURCE` to the [torchvision source root](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) on storage accessible to each worker. It should contain the `torchvision/` directory. The retest used a Windows checkout with CRLF line endings.
