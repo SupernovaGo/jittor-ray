@@ -2,6 +2,8 @@
 
 [中文](quickstart.md)
 
+[Ray Data image roundtrip and classification](ray-data-images.en.md)
+
 Use separate Jittor and native PyTorch environments. Jittor needs a C++ compiler and complete Python development headers.
 
 ```bash

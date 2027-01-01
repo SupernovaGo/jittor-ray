@@ -2,6 +2,8 @@
 
 [English](quickstart.en.md)
 
+[Ray Data 图片读写与分类](ray-data-images.md)
+
 分别准备 Jittor 与原生 PyTorch 环境。Jittor 需要 C++ 编译器和完整的 Python 开发头文件。
 
 ```bash
