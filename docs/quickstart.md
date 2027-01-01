@@ -72,6 +72,8 @@ select_vision()
 
 ## RLlib 的 Torch 激活层配置
 
+[RLlib 示例配置](rllib-config.md)
+
 Ray 2.48 的部分模型需要一个可无参构造的激活层。当 `relu` 解析到需要输入张量的函数时，可在创建模块前显式选择层名。在已安装 RLlib 的环境中，从仓库根目录运行以下代码。
 
 ```python

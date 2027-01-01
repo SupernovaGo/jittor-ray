@@ -72,6 +72,8 @@ For examples that create workers, register the setup function with `ray.init(run
 
 ## Torch activation settings for RLlib
 
+[RLlib example configurations](rllib-config.en.md)
+
 Some Ray 2.48 models expect an activation layer that can be constructed without arguments. If `relu` resolves to a function requiring a tensor, specify the layer name before building the module. Run this from the repository root with RLlib installed.
 
 ```python
