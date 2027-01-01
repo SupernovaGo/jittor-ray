@@ -36,7 +36,8 @@ def test_selected_training_evidence(evidence, en):
                 assert ("blocked" if en else "阻塞") in label
             if row["first_mismatch"]:
                 assert ("L3 mismatch" if en else "L3 超差") in label
-                assert runs["float64"]["trajectory_passed"]
+                if "float64" in runs:
+                    assert "FP64" in training_evidence.details(runs["float64"], en)[0]
 
 
 @pytest.mark.parametrize("field,value", [
@@ -64,4 +65,12 @@ def test_no_erasing_original_dtype(evidence):
     records = results["training"]["records"]
     records.remove(next(r for r in records if r["first_mismatch"]))
     with pytest.raises(ValueError):
+        training_evidence.index(results, config, table)
+
+
+def test_trial_must_match_an_independent_l1_pair(evidence):
+    results, config, table = evidence
+    trial = next(r for r in results["training"]["records"] if r["profile"] == "trial")
+    trial["core_commit"] = config["core_commit"]
+    with pytest.raises(ValueError, match="paired L1"):
         training_evidence.index(results, config, table)

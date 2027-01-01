@@ -1696,7 +1696,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 通过 | Jittor 通过 (`ba74acb7d7e6`) · PyTorch 通过 (`9409b77e3d75`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_logger.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，固定回报和策略损失日志 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`ba74acb7d7e6`) · PyTorch 通过 (`9409b77e3d75`)<br>FP32 · 2.35e-07 / 2.42e-07 / 2.46e-07 · 所选路径不含恢复 · `ccc78af1537a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1712,7 +1712,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 通过 | Jittor 通过 (`eace01877528`) · PyTorch 通过 (`49569b6ccb25`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三策略映射和报告列 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`eace01877528`) · PyTorch 通过 (`49569b6ccb25`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `8c353786f8ff`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1879,7 +1879,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`c4d276d9` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 · layer_1=32, layer_2=64, lr=0.001, batch_size=32 | 基线 L1 失败<br>锁定版 92efde5b 合成数据 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败<br>c4d276d9 合成数据 通过 | Jittor 失败 (`86eb2f82675d`) · PyTorch 通过 (`96e32324146b`)<br>Jittor 失败 (`f3c14b375a1a`) · PyTorch 通过 (`9da3087162eb`)<br>Jittor 失败 (`b45a5caf4219`) · PyTorch 通过 (`c1456ee243d4`)<br>Jittor 失败 (`2375acac0c4b`) · PyTorch 通过 (`ceff4123446e`)<br>Jittor 通过 (`8bc8bff732ea`) · PyTorch 通过 (`dab6d87bb364`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`c4d276d9` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 · layer_1=32, layer_2=64, lr=0.001, batch_size=32<br>L2/L3 · `c4d276d9` · Lightning 1.9.5，合成 MNIST，批量 32 · 1 个进程 · x86_64 | 基线 L1 失败<br>锁定版 92efde5b 合成数据 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败<br>c4d276d9 合成数据 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 失败 (`86eb2f82675d`) · PyTorch 通过 (`96e32324146b`)<br>Jittor 失败 (`f3c14b375a1a`) · PyTorch 通过 (`9da3087162eb`)<br>Jittor 失败 (`b45a5caf4219`) · PyTorch 通过 (`c1456ee243d4`)<br>Jittor 失败 (`2375acac0c4b`) · PyTorch 通过 (`ceff4123446e`)<br>Jittor 通过 (`8bc8bff732ea`) · PyTorch 通过 (`dab6d87bb364`)<br>FP32 · 5.31e-06 / 5.31e-06 / 5.31e-06 · 所选路径不含恢复 · `9bd5036b2709` · 第 1 步 `updated/layer_1.weight`<br>FP64 · 9.37e-16 / 2.55e-15 / 4.25e-15 · 所选路径不含恢复 · `a73e92a077ac`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |

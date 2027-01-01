@@ -1696,7 +1696,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 Pass | Jittor Pass (`ba74acb7d7e6`) · PyTorch Pass (`9409b77e3d75`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_logger.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, fixed return and policy loss logging · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`ba74acb7d7e6`) · PyTorch Pass (`9409b77e3d75`)<br>FP32 · 2.35e-07 / 2.42e-07 / 2.46e-07 · No restore in this path · `ccc78af1537a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1712,7 +1712,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 Pass | Jittor Pass (`eace01877528`) · PyTorch Pass (`49569b6ccb25`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three policy mappings and reporter columns · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`eace01877528`) · PyTorch Pass (`49569b6ccb25`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `8c353786f8ff`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1879,7 +1879,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`5683a577` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`c4d276d9` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch · layer_1=32, layer_2=64, lr=0.001, batch_size=32 | Baseline L1 Fail<br>Pinned 92efde5b Synthetic data Fail<br>5683a577 Synthetic data Fail<br>2f78cfaa Synthetic data Fail<br>c4d276d9 Synthetic data Pass | Jittor Fail (`86eb2f82675d`) · PyTorch Pass (`96e32324146b`)<br>Jittor Fail (`f3c14b375a1a`) · PyTorch Pass (`9da3087162eb`)<br>Jittor Fail (`b45a5caf4219`) · PyTorch Pass (`c1456ee243d4`)<br>Jittor Fail (`2375acac0c4b`) · PyTorch Pass (`ceff4123446e`)<br>Jittor Pass (`8bc8bff732ea`) · PyTorch Pass (`dab6d87bb364`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`5683a577` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`c4d276d9` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch · layer_1=32, layer_2=64, lr=0.001, batch_size=32<br>L2/L3 · `c4d276d9` · Lightning 1.9.5, synthetic MNIST, batch 32 · 1 worker · x86_64 | Baseline L1 Fail<br>Pinned 92efde5b Synthetic data Fail<br>5683a577 Synthetic data Fail<br>2f78cfaa Synthetic data Fail<br>c4d276d9 Synthetic data Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Fail (`86eb2f82675d`) · PyTorch Pass (`96e32324146b`)<br>Jittor Fail (`f3c14b375a1a`) · PyTorch Pass (`9da3087162eb`)<br>Jittor Fail (`b45a5caf4219`) · PyTorch Pass (`c1456ee243d4`)<br>Jittor Fail (`2375acac0c4b`) · PyTorch Pass (`ceff4123446e`)<br>Jittor Pass (`8bc8bff732ea`) · PyTorch Pass (`dab6d87bb364`)<br>FP32 · 5.31e-06 / 5.31e-06 / 5.31e-06 · No restore in this path · `9bd5036b2709` · step 1 `updated/layer_1.weight`<br>FP64 · 9.37e-16 / 2.55e-15 / 4.25e-15 · No restore in this path · `a73e92a077ac`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |

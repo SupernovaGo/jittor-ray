@@ -225,8 +225,10 @@ def render(config,results,en):
                 evidence += '<br>' + result
             comparisons = training.get((task['id'], d.lower()), {})
             if comparisons:
-                scope += f"<br>L2/L3 · `{config['core_commit'][:8]}` · "
-                scope += training_evidence.details(next(iter(comparisons.values())), en)[1]
+                reference = comparisons["float32"]
+                revision = reference.get("core_commit", config["core_commit"])
+                scope += f"<br>L2/L3 · `{revision[:8]}` · "
+                scope += training_evidence.details(reference, en)[1]
                 for row in comparisons.values():
                     name, _, summary = training_evidence.details(row, en)
                     label += '<br>' + name

@@ -5749,6 +5749,166 @@
         "tf32": false,
         "reference_onednn": false,
         "trajectory_passed": true
+      },
+      {
+        "task": "task-725e79737c9c",
+        "device": "cpu",
+        "source": "rllib/examples/ray_tune/custom_logger.py",
+        "source_sha256": "b010321ac5866e8a4b0cf68943e150e96e069339d0cae71f9dc8adb3d84b98f1",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.3469328880310059e-07,
+          2.421438694000244e-07,
+          2.4586915969848633e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "0ca3b09d77b13649a473d2b3b7ca3a5b07fb666750fedea22c0d2feac0c30838",
+        "inputs": {
+          "torch": "4986392740b8721dd60f2347095e4cc1f8b9cb35fddbadfc7e71d54f8d0ae62e",
+          "torch-repeat": "3dac7a003b647adcbfcd377f09957aafece9defd366d2e9e849cf6b30ca219c3",
+          "jittor": "bbd1138ca4dd84fed6766967b40989881dbb28b558d0ae196ea48e60c08aebce"
+        },
+        "reports": [
+          "ccc78af1537aba01520789753c7859e82ca6cec7e6d59a90fa82c22995765fb1"
+        ],
+        "batch": 64,
+        "fixture_sha256": "d54c3c906ec106d2dda29044ca1834b89d2a05b74aa88e5b9e1cc3920ee7eb2a",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7dca7e3403b5",
+        "device": "cpu",
+        "source": "rllib/examples/ray_tune/custom_progress_reporter.py",
+        "source_sha256": "39b7880fc708288b1c0822f76663b99b57a5451987b67ae96935225274861590",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "476dfe47ae3a62403d49f3802d6154019915732d0a24109d32ce65acb638dcb4",
+        "inputs": {
+          "torch": "5f734630b60900c4bff944ddc2a70385da3cf227441993f054237aa803f7177f",
+          "torch-repeat": "0fe024e1392dd236fb4b653a800ec4b2d8780b8f64137540933a6bc02a1acd48",
+          "jittor": "087dafa4d7e0bfe13f03937b77023983b343741142a4094b54ce859001873240"
+        },
+        "reports": [
+          "8c353786f8ff877362aca3c52cee4d9ca6612ebbc2a8bf0bb52a7e84b7d0b75e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "09cef2ea97dbdd2252fe9b0d42acb6d0527fb4cb255d271aaf0caff96d6f7a01",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ebf3b19687c6",
+        "device": "cpu",
+        "source": "python/ray/tune/examples/mnist_ptl_mini.py",
+        "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+        "profile": "trial",
+        "core_commit": "c4d276d954fcfa76fbaa3e608c10d6eb65566e64",
+        "trial_config": {
+          "layer_1": 32,
+          "layer_2": 64,
+          "batch_size": 32,
+          "lr": 0.001
+        },
+        "launcher_sha256": "9e48791df4713ccb9c4a2a9fb0b82966e1a4b38db01f38a14fd69a2ed37274c8",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          5.3085386753082275e-06,
+          5.3085386753082275e-06,
+          5.3085386753082275e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/layer_1.weight",
+          "max_abs": 5.3085386753082275e-06
+        },
+        "measurement_sha256": "dd4770ebaaf1869ec2b06e442991433c3ffe3d321ac9e3b90f65ddfd941ff324",
+        "comparator_sha256": "7ee22cd4fea744fdfc4ff7ce9db128a7af19954f335974be5e4d08b8b1923c6f",
+        "inputs": {
+          "torch": "0b201204af3b6d3317ccff811f8e07189d330fbe4ee66c69d8521611e3241f44",
+          "torch-repeat": "b9840f0e79d9cc40d279580f96ee43cfd815249a6f63ec015d5f2ec6c0c435e7",
+          "jittor": "df0d7cd619098eb3a5618b274ed42a1d33bff2685625af585842ef7d001d3e62"
+        },
+        "reports": [
+          "9bd5036b27097a31ab508d6196b4258de408bbb28aa2b8f561c288b464e5c1b4"
+        ],
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-ebf3b19687c6",
+        "device": "cpu",
+        "source": "python/ray/tune/examples/mnist_ptl_mini.py",
+        "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+        "profile": "trial",
+        "core_commit": "c4d276d954fcfa76fbaa3e608c10d6eb65566e64",
+        "trial_config": {
+          "layer_1": 32,
+          "layer_2": 64,
+          "batch_size": 32,
+          "lr": 0.001
+        },
+        "launcher_sha256": "9e48791df4713ccb9c4a2a9fb0b82966e1a4b38db01f38a14fd69a2ed37274c8",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.367506770274758e-16,
+          2.546574062733953e-15,
+          4.250072516143177e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "726e64014c7e5f2bb8bd92faac1d5bf28303867f312a86ff170952e8e273ce3d",
+        "comparator_sha256": "726e64014c7e5f2bb8bd92faac1d5bf28303867f312a86ff170952e8e273ce3d",
+        "inputs": {
+          "torch": "e289e4a59e5d2938f545d8c646f9e2dc4536c9b1f20839fafa2e63f48ef330bf",
+          "torch-repeat": "8fe9f2077ab7c98c91374c161983024398e613e15ca1ae660561a69bae407043",
+          "jittor": "5161ce7e469bcdccf0211e05ee0ae482719f47a7b89f3e789b8a45393488176c"
+        },
+        "reports": [
+          "a73e92a077ac761a236e0ab08ec2819edcab3fed773925da93ee246d4570d428"
+        ],
+        "trajectory_passed": true
       }
     ]
   }
