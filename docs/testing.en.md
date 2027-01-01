@@ -67,3 +67,17 @@ Install the integration package and Ray RLlib 2.48.0. In an isolated Jittor CPU 
 CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=0 python tools/check_rllib_activation.py --backend jittor
 CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=1 python tools/check_rllib_activation.py --backend jittor
 ```
+
+<a id="training-comparisons"></a>
+
+## Training comparisons for official examples
+
+[Validation](validation.en.md) lists selected configurations by device. L2 and L3 use Ray 2.48.0, Jittor `92efde5b` and an independent PyTorch 2.11.0+cu128 environment. Each comparison runs a native reference, a native repeat and Jittor in separate processes on the same device with seed 2026. Checks cover starting weights, inputs, shapes, dtypes, tensor placement and zero Jittor fallbacks per process. The native repeats have zero maximum absolute error at all three steps.
+
+- L2 covers outputs, loss, all trainable parameter gradients and differentiable input gradients before the first update. Integer tokens are checked by value along with embedding parameter gradients.
+- L3 also checks three consecutive losses, gradients, updated parameters and step continuity. Restore coverage is explicit. Restoring weights alone leaves optimizer state untested. The pinned Accelerate run stopped during full-model serialization. Its numerical results are retained and the workflow remains blocked.
+- Each element must satisfy `|candidate − reference| ≤ 1e-6 + 1e-5 × |reference|`. The three numbers give maximum absolute errors over fields and ranks at steps 1 through 3. Decisions use elementwise reports. A first-step mismatch confined to updated parameters preserves L2 and fails L3. FP64 reruns appear alongside the original FP32 outcomes.
+
+RLlib replays native experience and weights in a local Learner. Checks cover policy outputs, action log probabilities, losses, gradients and PPO values, separately for each trainable policy. Standard PPO replays three times within one iteration. VPG and configurations marked “three iterations” update once per iteration. Coverage is limited to selected training batches and excludes complete environment sampling sequences, convergence and performance.
+
+The `training.records` section of the [ledger](../support/results.json) stores SHA-256 digests of the official source, measurement code, three runs and comparison reports. Validation displays the first 12 characters of the first report digest. Run `python tools/support_matrix.py` to check records and generated pages. Raw tensors and logs remain outside Git.

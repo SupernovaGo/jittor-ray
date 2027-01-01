@@ -12,6 +12,7 @@ import re
 import l1_baseline
 import l1_retest
 import unit_retest
+import training_evidence
 from runtime import ROOT, verify_sources, measurement_hashes, payload_digest
 
 
@@ -140,6 +141,7 @@ def render(config,results,en):
     if meta:
         table = l1_baseline.load(meta, config, items[1:])
     retests = l1_retest.index_revisions(results, config, table)
+    training = training_evidence.index(results, config, table)
     if meta:
         title = 'L1 example results' if en else 'L1 示例对照表'
         link = f'[{title}](l1-baseline{suffix}.md)'
@@ -221,6 +223,17 @@ def render(config,results,en):
                 label += '<br>' + name
                 scope += '<br>' + selection
                 evidence += '<br>' + result
+            comparisons = training.get((task['id'], d.lower()), {})
+            if comparisons:
+                scope += f"<br>L2/L3 · `{config['core_commit'][:8]}` · "
+                scope += training_evidence.details(next(iter(comparisons.values())), en)[1]
+                for row in comparisons.values():
+                    name, _, summary = training_evidence.details(row, en)
+                    label += '<br>' + name
+                    evidence += '<br>' + summary
+                caption = 'Three-step max abs. errors' if en else '三步最大绝对差'
+                evidence += f'<br>[{caption}](testing{suffix}.md#training-comparisons)'
+                uncovered = 'Other configurations' if en else '其他配置'
             links.append(f"[{label}](validation{suffix}.md#{task['id']})")
             validation.append(f'| {d} | {scope} | {label} | {evidence} | {uncovered} |')
         usage = ''

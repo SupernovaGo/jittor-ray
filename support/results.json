@@ -2832,5 +2832,2924 @@
       "native_torch": "2.11.0+cu128",
       "hardware": "x86_64 CPU"
     }
-  ]
+  ],
+  "training": {
+    "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+    "core_commit": "92efde5bfc62848c13f9512ad85567c223f8bb7d",
+    "torch": "2.11.0+cu128",
+    "atol": 1e-06,
+    "rtol": 1e-05,
+    "seed": 2026,
+    "steps": 3,
+    "records": [
+      {
+        "task": "task-5bd94c415348",
+        "device": "cpu",
+        "source": "python/ray/train/examples/pytorch/torch_quick_start.py",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "profile": "fashion",
+        "workers": 4,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          8.195638656616211e-08,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "inputs": {
+          "torch": "e90c862cc73fec9cb92c942dea98089fc48ac00a98fbb6cf24807dba7111f303",
+          "torch-repeat": "8171b77414520b83d4658190515643e6f76b598e721cb8eaf82979e3367e0b84",
+          "jittor": "38c2762bb24b54cc67caba2f911fb712b150ce3a386e7c99bf902d15494a18c2"
+        },
+        "reports": [
+          "7d1a82764840ffbd1b152d3ede22cd4b576bf325699fc203b348e37859bbc134",
+          "617a92554f9b94586b3ea1dcd93adea0be06642dd90da39fe7baeca2c49b20d5"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5bd94c415348",
+        "device": "cuda",
+        "source": "python/ray/train/examples/pytorch/torch_quick_start.py",
+        "source_sha256": "bd0e44e523790f80654675547b66f6f0d598a8c1ef616155fdf89f83f7c2b5cd",
+        "profile": "fashion",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.470348358154297e-08,
+          4.470348358154297e-08,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "inputs": {
+          "torch": "1dcdb5acad7888012b5d73420ffb1033b07e7fa9426634133c1a07be5d4c060d",
+          "torch-repeat": "f0f84e34fcb9ec013c6dd66333488a2b16c691e4f8eae30b1f03ff86d165880d",
+          "jittor": "613eaa2bcc9ff469fdfe4de126325990afbd30e11c60c7b9759492d5d02b5f2c"
+        },
+        "reports": [
+          "fd5f049f54cb366fc6bead4834a83441e74f632994240a07a9e36bf8a2624faa",
+          "ef94fde1ab2e27e17f499b29475b53797b7fc8d74df99b3b23d0530dce11d6a5"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-2c4f93f7e272",
+        "device": "cpu",
+        "source": "python/ray/train/examples/pytorch/torch_fashion_mnist_example.py",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "profile": "fashion_no_dropout",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.384185791015625e-07,
+          2.384185791015625e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "1c61d3a921ade05294a014683bb4cf2433737497a17df426ec5e04f2b422ed2e",
+        "inputs": {
+          "torch": "09448c826968935596378991dbdfe80e25d9110b39c7759c38606bb19b473bc3",
+          "torch-repeat": "3f2a0733d1c56fe1e7c4e2f3f9bb6cd0ca8f0528a459b4991b55d0747987228a",
+          "jittor": "67b0b7aad4e6d620624d0415043d41c1770a65a6ac2db937ba8d8f6c73b3e811"
+        },
+        "reports": [
+          "25d10dfb8ebaa97b2c82f114be930134dffbc0351694c95788f66785eb8dd6ed",
+          "239c75bc19900c37b2e7106e60d234cbe667e0191bd750f04bcb70a921d26f7e"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-2c4f93f7e272",
+        "device": "cuda",
+        "source": "python/ray/train/examples/pytorch/torch_fashion_mnist_example.py",
+        "source_sha256": "a2621bfde9a93e16c73f4ccec8ec97b7a462379d0e7258cc6fe47a040b0a6dbf",
+        "profile": "fashion_no_dropout",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          8.940696716308594e-08,
+          8.940696716308594e-08,
+          7.450580596923828e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "1c61d3a921ade05294a014683bb4cf2433737497a17df426ec5e04f2b422ed2e",
+        "inputs": {
+          "torch": "9612b9021f39d2363634d0cf133ec419d417059a09d1ef4ff1f91bd29f8d0571",
+          "torch-repeat": "23fc5185f982c2e194eeb1d14e34c727e2101789f20ef9514d890224933a3311",
+          "jittor": "db4d24f181ded308c9b4d436aa660cf3ee83882209452d6b45a498afdce03321"
+        },
+        "reports": [
+          "0d7aa1fb2e9275caa22320c4b4c9ec9b946f203cbd6ceff883d5d22db3e1e1db",
+          "061dc6f6079646d365775302b06047cc53bb43fe947ba8bd57f5bd069159232a"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-b5fdc532326a",
+        "device": "cpu",
+        "source": "python/ray/tune/examples/mnist_pytorch.py",
+        "source_sha256": "40c25307dc7f77d6c7026a9b68b34f8494f4213c41dffc62ea51a2864efbe481",
+        "profile": "mnist",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          5.960464477539062e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "inputs": {
+          "torch": "c8052e990993d0edcfa917943df8d077e711d8d2eed6467e4ac43d2c7edc0e1c",
+          "torch-repeat": "232a53c3fa36c3ace5d4fa0f1d43289245ed90377a7281732873130f85f94a59",
+          "jittor": "53315e5a15376a9509880ce10a491b4e8b1ae71ba059dd8daf6250fbdaceac9a"
+        },
+        "reports": [
+          "5d7f6f884746339d9b4a068254e825df568a3f80a5273aa4a88fea51afccaf0f",
+          "3e6ed15654a591aff2fdd068321a7ac509adb65d039562091c8a9b5a945b23a4"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-b5fdc532326a",
+        "device": "cuda",
+        "source": "python/ray/tune/examples/mnist_pytorch.py",
+        "source_sha256": "40c25307dc7f77d6c7026a9b68b34f8494f4213c41dffc62ea51a2864efbe481",
+        "profile": "mnist",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.2351741790771484e-08,
+          4.470348358154297e-08,
+          5.960464477539063e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "inputs": {
+          "torch": "0f90f8202d7e8cbeda777c5839f6c28f3093d91d1a9b770746b319317f02427e",
+          "torch-repeat": "b90e4e96ba5f8a71eb874f3e658c0259e7b8f7a0688677a25450fc9560d16e0b",
+          "jittor": "e0349590702cf674095506914986157abfe576c251bad2d21b4a1b8d20b46ad8"
+        },
+        "reports": [
+          "a1919861f0b950766b0389f8cee6e1fb25c91a01f166551d8f5060024ba23e1e",
+          "91a61796381ff0003cc90c832575b4a500178af6917dbd2f565d02191806aa43"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-16f5a30fa9ea",
+        "device": "cpu",
+        "source": "python/ray/train/examples/pytorch/tune_torch_regression_example.py",
+        "source_sha256": "7dc5bbe848612cf4c7f8db663e7ac659e86d5d469563b504e778cd76b81c2e01",
+        "profile": "regression",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "replay",
+        "max_abs": [
+          1.1920928955078125e-07,
+          1.1920928955078125e-07,
+          4.470348358154297e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56c70112369511b5f5d5a4c5a648f2165ca6478c9421cba59ed3129c71f82220",
+        "inputs": {
+          "torch": "328480db5c853025c7934b08cb13aff8bdce93f27dc5717f6a87172622dcd97a",
+          "torch-repeat": "88fd835af06ce293cda90b29190236ab4992591e67b483f671eef61ee697dcdf",
+          "jittor": "f3de70b194216fbaf54632cc82fbc4b1ff08a0ecf501a8f9d74253817d62d40e"
+        },
+        "reports": [
+          "8731b38812d4c36a417c839256bf2cff17c38a03b9da9405b9f251a9b14dbdc3",
+          "b10ad91bcec0282e2e7c49383c6b87bbe1d46394e74a1afa2584641ba919ee56"
+        ],
+        "resume_sha256": "cd7609cb0af994a6da992d326f0b2206cfd3c5ed82593bd8c0ecbc36dd635f51",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-16f5a30fa9ea",
+        "device": "cuda",
+        "source": "python/ray/train/examples/pytorch/tune_torch_regression_example.py",
+        "source_sha256": "7dc5bbe848612cf4c7f8db663e7ac659e86d5d469563b504e778cd76b81c2e01",
+        "profile": "regression",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "replay",
+        "max_abs": [
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          1.4901161193847656e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56c70112369511b5f5d5a4c5a648f2165ca6478c9421cba59ed3129c71f82220",
+        "inputs": {
+          "torch": "47bb8497d18768c55779315100a1a3044816fe45ad004600886a7b6c5ab39af2",
+          "torch-repeat": "f5496fc41a281fe4227c0c0005ceba3bba2c3d434737c71db7d1853e226efda8",
+          "jittor": "048f63ee5f04f11a31fa38d5495830b07d2a7bd2d4f5c0fedab8cd92aced9b73"
+        },
+        "reports": [
+          "f39cf342ca873baf4b25fa12d6b44e141474ec505fc50b026de5a35ca225a0b5",
+          "65c22167a7b950dae7d2deb6434b93ca149a4a9fdc3b4891e9ab37f8b5e2daa1"
+        ],
+        "resume_sha256": "c197446dd2f12c816a5f2caeaebdf33e14a5b7e0318c46907de635399b40fb76",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-985bb70c8b7a",
+        "device": "cpu",
+        "source": "python/ray/train/examples/transformers/transformers_torch_trainer_basic.py",
+        "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+        "profile": "bert",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          1.1920928955078125e-07,
+          1.4901161193847656e-08,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "c6c7083d80f6c07c72eec281f6528a1f872bd134424d45f46b6ec2b914c2b494",
+        "inputs": {
+          "torch": "408bc084a62f0586c8720628b55f00cb146be5b3ec22364a803c622917c7ab21",
+          "torch-repeat": "e41ce86418b3a82c02c43d2161a0086e96dd5a40348eab6afee6afb3b344f14f",
+          "jittor": "16058c54ae4d2a7b119a69e5b1cd22c94a74293c0d84c02a8026013c55c7bb4d"
+        },
+        "reports": [
+          "12c2b3bda0c256a726970407e2c908f6b2faac02999fe73057ff725b27c27d51",
+          "77996478cc2bbe3393eef282d74622e9c495e4353fd8ac26d06b75272db5d788"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-985bb70c8b7a",
+        "device": "cuda",
+        "source": "python/ray/train/examples/transformers/transformers_torch_trainer_basic.py",
+        "source_sha256": "f0635269bbb82900931931ad76d20cb0bde466215a85f6f23912042c19e60650",
+        "profile": "bert",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          2.421438694000244e-08,
+          3.818422555923462e-08,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38151b00fd82bb67396ffccaea6d1ca3d6924256b24031489039526f3656a244",
+        "inputs": {
+          "torch": "006eb7f46de78c104a62c2b0383aaba81fc553ac41e600be6997119f99e59b31",
+          "torch-repeat": "ecf5f85aee3e9368a6865c293a280b4afe46bd8fa976303acbce7137fa6a3de4",
+          "jittor": "95ceadcbea7e95d921d68431385a122e90f027d9421337fba9f317e61ecc2c52"
+        },
+        "reports": [
+          "51540d4cdc3a772f776b6e18151e6bc45d1e3ba9f12bd4076ec09d08aa4334ed",
+          "fc0b3ff4ad9e1ab4aa4375492753b8d5272880296b44f4a646581bc03fb3a5a9"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-119542a936e6",
+        "device": "cpu",
+        "source": "python/ray/train/examples/accelerate/accelerate_torch_trainer.py",
+        "source_sha256": "bf68735759c92e3abde0d0cd1d6206a3c67df9459ed7a8903ae54fc9704bae6a",
+        "profile": "accelerate",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "save_failed",
+        "max_abs": [
+          1.6298145055770874e-08,
+          1.6298145055770874e-08,
+          2.2118911147117615e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38151b00fd82bb67396ffccaea6d1ca3d6924256b24031489039526f3656a244",
+        "inputs": {
+          "torch": "01e50efffc046b1fe6275e9aa510a58dbba6645a4c02e9bc08a612e0a64ac976",
+          "torch-repeat": "0aceef9b1f26cbe3297d276141e6e3449a0b4a3381a8f4f01e598aad62481a71",
+          "jittor": "99a2437172405b991e5f0ddd1da0c30b61364b3afeb6ad067f085167a81bca0f"
+        },
+        "reports": [
+          "ab6ea66dbe9eeb216a3ed9917bf97bbc1e7ed0cfb2d360b2a5bbf8d37171f1f0",
+          "ab9251f388900ede89840387e20ce7c0b33faee6f320e6eb67ed02922800e901"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-119542a936e6",
+        "device": "cuda",
+        "source": "python/ray/train/examples/accelerate/accelerate_torch_trainer.py",
+        "source_sha256": "bf68735759c92e3abde0d0cd1d6206a3c67df9459ed7a8903ae54fc9704bae6a",
+        "profile": "accelerate",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "save_failed",
+        "max_abs": [
+          2.0605511963367462e-08,
+          2.0489096641540527e-08,
+          2.2351741790771484e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38151b00fd82bb67396ffccaea6d1ca3d6924256b24031489039526f3656a244",
+        "inputs": {
+          "torch": "457d5dd536012ca6c3d3e16cf762f6f17f6c79fa34df4722cb03389b77e931fe",
+          "torch-repeat": "6e165c04bc95e157fa0ba4314740d4fed245a2809afd24b6faaa631223e04043",
+          "jittor": "2d71f8eabf11ab3326cf89f00460abbb1c7f040f5aaae8d17fe721c619992cea"
+        },
+        "reports": [
+          "e9b1ebe096f6fdb306feb59190ba1788c4f4ee54c5936b38253a484ce6cb6eb9",
+          "d6d3426e16cc59a1ca4ac8744c6378b84621740bed7274b4ade5712da66babea"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-f3a70e69fddc",
+        "device": "cpu",
+        "source": "python/ray/train/examples/experiment_tracking/lightning_exp_tracking_tensorboard.py",
+        "source_sha256": "dc16f87c1c08209be691cd00fd885e53b9b83f740ad9229da1943e31bd33126d",
+        "profile": "lightning",
+        "workers": 2,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          1.4901161193847656e-08,
+          3.632158041000366e-08,
+          4.470348358154297e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "5d630653caadb98d1dfa3049111769fc15067d83e132d0045025ce8b5346fadf",
+        "inputs": {
+          "torch": "2670dcfd3fb20395c14ff72cdaaf81d7e3fb9fdd34669c93adae9e702f91236e",
+          "torch-repeat": "707eccc737e3004a329279b723fb2fec7d5239f63a6b22ebae0dadc6e9c541b3",
+          "jittor": "772936f7855f8afb69e785fcc1e13ce1e6fba0a2e239a3f65440f901076ba7f1"
+        },
+        "reports": [
+          "c40aaafcc345751c819acbc459c46b621be605800c0e40bb8e32250edb66337f",
+          "b03b83d2ebfc3374fcbddb0748cc82f3258c22cf2bdec2be55b30de82d8fb319"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-bf570eb990e9",
+        "device": "cpu",
+        "source": "python/ray/air/examples/custom_trainer.py",
+        "source_sha256": "b042f7b719a932e7f0e090dc618555a5a239df4d162cbe82287af4ca4ff677bc",
+        "profile": "linear",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "x86_64",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "inputs": {
+          "torch": "069ae29d21c8801f9b86d3d397eeeab79d97ce958b04a4796a1e79244ec07204",
+          "torch-repeat": "230d66c017c18567a95ddffda977f50788f4c1a46a20e43aec29ed86440a1c54",
+          "jittor": "7d51fa9c60e1c4aa0043686bfa5a4ff13463ecbb195d8ccf57f5eeefcb46382f"
+        },
+        "reports": [
+          "af7522b32fdd5facecc668cb571dc488cbdd865a70736132121c40e261fba689",
+          "ce25f41f357516f83d223d407553ae2a754d6cf8865520312dcc0c6e81e9a3db"
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5d51496fd1c1",
+        "device": "cpu",
+        "source": "rllib/examples/metrics/custom_metrics_in_algorithm_training_step.py",
+        "source_sha256": "bb3162880c5e312854596187e8afe49b264798c04d19d6ef26994f503251183b",
+        "profile": "vpg",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1920928955078125e-07,
+          1.1920928955078125e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d68fd3bcbd81f867362b1f3ece475e3d5f08835ddac5d45c49110f3bb1e7bef0",
+        "inputs": {
+          "torch": "ab15fca755ba6619a8d8809d7a3bab5e547181d0db305c1c5f812470392ec4af",
+          "torch-repeat": "188a79f09e442d87bd526cbc35c21e2dab50207edf541eb122ac77f0c10870f5",
+          "jittor": "1f1b69c6c31daabda0d2cae302423912cf0c7e2fab5c79b68bbfc40390d7222b"
+        },
+        "reports": [
+          "6e4ae2a24bf9d99d6ef158dd5e00de18737f3593e2b62bf9c49be452859aa30c"
+        ],
+        "batch": 10,
+        "fixture_sha256": "8f5b2a77b13771bafe1c567c4e02f4da1ecfeb0ff080d3ab49d0dcd8d24b1ae4",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5d51496fd1c1",
+        "device": "cuda",
+        "source": "rllib/examples/metrics/custom_metrics_in_algorithm_training_step.py",
+        "source_sha256": "bb3162880c5e312854596187e8afe49b264798c04d19d6ef26994f503251183b",
+        "profile": "vpg",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          1.1920928955078125e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d68fd3bcbd81f867362b1f3ece475e3d5f08835ddac5d45c49110f3bb1e7bef0",
+        "inputs": {
+          "torch": "9240af08d1f70325e7299732cfb103e9784c9be1baa49f8c45e118c76497b6d9",
+          "torch-repeat": "a8689a954dad0a426bffad3bbca36cc749c4883950330825721aabdf32f5369a",
+          "jittor": "871a076a591658a7209ecb4d4dc8fbb25a663ec0556dd5e3d507cbc23c95bd30"
+        },
+        "reports": [
+          "2593ca2f81a238e889534ff02cc50cf998c6d0f8e09ae098d529854e0a704622"
+        ],
+        "batch": 10,
+        "fixture_sha256": "d57bbe58f39c5971ef437d10ba494149000fe40d12c386db909314cb0b5b568f",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-6e3704a828fc",
+        "device": "cpu",
+        "source": "rllib/examples/envs/custom_gym_env.py",
+        "source_sha256": "dc4c3ec58b22738fb42f69b0daf4154f8c7f591055e1b707b1af7a7d61554ed8",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.980232238769531e-07,
+          2.8312206268310547e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "1a8c9e80e2da3f6aed68de4c515ac103492ecba0b09f534cb9bdad494248093b",
+          "torch-repeat": "676bcfa2d818a60e8c12ea78f18b49741bca9957b38ddd2f201ac59e2bb4082f",
+          "jittor": "8cc8c3349ba561055cab594dcfe12f46c0fead9837b7c9c26b53f346c3111752"
+        },
+        "reports": [
+          "cc06b84edb9b0ebeb66593489eb914c75120c5985446803a496601c928c15f90"
+        ],
+        "batch": 64,
+        "fixture_sha256": "37f53cc068810d45227de89f913a9de735d12a4007aa3c8b7b0d362f7be746d0",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-6e3704a828fc",
+        "device": "cuda",
+        "source": "rllib/examples/envs/custom_gym_env.py",
+        "source_sha256": "dc4c3ec58b22738fb42f69b0daf4154f8c7f591055e1b707b1af7a7d61554ed8",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.6624107956886292e-07,
+          3.073364496231079e-07,
+          3.557652235031128e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "cfb397fb2dbda372c9805e428e66ce86f85c5139bdad709931868e3e60d6fceb",
+          "torch-repeat": "68818011662c6a68df14253252952d145960b301c55a1ab28e5cef38b73c2ff7",
+          "jittor": "b352bbb4190557ece9b28e900c6e4453c019720bd107772fe22d3ed4bf4abbba"
+        },
+        "reports": [
+          "22d05ee44c5530a0f72d20b82d07fb21c6299b2ec403fa037da26b18b66f9d9e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "3ec34110850d99ba977b97184c7dc45dd8ffcc1cedfd6e4b5880538b815d1396",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cpu",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          2.384185791015625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "fb6ab7ed12fa5963ee23d6d08dab0e08f5fcc528f83141b93bbdb288126167c4",
+          "torch-repeat": "193f57c3e5f3ea289dce2689e512f80344daa4465fb800efe05b27c55dc104b0",
+          "jittor": "0e101275eb6f5dece6427159b962a506ba9edd89cba261c1c917265129eb8d6c"
+        },
+        "reports": [
+          "ecfd53f8790ec3f53c2348e8675ea4ea42798421c51fe5711286de51917d6a44"
+        ],
+        "batch": 128,
+        "fixture_sha256": "886f54ba754123c9d7745ffd9999986ccd5fd5ce61fafcbdf41da85ee8032d46",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cpu",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7763568394002505e-15,
+          4.996003610813204e-16,
+          3.3937894022839643e-09
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "bccb8bbc1304892dc0ce6772156b9422011187461dab44da4c80365282df8efd",
+        "inputs": {
+          "torch": "bc62a43af4607378e6fd85e1d250eafd21dd51a90b56ec93e39234e0c3e0c752",
+          "torch-repeat": "63ea457a7f3513cbee1432e4959581b71becef96dd2703a42c8f214114e7cae0",
+          "jittor": "793e0479734ca1179e2971b8f6ef92a0cb9a93896d3cfbc63a8cc11e305ea44d"
+        },
+        "reports": [
+          "ef9cc948429c503b01882903614b9aa7b61a310921891b93ed9c83bd5c6398f0"
+        ],
+        "batch": 128,
+        "fixture_sha256": "886f54ba754123c9d7745ffd9999986ccd5fd5ce61fafcbdf41da85ee8032d46",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cuda",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.1420419216156006e-06,
+          2.1569430828094482e-06,
+          2.1569430828094482e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.0.weight",
+          "max_abs": 2.1420419216156006e-06
+        },
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "d0e4cb1b5f207d88196edc844d75bafc67b648ad103387401fab9291c7925055",
+          "torch-repeat": "c7faa944751dc7b2e771a5e81b44062d3245640f25a150b90069392b5c805415",
+          "jittor": "a5e786f6bfa623aa0f920092e66fee4b1a06e3eb03e7c2bd0bae3e104bf9861e"
+        },
+        "reports": [
+          "dd1a2f6aac453a5ddd5bcc2afecdae66cf682f3d53b29c71be9145c727251d48"
+        ],
+        "batch": 128,
+        "fixture_sha256": "a2e786757ccb5b64a8c0038688bc3a4a69c286f510e16443bb5082aec974b72a",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cuda",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.2975731600306517e-15,
+          1.3114509478384662e-15,
+          4.372879031100396e-09
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "bccb8bbc1304892dc0ce6772156b9422011187461dab44da4c80365282df8efd",
+        "inputs": {
+          "torch": "24c45e8828f5ddaa5c31e7372ef56c3c275ded5b1059d5a487fb7c1970614249",
+          "torch-repeat": "48187267a7186c4b8847d3b885949e629dd30def7f0b7bdd59cd9f28aea825cf",
+          "jittor": "8fd2a14284482c5684dd85b5ea634ff67f8f11c48299ac1227b5fb72455d5a66"
+        },
+        "reports": [
+          "f6e69c839a4cbaba00405ff9b1256e845650e366d0231c1201fc2715d5974c03"
+        ],
+        "batch": 128,
+        "fixture_sha256": "a2e786757ccb5b64a8c0038688bc3a4a69c286f510e16443bb5082aec974b72a",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-620d973022ef",
+        "device": "cpu",
+        "source": "rllib/examples/envs/async_gym_env_vectorization.py",
+        "source_sha256": "095c7125114e3f3125b0824b0b2fd2c57c7e883fc901a3393c4548587c86e1a9",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          2.5331974029541016e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "251b0c038eb0300203c06d46683221666aa8afad161205e63ac9e46e7547fa29",
+          "torch-repeat": "8d1cfb2c7453702eccbeb6ac7213d9950a550d71f2ce9c0687ffaad96af7e558",
+          "jittor": "618171d0efbec2293ca6b90cd0dfa594ed4e736e1ebc8ae10fff484621cc0f49"
+        },
+        "reports": [
+          "0c3c658ae8516be26799ebc60ca3830238efdc6c8f571bdd58e801e01c00a494"
+        ],
+        "batch": 128,
+        "fixture_sha256": "ad5f13d70b7b2442b21ccf9416aae1beb80b24df0b2998341b3327b5694827c4",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-620d973022ef",
+        "device": "cuda",
+        "source": "rllib/examples/envs/async_gym_env_vectorization.py",
+        "source_sha256": "095c7125114e3f3125b0824b0b2fd2c57c7e883fc901a3393c4548587c86e1a9",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          5.960464477539063e-08,
+          1.1920928955078125e-07,
+          6.007030606269836e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "ddbab6d71e7c82739c044c623131bd48016a0acaf278e4c43ae31b1f4be6ad32",
+          "torch-repeat": "d3c1f112d5cead2f26078c04b3484a538ae5a33e17f9de796a1bca5a12d1870c",
+          "jittor": "722d4ac1d89875df95ad70601036553e6c9e8964bc6763fc9c4569d069f74fd4"
+        },
+        "reports": [
+          "93541762cba1991b4d4ed476210e79a3929ed8572c07157d6954e6d86314b060"
+        ],
+        "batch": 128,
+        "fixture_sha256": "695c9f087ccaad0b7982a7b1ebe7522f0e71fc318ceabe1723430d12ac5d2954",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7a6b4ae8d0c5",
+        "device": "cpu",
+        "source": "rllib/examples/envs/agents_act_in_sequence.py",
+        "source_sha256": "701cb227fa01d255df657a075d0e0db6fdf079f3bc4c38b98dc4ab628903d4f4",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "65dfacbab1707306ddd44479e6ba3513a333225ce93478ba2b02281e2e171105",
+          "torch-repeat": "bf0c2649dac4f19b38f357730fa1cf2eb32fdabd36fd81f53bb2086f7f5be0ca",
+          "jittor": "3d3d6e46cb9b64f6189cb1f6b969dc8b75b7bf07d35118fd8a558a5387d4edc9"
+        },
+        "reports": [
+          "0d7ba3f011879d1b106120148ba55226ed0367432721286bc8bfdff091e3c6bb"
+        ],
+        "batch": 64,
+        "fixture_sha256": "8a072c2e9a810375d33d1603a990c6ebea448074e9f445eb02f1964debe4429c",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7a6b4ae8d0c5",
+        "device": "cuda",
+        "source": "rllib/examples/envs/agents_act_in_sequence.py",
+        "source_sha256": "701cb227fa01d255df657a075d0e0db6fdf079f3bc4c38b98dc4ab628903d4f4",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.9073486328125e-06,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "5f030ff8d0d1a9650a529360eb5715dc031f943061880d4ef526ebe0899724bf",
+          "torch-repeat": "de29f69b653dcdbea5879bb77e583ab05ca9986ff57d45d3382d555cb25a7ed8",
+          "jittor": "79e4b57d18b91aa1abfe2393b10b8490929b5832a3f838a20180b385ea73122e"
+        },
+        "reports": [
+          "5a0a6166997dfe447551888f19984a5a548ee6534e5022b3bd8276552688dba1"
+        ],
+        "batch": 64,
+        "fixture_sha256": "6dad27c966fdfcda231f5af2dd49ba9d38594ddc354edf900b916accb1bb9216",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5cbd1b407e2d",
+        "device": "cpu",
+        "source": "rllib/examples/envs/env_w_protobuf_observations.py",
+        "source_sha256": "62bd86c763fc535129ca1a3ed5324a28509c45c67898c96fc479256abafbf55d",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "b496824f47d8c410a348c4509cf6d94f854ac437f7e6afac85275d51ad6188fd",
+          "torch-repeat": "8fa8f2723227bc5b916e102cfa44ec69291da07af5db00d8138bc68b6addb4da",
+          "jittor": "026fb40f6b485e89e1f27e0e9208b783d230452656d130daea8ac86b419f2a74"
+        },
+        "reports": [
+          "559ffe65b66ae0c7f1bad5eefa3cacc8ab24ea773f9a85378dd6af9c69e6b8c3"
+        ],
+        "batch": 64,
+        "fixture_sha256": "8af7446e6c1878d4a42b9868055b215581b790917e10b5690d07bef5a0697c28",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5cbd1b407e2d",
+        "device": "cuda",
+        "source": "rllib/examples/envs/env_w_protobuf_observations.py",
+        "source_sha256": "62bd86c763fc535129ca1a3ed5324a28509c45c67898c96fc479256abafbf55d",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "3695a33091d2dde5500f74959af13880c3a743132726cfdf2b5a66a8016c3abb",
+          "torch-repeat": "5f11455c6d025879f11dca8276b6f51c004f69ac1183168e1e90fff315a3dc84",
+          "jittor": "153784f7d4d79c96c4678ff84b05e9fdf418f0d3d112836023c8d525a430b725"
+        },
+        "reports": [
+          "d4067792e1abd2ab02c71556b36dc870ee86051ae582f72445a85343412f30fa"
+        ],
+        "batch": 64,
+        "fixture_sha256": "adb8a36a562599ca4c58ad065dc4f708a52d3ff41756a128fa9d350e5671a8cd",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-d873f1bc23de",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.5459954738616943e-06,
+          1.55717134475708e-06,
+          1.560896635055542e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/_fc_net.0.weight",
+          "max_abs": 1.5459954738616943e-06
+        },
+        "measurement_sha256": "370e2342c30e03ad25347dcfa386af78994690a10d4587473a08080a4538ff32",
+        "inputs": {
+          "torch": "f216a3463f2bbfe1b2b5334f0c0344dd9360315044153a51da3dd8c6b18cdcc9",
+          "torch-repeat": "af5e16e707d43995409d5ff2711bb963c12840dc757da0cec413a263ee26d7d1",
+          "jittor": "680a82f1363a612bc91f06e628a003d4ef5f541852d94b27a359b1494067e738"
+        },
+        "reports": [
+          "9634e6544d19a46665cd352e84c1afcfe667932f78da5851495b98ebe2086b79"
+        ],
+        "batch": 64,
+        "fixture_sha256": "7f772a9ca4ba9d76444cd110f5ed1ec27edf94be002d5a3ee9f579b8f926e39e",
+        "reference_onednn": false,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-d873f1bc23de",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.157996004115148e-15,
+          2.185751579730777e-15,
+          2.1996293675385914e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "c331430460cd293540d23b2db4ba9d89b7d5a1c200b69ffa0ed3a80b417c17cc",
+        "inputs": {
+          "torch": "6fdb61f42c94e926f50e0d73d50b088186503a3f29d8bbef5843701881703cbe",
+          "torch-repeat": "ac6c8b932ac1a55212ed5ca1d2ea8bc96b44c75abb416c1d78f3c66d0cd9f1d0",
+          "jittor": "4646d0aefd274993558b68b2fdd2eb3b86bb201ec97c1324d9faf3649172fdd7"
+        },
+        "reports": [
+          "166ccc90a079c1d60ca3e773c5e1dbe646d43151eed78aa94a47df9f7d36de21"
+        ],
+        "batch": 64,
+        "fixture_sha256": "7f772a9ca4ba9d76444cd110f5ed1ec27edf94be002d5a3ee9f579b8f926e39e",
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-d873f1bc23de",
+        "device": "cuda",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7583370208740234e-06,
+          1.7601996660232544e-06,
+          1.7601996660232544e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/_fc_net.0.weight",
+          "max_abs": 1.7583370208740234e-06
+        },
+        "measurement_sha256": "8d06757dc06f061b228f3b357d9f6f8269723e0fe2a862c89cd82838ca36ba97",
+        "inputs": {
+          "torch": "03d60a58779c1396e472279d00a4732ba022a408d9a7928ed86d79dc1032b102",
+          "torch-repeat": "f1090d804748b0e5b22f84766ddb6bf90fa4940e50fb538408e7533e14b2439f",
+          "jittor": "eca711d7090549ccada79fddbb1968e7eada73d34ff194be97487e70950ca6e0"
+        },
+        "reports": [
+          "fa9611cd241323d489a28cbb684db5d32bcea4a4da1f15d4feeb95249f57d2cb"
+        ],
+        "batch": 64,
+        "fixture_sha256": "950180c6d8c586d3f4c72fe50555cc844639eeb2e234ca5a7fc2e68fa288403d",
+        "tf32": false,
+        "torch_policy": [
+          false,
+          false
+        ],
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-d873f1bc23de",
+        "device": "cuda",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.301178774783864e-15,
+          3.308117668687771e-15,
+          3.309852392163748e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4f92923cdbce9044c240ddcb8adc2100461ac5fad62fd926c7b02711a6eb9193",
+        "inputs": {
+          "torch": "056243237e045d8a56186ab593ec092e88f5b8b54dc0d4ffb7809b5990553361",
+          "torch-repeat": "d156bcabde43ca58b816dbea278f35af3a2c624a9bc250140bec1e10556dec53",
+          "jittor": "23db6c01624e9721f412aa883eb6f66d4fe249abfe62455e55108ff08cf6eef5"
+        },
+        "reports": [
+          "364f8d8b6327a52a2966b1164340dcc71921bcc43064e0daea8cf150a40d0e2a"
+        ],
+        "batch": 64,
+        "fixture_sha256": "950180c6d8c586d3f4c72fe50555cc844639eeb2e234ca5a7fc2e68fa288403d",
+        "tf32": false,
+        "torch_policy": [
+          false,
+          false
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-1a8692e0bc24",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/action_masking_rl_module.py",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          4.76837158203125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "f4dac824eac123fbdf18e4369d268b914558bbe9913dc1a133c4f67cf4df6806",
+          "torch-repeat": "c88acf0217672216694e5c6361c6fbde7f912509848277c7446bbe739f6c7ca5",
+          "jittor": "3667bc659cd05f078edc44fe0a6febd9a2416ab320d6c05cb37ca381fe6a2d08"
+        },
+        "reports": [
+          "1fdba3b4283ffe65681be8f8cbaa200b3c8bf50f60bfe12fb5acd5dda2497a8b"
+        ],
+        "batch": 64,
+        "fixture_sha256": "daae9835984388fb0a7f2fb835dbf505f2c03158ed3f6192c57f5d9ea6258edf",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-1a8692e0bc24",
+        "device": "cuda",
+        "source": "rllib/examples/rl_modules/action_masking_rl_module.py",
+        "source_sha256": "7590a007609e47eb6c21cec538f69ccddca6c75bf99889d8dd278f562d779e9b",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          4.76837158203125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "c3d9bbdb1ba94caa77a1232f3f7cec62a5e7352ebd6787a5b7eeed0703ee7a97",
+          "torch-repeat": "b010e5dc60eb4b0f23745a677aabb81f6183bfdb3cdd6a3e202d262f6c27a529",
+          "jittor": "a5c3c3654958066a59fcbb37cd042c73f2b566057b398f05cffc5276c66d2f43"
+        },
+        "reports": [
+          "4066d62ea60ac4db3d105dea4e1936c32c1979576352f223c7fc612ee69ccb91"
+        ],
+        "batch": 64,
+        "fixture_sha256": "ea989b8d04ba1b4f11d4589eb8aa6a3803d20ab7b6e94507ab14a2fd751e6d8d",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-4acc5348affb",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/single_agent_observation_preprocessor.py",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.4789402484893799e-06,
+          1.4789402484893799e-06,
+          1.4789402484893799e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "a0e3dc0cf5a660c8c346773a74164f9cf03a7736672c4724aac55478a13dbd11",
+          "torch-repeat": "e38d93e0b3b7596758be726a1c2f3016cbab29856c3168476173ae3020886157",
+          "jittor": "c90d318022e2128a54787aa6e00394e6d7322e1f9e1a1aa20b4230a799599d2a"
+        },
+        "reports": [
+          "4ec68636fe8a5a98ec1203fe982bd3d1f23715e3560961866cf509abb750d55d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "2983ae207cd49220e282c31438e5a94f6f0a466f24068100772a8ce35e433f3f",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-4acc5348affb",
+        "device": "cuda",
+        "source": "rllib/examples/connectors/single_agent_observation_preprocessor.py",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          7.152557373046875e-07,
+          7.152557373046875e-07,
+          7.152557373046875e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "8d06757dc06f061b228f3b357d9f6f8269723e0fe2a862c89cd82838ca36ba97",
+        "inputs": {
+          "torch": "04488600cdea45627826cfdee3ff3b8d7eb3d78e34d18d46f6eb598af5a3534e",
+          "torch-repeat": "19ce78ab704a050e014a523eaad6a62fc2324bfe69c73fdb793644f29ec82620",
+          "jittor": "23e38141314429af553d25a235d659a9ebc537393a32ce5e989f7ec3f20c3776"
+        },
+        "reports": [
+          "3b7946b7937220198b4f36f7c60d7727721b64848a1522988f93425cfe11f37e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "5e940e804a66a98afb9f3c5f2c9d3984d4c7dfe073368e5f424932779f7a4c95",
+        "tf32": false,
+        "torch_policy": [
+          false,
+          false
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ac76fdc4b5cb",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/flatten_observations_dict_space.py",
+        "source_sha256": "0188ae000b68d31ab09ec31667d4c1e9e062c857790dd93b866b831d35c21852",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1920928955078125e-07,
+          1.1920928955078125e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "67df5bce123a3e39ac779e395c050c207f4e8f94882feb0add1474a545f4156a",
+          "torch-repeat": "3873a0217e5f9459c8c5fa5a4e0fe011d0c6f4cc136fdf848c32b1e35adbe977",
+          "jittor": "207ce222d33b92e27af5c643aa4d55bab96d79b9dffa38d57c62e31dabb722ca"
+        },
+        "reports": [
+          "7df91c704b2ac607fef6cdf325c449c4f78e2f35ccbc46698c1ff53691336bbf"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e3221008b5cbb16a0c615d12ec7b632140ed890eb65930f5088cb7c09bda1a94",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ac76fdc4b5cb",
+        "device": "cuda",
+        "source": "rllib/examples/connectors/flatten_observations_dict_space.py",
+        "source_sha256": "0188ae000b68d31ab09ec31667d4c1e9e062c857790dd93b866b831d35c21852",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          5.960464477539063e-08,
+          5.960464477539063e-08,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "6bff19d56fdb93023c5d45d1ea0c07506e82f15c3f219f8a59848b504089ab10",
+          "torch-repeat": "de3cf71d32f6049f19137b7108f1faf2525e5e366f4557e1ab9e84063d3c21a5",
+          "jittor": "b3bd9a6b126438c5051fb0a8514b088650c69446d900c4e2e40f51fc1b3ab696"
+        },
+        "reports": [
+          "da42f6bd42a8c2978ce7114e0c5f9fdf16b1a7b667468fffcdc873882b97679e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "40a4252da842cc9088b141f2db98558577fab15a215d009349c9695f34b06b6a",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-dc308a3b7848",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/frame_stacking.py",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          7.096678018569946e-07,
+          7.096678018569946e-07,
+          7.096678018569946e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "370e2342c30e03ad25347dcfa386af78994690a10d4587473a08080a4538ff32",
+        "inputs": {
+          "torch": "a76026378ca6af4e58a700b8020a45d1a1ed37b61a83d96b8ea1bea735398c53",
+          "torch-repeat": "454f9834ff7e93beea5d050c037f77eb93c5202507c3eb9cd42eaecff73dbce8",
+          "jittor": "a77559effa937cb2bfc849982febaf88714d39455234833b01dfdad1258c617e"
+        },
+        "reports": [
+          "c5b782c0755e911f1f3f7129ab09784622a48c846b308c74d2cd04363e94b85b"
+        ],
+        "batch": 64,
+        "fixture_sha256": "24cd237c2ddd7f5478047b4cf76515baab7a8185821dd56534c13037b622b6d5",
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-dc308a3b7848",
+        "device": "cuda",
+        "source": "rllib/examples/connectors/frame_stacking.py",
+        "source_sha256": "3aeafefb983210414af6ef2a5450d4a67a1185268a4e4af9567aaf79df5419df",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.079192876815796e-07,
+          4.1909515857696533e-07,
+          4.2282044887542725e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "8d06757dc06f061b228f3b357d9f6f8269723e0fe2a862c89cd82838ca36ba97",
+        "inputs": {
+          "torch": "b487f879bbf69385b7ebe729e1af00e19f692074bf9a1195582b3c4eccedd680",
+          "torch-repeat": "c99b68deeaf1c015554fedf548bc162d79bf60f2a317f9b57396ed1784232598",
+          "jittor": "015e7d76a3219ea13aae2d2bb4db1fa51863a74735bb8d13aa0a60e0b6f57a0c"
+        },
+        "reports": [
+          "2bf2fa4fedaf0ee23f7da72d5c2f7333231eb87386b5e91986f03db2f0728e2d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "3f93e774c1c50361281177da62f0a87774a2b1afa7d8a90db0a2fc2f6c53a5a5",
+        "tf32": false,
+        "torch_policy": [
+          false,
+          false
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-3841760fff69",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/mean_std_filtering.py",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.4230608940124512e-06,
+          1.4230608940124512e-06,
+          1.4230608940124512e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "8f39f78fff6acf393800270f8424d07b1c237e26150d15774d613b74565120e0",
+          "torch-repeat": "68bee9b55d193b85c3480b21e8d296877101ebb83c832b92014a00d33f427348",
+          "jittor": "f050b11b9ce2febba806c2ab46ae451ba1a4868576274b7193e97fb105423b99"
+        },
+        "reports": [
+          "eb8bf69bdac22b50a0743fa8469d292afb8ebed33b26750b644ef3191af7cf52"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e7774f7ebe4913c9cdb7aa501905af35e47378017f4cb09f83389f0964eca594",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-3841760fff69",
+        "device": "cuda",
+        "source": "rllib/examples/connectors/mean_std_filtering.py",
+        "source_sha256": "e2a9b04bc8317e9f8e562f41679027dc98fc7aa2a85570a213888e5e5e8b6954",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.3096799850463867e-07,
+          2.5331974029541016e-07,
+          2.60770320892334e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "23c13e7511198c916368893548703a9756f2fa7e86226c7417e337671a7258ef",
+          "torch-repeat": "dc65aaa2debf1cb2d7a76e029ce51a07aa9893d24b3135d25ae107260e53568f",
+          "jittor": "650beff142ba836ae2a1cf9c2e328bc1d23945bd209ad49b1719c14e21978463"
+        },
+        "reports": [
+          "9b719a2e6c45fab3c083a8eae0916606a5edb9b894041bc78ea6e5f3af7d8d98"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e87dd7de930e10a0f9888bc71074702e92af1575dcb5b1936da58df30bfff20d",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-b736c79bfa12",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/prev_actions_prev_rewards.py",
+        "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "41fee3b70aec01743d19058b26a9518e3cfde8a81942cd9a16e88b768885b1d8",
+          "torch-repeat": "aab22251106bd0ccf93d6247bc8c2e4ab70e5855cd4c9f206c668a633f866ced",
+          "jittor": "5052a7d05ab15fd425c5d5bfb963d0ada4a05fa374f603486a594f9c4e87f2dd"
+        },
+        "reports": [
+          "36bd68218491c08ff8c8d331cc312bb75b14c9a6a99069739e6e4b236ca6ea27"
+        ],
+        "batch": 64,
+        "fixture_sha256": "c11bc34ff15878662414dc153b056b770b3e5fea89e6e75bc1e4e3f60de9038d",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-b736c79bfa12",
+        "device": "cuda",
+        "source": "rllib/examples/connectors/prev_actions_prev_rewards.py",
+        "source_sha256": "4f361b8189f8e1972269c93a972e8c69b13dd7b3bab06b16cb2a85b59861a47d",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.6391277313232422e-07,
+          1.6391277313232422e-07,
+          1.6391277313232422e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "8d06757dc06f061b228f3b357d9f6f8269723e0fe2a862c89cd82838ca36ba97",
+        "inputs": {
+          "torch": "42c27c25884b055bbdd95c59c1b3e91f8ba9bf7bad9f26146cb91e78104a64cf",
+          "torch-repeat": "07d5f446f6745d8cb3bdf2bfa1dc39fa7e158774fb323d7b8b8f977a410479cd",
+          "jittor": "5e79daf62e6c996d5cca870ed9a155270dabeb306bf962f949d0a014394a4691"
+        },
+        "reports": [
+          "a3702e0e9c173d92ced1f152df52985dbd121907747ba1bb6642613640071fda"
+        ],
+        "batch": 64,
+        "fixture_sha256": "6d4e0a7f76ed614211ea08ffff54847a51ef02f1caa104bdd9d93ebb23a59afb",
+        "tf32": false,
+        "torch_policy": [
+          false,
+          false
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fc40a931c29b",
+        "device": "cpu",
+        "source": "rllib/examples/learners/ppo_with_custom_loss_fn.py",
+        "source_sha256": "1bb54b8eb646ae264b0ca199cddcc4e32c7ccc3299fc1792d3dd0c7795f4afaf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          6.048567593097687e-05,
+          6.0488004237413406e-05,
+          6.0488004237413406e-05
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.encoder.net.mlp.2.weight",
+          "max_abs": 1.940503716468811e-05
+        },
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "be88f40bb8bcbc07ad8244a498eb7fa463e721bb78284fd7afcf59f39847c4f5",
+          "torch-repeat": "5735e2fe458a8036e83955e0fc740b4bb27d4d372adbe1c5def2d0df0c182d93",
+          "jittor": "9d40c0fe5427180234c647eed9a87a2f21525936d2323da75e6b5bc670094cd6"
+        },
+        "reports": [
+          "5979b7ec2c1785830366da6bd99929e81c193bea86a2538f7e499d66cde6d5b4"
+        ],
+        "batch": 64,
+        "fixture_sha256": "617486cff93131b41a72b7d61ab5490af1ce31b90d39651f687a4e195f7a42cf",
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-fc40a931c29b",
+        "device": "cpu",
+        "source": "rllib/examples/learners/ppo_with_custom_loss_fn.py",
+        "source_sha256": "1bb54b8eb646ae264b0ca199cddcc4e32c7ccc3299fc1792d3dd0c7795f4afaf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.5702343859078667e-14,
+          8.960296199456153e-09,
+          9.808184764370509e-09
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4975294321a6c1da892f997d25df6bf3aa36def5aea41d13713542d894d7689a",
+        "inputs": {
+          "torch": "10ec95c52aad2756a325f47c4ab49936b77b0ff869486c13fe1b82e14cad7ac2",
+          "torch-repeat": "b1e46ef95d86c167d2027616585d929da46fdd726829513da1967a72311d58f1",
+          "jittor": "2430cbb0d54ef4abf65012ec5a57df0aaf0480bb8b7394aff9fcc264b2dec533"
+        },
+        "reports": [
+          "99bed15643afd0477be4e8212ff551f8c094a88858cd5eeb99c468d8b4a3e444"
+        ],
+        "batch": 64,
+        "fixture_sha256": "617486cff93131b41a72b7d61ab5490af1ce31b90d39651f687a4e195f7a42cf",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fc40a931c29b",
+        "device": "cuda",
+        "source": "rllib/examples/learners/ppo_with_custom_loss_fn.py",
+        "source_sha256": "1bb54b8eb646ae264b0ca199cddcc4e32c7ccc3299fc1792d3dd0c7795f4afaf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          6.13061711192131e-05,
+          6.130849942564964e-05,
+          6.153527647256851e-05
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.encoder.net.mlp.2.weight",
+          "max_abs": 6.13061711192131e-05
+        },
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "c31026d065ab6b3fa05028bf969ad70aa2bc68ef95e9fc2e48a4f6defc6e0373",
+          "torch-repeat": "7cbc299bebd7135ff568b917b21cfbfb0d23f8c45ef7400ffd7fbe27b2683fda",
+          "jittor": "4f9450ea37069fbf0fea1f4a8c7f7a3fa071387a88724e7bef3b28864be42b2f"
+        },
+        "reports": [
+          "161df23dbdb282081be7892d784569577740311ee5f5b8e4cce3fe5fc0397922"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e84c96272cd307073ad0b956a0dc27399ee2272c33fb6043bbe479ed0616f599",
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-fc40a931c29b",
+        "device": "cuda",
+        "source": "rllib/examples/learners/ppo_with_custom_loss_fn.py",
+        "source_sha256": "1bb54b8eb646ae264b0ca199cddcc4e32c7ccc3299fc1792d3dd0c7795f4afaf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.443324626482223e-13,
+          8.501195927768102e-09,
+          1.021445039661728e-08
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4975294321a6c1da892f997d25df6bf3aa36def5aea41d13713542d894d7689a",
+        "inputs": {
+          "torch": "d543343165ebf41e72038254bb38bb17d58b6f61e46c5e89e390129e2071e4e0",
+          "torch-repeat": "6f4eb9be103fd8026d5bd75fff1ad170e648095af79a1c6f27eb75a486ae41ac",
+          "jittor": "e2f5de1c3ad8c92f87f8c7f5b26dc0085c8bbb432a9cef2aa9a7ab32632063fc"
+        },
+        "reports": [
+          "eac9722972783a9bc627919aae9d88ea9695618dfdf4d1af5b885fe73d56a586"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e84c96272cd307073ad0b956a0dc27399ee2272c33fb6043bbe479ed0616f599",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fa097118776f",
+        "device": "cpu",
+        "source": "rllib/examples/learners/ppo_with_torch_lr_schedulers.py",
+        "source_sha256": "3f34716303d4433b3f8e8439daa9a8e19491f6c5b2fd1a3fd4d547aed540f482",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1920928955078125e-07,
+          1.7881393432617188e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "d8ee8c9ee68aa6ba586ef45dfc754cd202f67e840900c1464105f4953d54543c",
+          "torch-repeat": "65bb4d576c8a3f79f35084ed4df5e3b4de3199e66c418d6a0a2a0be1790494f2",
+          "jittor": "394757ea0cbb80b72da1c8bc98ed92ec0884d935ec1f9a6614d3e1076ff9007d"
+        },
+        "reports": [
+          "e0ad36f95d77757cd69235412257c44c45ef424434c467b123dd820bfdc3b14a"
+        ],
+        "batch": 64,
+        "fixture_sha256": "a1f220280f42ce095d4b8dffdc8bcc7400186c3c665419d8a4854e99a291e20c",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fa097118776f",
+        "device": "cuda",
+        "source": "rllib/examples/learners/ppo_with_torch_lr_schedulers.py",
+        "source_sha256": "3f34716303d4433b3f8e8439daa9a8e19491f6c5b2fd1a3fd4d547aed540f482",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          2.384185791015625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "34978835c2d1b21272a87fc96893456bf3560658cca2590c191e701ce4c17544",
+          "torch-repeat": "26b4e3c70f97613a357cdbf9661d413a0b5e3585fed333da248db12d0283282c",
+          "jittor": "e976506f43f65f506ddd33d2da26acab2db5f15f47d6d8f9c4326cff4c372c77"
+        },
+        "reports": [
+          "3346a205eb8983ed3a71d16c4c25977e5e014fdf5d702ddc77cd1ee44569064c"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9b068250049d9115a466be2c9ad0ba0b48b2a4242816e135ffd992e8723f8ed8",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-a0029bde30a8",
+        "device": "cpu",
+        "source": "rllib/examples/learners/separate_vf_lr_and_optimizer.py",
+        "source_sha256": "5475b32c28848fb6299fa252b741cd9cfd7133ca90cbf951a8871b89bfb24cf4",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.246350049972534e-06,
+          2.246350049972534e-06,
+          2.246350049972534e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 2.246350049972534e-06
+        },
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "1e26db6d971105a04489be406e8348bfcd48ebafdd749dacfff6343baf479e75",
+          "torch-repeat": "3873365d4ba963dfd654718b0252d01df8b128aebb7c65eabdb59092b5a9354c",
+          "jittor": "640c8ee1e956f2b4ff3de369889b0bc8b535c652eb91b0bff2106abca380cbbe"
+        },
+        "reports": [
+          "7f1b68618a9de1bb4af8d0ded12f735c034bc20fe0744953efcb6281e289eee9"
+        ],
+        "batch": 64,
+        "fixture_sha256": "6e1417b4bf117a1a1a2d0ee0da99f69613fd3758f36160aa069925cf15fdaff2",
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-a0029bde30a8",
+        "device": "cpu",
+        "source": "rllib/examples/learners/separate_vf_lr_and_optimizer.py",
+        "source_sha256": "5475b32c28848fb6299fa252b741cd9cfd7133ca90cbf951a8871b89bfb24cf4",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.274358644806853e-15,
+          1.526393483830546e-09,
+          8.080810465216359e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4975294321a6c1da892f997d25df6bf3aa36def5aea41d13713542d894d7689a",
+        "inputs": {
+          "torch": "3a9c528dd1df07f2e5ad65a12746ae1cbbaf161b47b0a3ea3ea36ffedfa6006a",
+          "torch-repeat": "09b91fe4e67f7f4941a45c9c99684ffb8921b1bc22b32c557849a15d1336831e",
+          "jittor": "4b08c47cf97c4977376b30501fcfa8f107d6ccdefb10d945031a7cbfac98fdbc"
+        },
+        "reports": [
+          "8c06d4ceb2644f638e31dd6307ee8246adb070ba3115206d15114ccd5f9ab7c1"
+        ],
+        "batch": 64,
+        "fixture_sha256": "6e1417b4bf117a1a1a2d0ee0da99f69613fd3758f36160aa069925cf15fdaff2",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-a0029bde30a8",
+        "device": "cuda",
+        "source": "rllib/examples/learners/separate_vf_lr_and_optimizer.py",
+        "source_sha256": "5475b32c28848fb6299fa252b741cd9cfd7133ca90cbf951a8871b89bfb24cf4",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.514330506324768e-06,
+          1.5301629900932312e-06,
+          1.5301629900932312e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 1.514330506324768e-06
+        },
+        "measurement_sha256": "bfe71ad195f292826c98fb72039beb45a1e970733f761a291046f464f4e19d70",
+        "inputs": {
+          "torch": "236cecf729b12d6e6b1c910102671c8a1fed245e6ddeeca0b4969c46b31df35d",
+          "torch-repeat": "667185004038bea58952cb280e145c1a306c48b582ffd5f51356f78c081f0afd",
+          "jittor": "8cb96b6d616ad940f114555d22ce2c6aaf404eec49e1d6261afd20a8d6e9eee6"
+        },
+        "reports": [
+          "613b2354b690727683fc6606427ccea97b5f049bd4f6944760d93991c96e37fe"
+        ],
+        "batch": 64,
+        "fixture_sha256": "57115399751daa64e3bbeaa26839155a4409c6a687be99cf4c3caee0e94a4f85",
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-a0029bde30a8",
+        "device": "cuda",
+        "source": "rllib/examples/learners/separate_vf_lr_and_optimizer.py",
+        "source_sha256": "5475b32c28848fb6299fa252b741cd9cfd7133ca90cbf951a8871b89bfb24cf4",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.8856444183867893e-15,
+          1.6622995341331048e-09,
+          1.0062395361387644e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4975294321a6c1da892f997d25df6bf3aa36def5aea41d13713542d894d7689a",
+        "inputs": {
+          "torch": "08e99542d79576df8f277d4aa4ab7317d27c0b7a88554b75817c8fc202f4853d",
+          "torch-repeat": "4b0fbc771f7fa97623204360d5513f451d918e1f39b71967560f5d045290ac7c",
+          "jittor": "5873d6adfb083d87ab98a4644250b89e5569b38d806df23af1f60abfb64f027f"
+        },
+        "reports": [
+          "4ff9966e26782e284ff9e261ca1e3b7a04b18d47ea98df93fc95b527bc26e223"
+        ],
+        "batch": 64,
+        "fixture_sha256": "57115399751daa64e3bbeaa26839155a4409c6a687be99cf4c3caee0e94a4f85",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5fa0b5516a54",
+        "device": "cpu",
+        "source": "rllib/examples/actions/autoregressive_actions.py",
+        "source_sha256": "500d4cb7ca60c0c5293ff6ba26792e28148bf535b10e9a76258c6833315d3142",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.430511474609375e-06,
+          7.152557373046875e-07,
+          4.76837158203125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "fa13cb4089e9664a0fa8ff1879566a403718520b0ba9b0e67aee4371ef87f7c8",
+          "torch-repeat": "9c294fca98f6d0d019cc475dc32b8c7b43c18a8ea22ad008557a850dae369024",
+          "jittor": "cdf3c057d8c8d47c46787022c665e96c56548dddc0fde5b100ea8c1990f29439"
+        },
+        "reports": [
+          "afbe123b32bfeb0548d4b0a9e9874e3d83c0145ee2c596cfe7bb8ec4fa494153"
+        ],
+        "batch": 64,
+        "fixture_sha256": "357b5ae5c01943b5a327b7323df828ff5ce347b0643a38af2615747fea78974d",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5fa0b5516a54",
+        "device": "cuda",
+        "source": "rllib/examples/actions/autoregressive_actions.py",
+        "source_sha256": "500d4cb7ca60c0c5293ff6ba26792e28148bf535b10e9a76258c6833315d3142",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "ede6b587e892f277cc52cad769339bc3e2750bffb958dcd6ed3c22587c7c5dff",
+          "torch-repeat": "b8dd56321fc429c9670b2ada4c731df7cb8d00aae212575ce6885370ab4039e2",
+          "jittor": "0b94f95b06d2ec3405b0c2613266b8a04adc6e3b9f03f51ec372d709690e8366"
+        },
+        "reports": [
+          "5aa241131165ceec3c4066b0006f0582a05556781f3e09418480ea4312a1895a"
+        ],
+        "batch": 64,
+        "fixture_sha256": "aa38d437a02ed0627a27520040169e9f7197c99efd56e16a48329c17beb73db1",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-6b9af67aefa6",
+        "device": "cpu",
+        "source": "rllib/examples/actions/custom_action_distribution.py",
+        "source_sha256": "d3a2409f58b254baa7bd2915b5549ac6762f9c6ae724f186a4eee321aaba6335",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1920928955078125e-07,
+          9.5367431640625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "834d94954f7fe9a5e57f2ba25a7dc0788646cbf67f3afc7afea20189e0285662",
+          "torch-repeat": "345497e3c117b54b3ea50c741bcbe8aa2515a9fc3fae79834fe3f519fba8b1a1",
+          "jittor": "34b396c725ffe3f3b4a323189b4afa2105b52b72bdaca34ba055dd2cd4fd086c"
+        },
+        "reports": [
+          "2174a903678b651d2609ff71d86ca9dba162d1cd4d1b496b86afb31d90dff094"
+        ],
+        "batch": 64,
+        "fixture_sha256": "1eaee9b0240b42b670071ac06f48cc5c08cb36b43517eb554cd74654718a6b8b",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-6b9af67aefa6",
+        "device": "cuda",
+        "source": "rllib/examples/actions/custom_action_distribution.py",
+        "source_sha256": "d3a2409f58b254baa7bd2915b5549ac6762f9c6ae724f186a4eee321aaba6335",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          5.960464477539063e-08,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "9a7a7f3c91ff0585f3066b1d87c5a0d2552c26bc668db1ae93563c38889dd259",
+          "torch-repeat": "91eb5175225116c94b29800a855a661984adac8fbd2849779d514e1054e18a94",
+          "jittor": "13adfd7ba4922b20de85478bff4a611576067dbfd8a5c3de782fd83860e0badb"
+        },
+        "reports": [
+          "4d2c2fbfc8113e9316d63ab2d4a3c64f860666da41d90319a9f8c6a5a2d768e5"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e2cbe58fc9dd81f636fe609e4f9406705c98272ac05ffd3d849fbc413055b920",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-edd70a936078",
+        "device": "cpu",
+        "source": "rllib/examples/actions/nested_action_spaces.py",
+        "source_sha256": "5b8c0253dff94408595222fd3584141d8159e5b5dcb29b4642641ef34ef75f69",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          1.9073486328125e-06,
+          3.814697265625e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "91ea5b1e80ed585696733482b9c3212056c934a025ca61d213ac9d2971d1b80e",
+        "inputs": {
+          "torch": "223c0e280f294e2b2a5f80c4624bcb9a6f92cf09861295e95ef532cc6e70cffd",
+          "torch-repeat": "f60c20b06dc4a813347316b1c1b71687389dd106f69cbf45538a35895b1845ee",
+          "jittor": "92210af6c40e92606933a64708a4d20a7e2b78d145a72f9283522701b0479b88"
+        },
+        "reports": [
+          "2a3e55c788605051409ff442351a3f2c99d6ae85d00b8835933b4a5bf9e8593d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "fbfc9404d04433191297b8a59e81f8dab2e9f905a2ce198ddbc5282361c69b3d",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-edd70a936078",
+        "device": "cuda",
+        "source": "rllib/examples/actions/nested_action_spaces.py",
+        "source_sha256": "5b8c0253dff94408595222fd3584141d8159e5b5dcb29b4642641ef34ef75f69",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          1.9073486328125e-06,
+          1.9073486328125e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "f955c36259acf8a7717b6633df8e9c0b46260bc8477e95c39b789f44f9a6dc9f",
+        "inputs": {
+          "torch": "46d378a521eb30610c1f0d08de306b4df657dd7f761f31d241abbe5b3e667c11",
+          "torch-repeat": "2c5f92e4b995ba377f3a20bfcefc8d283ca6e3844c5690756a69426286a417fb",
+          "jittor": "2b117c6564364757782e7bec84536f498f99988614ac7aed28ebf55a960e97af"
+        },
+        "reports": [
+          "28767c03a1459ad04f3717ee4ff795a0b9dd821dde2c83023f1c069756121dc7"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9a3664b82b6f8c3be4717cf113f08ade5ce66d6559191b928f64f60dc42746cd",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-0aa74d037665",
+        "device": "cpu",
+        "source": "rllib/examples/multi_agent/multi_agent_cartpole.py",
+        "source_sha256": "44ed25db3358d7cb3bd462d927cc39403418860da014e7c24b03c4cc02f58524",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          2.086162567138672e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "69cbb97dce47fa3558bf6e327fd37f082f4a91ac82526b49c99e222ca9d700a3",
+          "torch-repeat": "7e2f3e1cb8960ce1e221c59701e61b0b5f5c0fde71bce93e983b7e338354bbab",
+          "jittor": "c6408a68c9f54b007b65c0fdde136fcb1f3bca0fdb8965b40bd6d622b7177e5b"
+        },
+        "reports": [
+          "63d798356dab2038a224d3d5c6edff3252d308502b68ad8501f84056b8599426"
+        ],
+        "batch": 64,
+        "fixture_sha256": "df2150d335a11dbe33d534c94b0dfc437ef556e9b50f37a1b577885a71415407",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-0aa74d037665",
+        "device": "cuda",
+        "source": "rllib/examples/multi_agent/multi_agent_cartpole.py",
+        "source_sha256": "44ed25db3358d7cb3bd462d927cc39403418860da014e7c24b03c4cc02f58524",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          5.960464477539063e-08,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "fcfd05fd1194c02545ebea27cb89fe86a9528dd71deb885a323c26f1362b15b1",
+          "torch-repeat": "7b419137caecbc691e89b12f16a6be987432418ae97d905cd61f50086f76197c",
+          "jittor": "8b6a5f29d940173fef4ecbef4b499fdbb8856873f003fa3bf9ca9741752b4497"
+        },
+        "reports": [
+          "d0529d89840f3c14e1c3ab6ffabd77e8ab46233d189ef1b2cf36405b57e2190c"
+        ],
+        "batch": 64,
+        "fixture_sha256": "ab347c8e9b5e0813662e89a8d0c92efb060bcb63d4de3be2678454e0c829a96d",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-420019f9182d",
+        "device": "cpu",
+        "source": "rllib/examples/multi_agent/custom_heuristic_policy.py",
+        "source_sha256": "0efe884a0b8e9a0637c12acd49a622cc2ef549ca2fb74f215d490819a9a0eea5",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "94249f5e93c64c621432c713cab0f651ba36af99c17efef3402d76f828e6659e",
+          "torch-repeat": "9ee4f0627d9c93d9016c4dcfe1b30cc9a2330827cc6dea5766b7970285836df8",
+          "jittor": "51b9df5d6630f190f77918a8f1328e41ead2f15c05e98e041e553c9171c2b22e"
+        },
+        "reports": [
+          "cd3afe7d43f6911c118b2a9ba8c5760948108d7fcde54d061c1975094f22e4e9"
+        ],
+        "batch": 64,
+        "fixture_sha256": "f26b46ac8e031f5ae1fe2668aee5435f567952215f97a1690f43e43393308a6a",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-420019f9182d",
+        "device": "cuda",
+        "source": "rllib/examples/multi_agent/custom_heuristic_policy.py",
+        "source_sha256": "0efe884a0b8e9a0637c12acd49a622cc2ef549ca2fb74f215d490819a9a0eea5",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "6e2db786c7486c7b8404ecd26ed316483a472d39a7a0d08ef347ee25087331e5",
+          "torch-repeat": "891ce60f4f3d1c620695f61df008f3a2b7015354ec40aa7e0a01983b9ee84bd8",
+          "jittor": "a0da2df6fd37605e9e1651c3f5d8658b74335fa5036412a309c492450d836104"
+        },
+        "reports": [
+          "586aa56967206304fe6c2273b9e461f0906e3ed7cbf4eccd6b47b37ca320d1b2"
+        ],
+        "batch": 64,
+        "fixture_sha256": "30153c8065f16c31dec580fa56a4936e3c056d9bebf5590c249a54517d32b0d5",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-9779124ddd45",
+        "device": "cpu",
+        "source": "rllib/examples/multi_agent/pettingzoo_independent_learning.py",
+        "source_sha256": "dd4340df687481b88026b8e5f5fd46e2e41b6b41c7fef3d289c5cfcc925186d2",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          1.9073486328125e-06,
+          4.76837158203125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "2e12307fa45ea16d83757a0da86a9f66bf4e870d4c5f194802f5df7cb19ba63d",
+          "torch-repeat": "2d0bfac7c16accfa5ead2441b73695fafd0a666b611d6ec4a89a7faba9f7ac4b",
+          "jittor": "5ba8c87515a302165b7fbf4c6ad9f2daea6e7ef97a97214082b455d86a9f4e47"
+        },
+        "reports": [
+          "a9a5b1dc29b576ecd7f3785409b807da25400e3c1351d4d4d445e9ef95474a74"
+        ],
+        "batch": 64,
+        "fixture_sha256": "8549feea9a33cfec5747893aee2055cd5c7cd05030bfd5c60e797759697cfe56",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-9779124ddd45",
+        "device": "cuda",
+        "source": "rllib/examples/multi_agent/pettingzoo_independent_learning.py",
+        "source_sha256": "dd4340df687481b88026b8e5f5fd46e2e41b6b41c7fef3d289c5cfcc925186d2",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "1d4b52915862e6f59e387678a9e5d2c138386d8f0c45556d9a6868257fbf364a",
+          "torch-repeat": "f7adbaca02fbd54b8163b9b8df8401b0f759826f6da9442d6fcad0b6f73ec344",
+          "jittor": "5547e2ab2232571ca0cca6566a42d97e9fe2cf9f867b522816adba8c0c7714ec"
+        },
+        "reports": [
+          "7244d3766e3d1195238a83b8df93a99dab393edd6cdc6524509fbcec7b77a13d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "976306888a75c1b89c4d98cac319ea53e1ec046877e87631f868d1166620d1da",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-e81c19352e75",
+        "device": "cpu",
+        "source": "rllib/examples/multi_agent/pettingzoo_parameter_sharing.py",
+        "source_sha256": "78cbf3f5c0d1a424df2b8b126f3b948f42e4fbbf6a0fa1f290f4e8dfe5a3e233",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "2d09b98cb6463f706faab6130c1cd5c05f907bea01bbc9e0bdd1011af5825daa",
+          "torch-repeat": "1e32b9b319e230f9007c98d64bd8e0a7b636f5f110ca51da9358e8fe145c0ac0",
+          "jittor": "f3a6db74a1a65e530f20955f5cd7eec78977e47d261927d3a99bfbacbab4eab6"
+        },
+        "reports": [
+          "3724f5f7b34bac185e1e411e8d574436e37d8a3ea3027776bf2be86c3f83ed0f"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9c454309ebc070277b2891cfc25b39973434b8af7846d3cb5bd83021faa4370d",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-e81c19352e75",
+        "device": "cuda",
+        "source": "rllib/examples/multi_agent/pettingzoo_parameter_sharing.py",
+        "source_sha256": "78cbf3f5c0d1a424df2b8b126f3b948f42e4fbbf6a0fa1f290f4e8dfe5a3e233",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          4.76837158203125e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "a00452875746a5cc23d0b6ab02df4a63d0a9173023f98448602e9f5eaabefe74",
+          "torch-repeat": "be13e8cfbb37bd4f85a4e033cc53c1003569654eee5306f06663840d5da2617d",
+          "jittor": "ee9bd65ab0b60ade30728adec54fa6c9fb416106dc358287665e4e86a48632c5"
+        },
+        "reports": [
+          "c056d71eb966e4ce52d8fb107b2d5129899b43415555f0562c644d01934c82c7"
+        ],
+        "batch": 64,
+        "fixture_sha256": "db0ff31fdd8e8663857a8042b9420da99b48f4808084ea7e0a7904233c67aad0",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fcdaa89d8dc3",
+        "device": "cpu",
+        "source": "rllib/examples/algorithms/vpg_custom_algorithm.py",
+        "source_sha256": "8a6178f93a3e2feb47a7d9619db88a9b4f71d97191fad5a8bb4fdbc0ac673dc4",
+        "profile": "vpg",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7881393432617188e-07,
+          9.5367431640625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d68fd3bcbd81f867362b1f3ece475e3d5f08835ddac5d45c49110f3bb1e7bef0",
+        "inputs": {
+          "torch": "d2a120f1370d5155934cb2692ca24608c5a8729953ab999a18464bb1ee398bd8",
+          "torch-repeat": "093a47a4dbbb210459c23b0717a36c5908c4d05e48e30ff4c92cf8e3417e5c13",
+          "jittor": "0347363f8ed77a7d09d345727198f3ca1c7c7350f44483a3cbc95e1834d7ebeb"
+        },
+        "reports": [
+          "16f650e927866e4dba6b6c95743e7ec88b22286b82e91c7f158696fb72981144"
+        ],
+        "batch": 10,
+        "fixture_sha256": "ebbcb67554973495c10ba41211df98396325227cfd5805062e1241e2325a03d4",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-fcdaa89d8dc3",
+        "device": "cuda",
+        "source": "rllib/examples/algorithms/vpg_custom_algorithm.py",
+        "source_sha256": "8a6178f93a3e2feb47a7d9619db88a9b4f71d97191fad5a8bb4fdbc0ac673dc4",
+        "profile": "vpg",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.6391277313232422e-07,
+          1.1920928955078125e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d68fd3bcbd81f867362b1f3ece475e3d5f08835ddac5d45c49110f3bb1e7bef0",
+        "inputs": {
+          "torch": "993c409e95e4e7050696f8df756c6aa7af12f25d8fea512214eaa186e72becca",
+          "torch-repeat": "144fd3162c9476ec349dde425b930a0a676f5212b1fac43a1faf52148d42cf71",
+          "jittor": "df72a398876492b6d14ab174357259615c7bc7f0427310b43cdccbaf8f992f92"
+        },
+        "reports": [
+          "ceaa6f12e6d53d6c915024c553b892c6079d13712bd9af60fbca1323d5e0d96e"
+        ],
+        "batch": 10,
+        "fixture_sha256": "064aad202c2ebc7c22045a8b751fae0bde82d58f37725c09a6cee0abfc33401c",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-c1fe3a9af7b0",
+        "device": "cpu",
+        "source": "rllib/examples/curiosity/count_based_curiosity.py",
+        "source_sha256": "2bfcb1378b06af60f1fe772a73d6d71792a73724b32f99747af531711ce4231e",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.384185791015625e-07,
+          2.384185791015625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38abf0697618ded94f1b9ce80d0e524b8a46ea70b7a1dcbbb7c1259993722161",
+        "inputs": {
+          "torch": "b06f5c9e6ab990830fad0294897fc66d49d6b2c67fa1c5a1b0442221165e0897",
+          "torch-repeat": "93b5f13615cbc21c866a5b589b5b2e6e4af3d57d6e53529a0ce65798e32fe794",
+          "jittor": "504c39fc668167cb2492a7cee97f28603771bb09e896c04db8e95c9270e2a5e2"
+        },
+        "reports": [
+          "4e8a3ba0add6fb29662491fedcdfebf317130a3246f5cdc4683f012f88546fe4"
+        ],
+        "batch": 256,
+        "fixture_sha256": "9ebbe69c7b2d2817a351da6e424ae934f75e9eab729ccc4c3fe9eda1ec66d2e4",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-c1fe3a9af7b0",
+        "device": "cuda",
+        "source": "rllib/examples/curiosity/count_based_curiosity.py",
+        "source_sha256": "2bfcb1378b06af60f1fe772a73d6d71792a73724b32f99747af531711ce4231e",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1920928955078125e-07,
+          2.384185791015625e-07,
+          1.1920928955078125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38abf0697618ded94f1b9ce80d0e524b8a46ea70b7a1dcbbb7c1259993722161",
+        "inputs": {
+          "torch": "09b7aa08ffa86caac4a60a660f94bcb2af2caf67a1601c7f6e2669ec31343881",
+          "torch-repeat": "0f9cf399603f2b978b4593437f1e11d2d1b51cb3b35cf113e892eba93b674c60",
+          "jittor": "17b64d25eef67a05120814a6579b0ce4f54ec7a32486c7372048bfe5ed8a3899"
+        },
+        "reports": [
+          "242bca2c0f5fe1e2317b507dea2ff4f8a800f1135c48c87fcae510bb11f31aff"
+        ],
+        "batch": 256,
+        "fixture_sha256": "8906cf2c59554f239841f6eb2e756ad10d4a88465828ad4f6fd99a3201ec73f2",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
+        "device": "cpu",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          7.413327693939209e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38abf0697618ded94f1b9ce80d0e524b8a46ea70b7a1dcbbb7c1259993722161",
+        "inputs": {
+          "torch": "4cf25357a590993a630f6799e7a9c02cdb28fd4180811c8c35c8cef2a6bf7bfc",
+          "torch-repeat": "b52261f09f12ddfb878df17ea9bd588db3dbfa4793f85f2d222b73349da0933f",
+          "jittor": "f3672a0a0ca9834973e8cc93c1180f86dbf821318374e71b5381f66f27e24164"
+        },
+        "reports": [
+          "c8c5c6491fcb3fc30ee502df2828d4557a2f31ec4379a542798b258f4cf80105"
+        ],
+        "batch": 256,
+        "fixture_sha256": "29888c8a5ae0b154c7c175f6002395f2a43ae4715eb96e41cf699f6df692a541",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
+        "device": "cuda",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "38abf0697618ded94f1b9ce80d0e524b8a46ea70b7a1dcbbb7c1259993722161",
+        "inputs": {
+          "torch": "f6407fea28b660a7732209128418fed8035294fc5a50433f38be9bdf0bf19d4f",
+          "torch-repeat": "95145256f30f95d93441a7d7f1d6183f1dd1ea43de5b0721c403004a4279beb3",
+          "jittor": "40e68959855a2fd677c738b47bcfd35a4cd0498e71ffadf8a218d0504bdd5675"
+        },
+        "reports": [
+          "70bda08fbe2cce1a5fb06fe2042fa6caa06fbea32fc39de7c55927c2cc134da2"
+        ],
+        "batch": 256,
+        "fixture_sha256": "df574929e8b8eba9455ec6f81df9ad580b6b7f3515f4ae622f38aa12d26cfe8d",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-af87df8a3b3c",
+        "device": "cpu",
+        "source": "rllib/examples/curriculum/curriculum_learning.py",
+        "source_sha256": "27eb1dc5f26ef8b778eaa80cc274d07429822d6da0be7002b843ffe3e58723b7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.8743019104003906e-07,
+          4.023313522338867e-07,
+          4.0978193283081055e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "6c97f6b3a93fd36f6f000df77bb7fc26919dc4b1fb4f298a794d34c025822a04",
+          "torch-repeat": "daef2d6d86820686e4ad2182adb0ca53eb138999f61136f8144987be17869277",
+          "jittor": "eab13b10ff1f8cc0dec160ea167cf9eb1176e82ea4f6535a0e459aff445266bd"
+        },
+        "reports": [
+          "e0a038d3e079f0e8caa8e9ef1cc0208e45709def8a02a65a9af5fb917028a122"
+        ],
+        "batch": 256,
+        "fixture_sha256": "1b680313440552d45336987331e5955202edffa42183b47150af8d30a43ebbe0",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-af87df8a3b3c",
+        "device": "cuda",
+        "source": "rllib/examples/curriculum/curriculum_learning.py",
+        "source_sha256": "27eb1dc5f26ef8b778eaa80cc274d07429822d6da0be7002b843ffe3e58723b7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.2724270820617676e-07,
+          2.3469328880310059e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "56602ed7ba156c987b21b46c7e6fdfdf3493158a1ab0402f2877daef6311c091",
+        "inputs": {
+          "torch": "1038067644fcd21d98609c39f22dce1775928338a7d19fd3e007cdfbf4ddfdbf",
+          "torch-repeat": "ad64d79fccfc5703a4dbd3608d58b0c464ecced8eeb66afa25b92ccaa1216183",
+          "jittor": "4164f7f3a09c9fcec896a890a5dbdac6ebef6c03738d72c3ca71ab8a2505e580"
+        },
+        "reports": [
+          "7b3bb14647ba58baaea2a4e1fa3484ce1b9ae0b72fe9104356f081f0061453f4"
+        ],
+        "batch": 256,
+        "fixture_sha256": "ef9819de60a7de1d4f56a3b866004edf5d893dcf2ba338b6eee5ad630be56946",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ac7093851605",
+        "device": "cpu",
+        "source": "rllib/examples/hierarchical/hierarchical_training.py",
+        "source_sha256": "ba53168185c9b7c5fa78193edd6ca1c0127311e7b1658dac97588a6622a114a7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.2763928174972534e-06,
+          3.300607204437256e-06,
+          3.3061951398849487e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/high_level_policy/pi.net.mlp.0.weight",
+          "max_abs": 3.2763928174972534e-06
+        },
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "8ecd86bc997fdec7fa4e3475371413321e0e18e2a1fc82e1056eb08f08138465",
+          "torch-repeat": "e899952f52e25bd31eb557db9c8791768f86d81bd69bc4a746509558a5a03611",
+          "jittor": "efead5aaede4a9297f4ac742fa6ba20bf777f76ffea6fa7a67706d1140cb731e"
+        },
+        "reports": [
+          "269e676538cbb3e7631682d236bb2a9b49f0c9b932f0d27afb818ec25bf0d69a"
+        ],
+        "batch": 512,
+        "fixture_sha256": "204ab8f3ce259cb40c83e5c1528cdedf88d2695c06d62c09497af11ef9e1d309",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-ac7093851605",
+        "device": "cpu",
+        "source": "rllib/examples/hierarchical/hierarchical_training.py",
+        "source_sha256": "ba53168185c9b7c5fa78193edd6ca1c0127311e7b1658dac97588a6622a114a7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.345346139520643e-15,
+          2.411265631607762e-15,
+          2.465042059363043e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d51018de284d0022e7f0e2dfe555e33b13e791c2f5736770c63c05fdbd9ddbc2",
+        "inputs": {
+          "torch": "4dd795cd431148d03b44345e50996c36188e786e33c1e2467b929ac5febb1e52",
+          "torch-repeat": "effb05139410b6990f3c915e6159bd054e47a8bd5025129420cb230119eaf473",
+          "jittor": "37c26d8bfc18a455fc5b28ce8427559231089b9a428fbed46e699069b399cf0d"
+        },
+        "reports": [
+          "9d30310865814fccfb4c0fefe1598eb63c2b1ef9615d1b43c4c63cd562b0a8a2"
+        ],
+        "batch": 512,
+        "fixture_sha256": "204ab8f3ce259cb40c83e5c1528cdedf88d2695c06d62c09497af11ef9e1d309",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ac7093851605",
+        "device": "cuda",
+        "source": "rllib/examples/hierarchical/hierarchical_training.py",
+        "source_sha256": "ba53168185c9b7c5fa78193edd6ca1c0127311e7b1658dac97588a6622a114a7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "aeb82c02a0ba2aafd2b0e029882cb21eb8a14dc5d1d55e7d7a575228c8f52f71",
+        "inputs": {
+          "torch": "80bbdc5bee87f2ba22b97928ee575905fc1e7f497918692f82ed2f3ca7629ddb",
+          "torch-repeat": "bce4ef45c9cf1048d60d7ec847aeaa27830f48e544d00407518dd21df3e275be",
+          "jittor": "261bb740188e6a75a49d174b08b7da850d4be122f25061676ae2138ac68580ff"
+        },
+        "reports": [
+          "c5c2d1468eb8c455a1654fb55b134a95ccaaf7f4779bb2835818b0aac0019c79"
+        ],
+        "batch": 512,
+        "fixture_sha256": "74bc9d11a2f0be5d48787fac2c98b23cab8ca94b54ebbb6e7a941097a366cb16",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-ac7093851605",
+        "device": "cuda",
+        "source": "rllib/examples/hierarchical/hierarchical_training.py",
+        "source_sha256": "ba53168185c9b7c5fa78193edd6ca1c0127311e7b1658dac97588a6622a114a7",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.7192471324942744e-15,
+          3.923944502659538e-15,
+          3.99333344169861e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "d51018de284d0022e7f0e2dfe555e33b13e791c2f5736770c63c05fdbd9ddbc2",
+        "inputs": {
+          "torch": "92ef44586662892223c07726393c20c64f93940964907ea00a008325c3c8d80b",
+          "torch-repeat": "7773c700be49fdeaaff14cc02e57708f84383b467e1b33c2e57d748489d096d2",
+          "jittor": "b8c089dc8fc0498ec2596d39ffb075f28bb3c0f319dd715fffeb34f6be81fc3c"
+        },
+        "reports": [
+          "1379974926956d72497322bd7f7ebbd31185c1641cbbb0e47c94424b33554f40"
+        ],
+        "batch": 512,
+        "fixture_sha256": "74bc9d11a2f0be5d48787fac2c98b23cab8ca94b54ebbb6e7a941097a366cb16",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true
+      }
+    ]
+  }
 }

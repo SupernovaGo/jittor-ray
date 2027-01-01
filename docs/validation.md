@@ -106,8 +106,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`032296d6ea57`) · PyTorch 通过 (`b200f068fe97`)<br>Jittor 通过 (`abdb6cff0ef1`) · PyTorch 通过 (`16d11fb7f09f`)<br>Jittor 失败 (`1f21967df3e2`) · PyTorch 通过 (`c95078b863f0`)<br>Jittor 通过 (`7edb31a6890b`) · PyTorch 通过 (`60e740f7d6dc`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`64287757e186`) · PyTorch 通过 (`453c7b67e57c`)<br>Jittor 通过 (`819ff86cae3c`) · PyTorch 通过 (`30c91db33542`)<br>Jittor 失败 (`8b8ceebc85be`) · PyTorch 通过 (`5973f4cf1a52`)<br>Jittor 通过 (`bba7e5cdb111`) · PyTorch 通过 (`f82ae9ff2df5`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST，每进程 64 张 · 4 个进程 · x86_64 | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`032296d6ea57`) · PyTorch 通过 (`b200f068fe97`)<br>Jittor 通过 (`abdb6cff0ef1`) · PyTorch 通过 (`16d11fb7f09f`)<br>Jittor 失败 (`1f21967df3e2`) · PyTorch 通过 (`c95078b863f0`)<br>Jittor 通过 (`7edb31a6890b`) · PyTorch 通过 (`60e740f7d6dc`)<br>FP32 · 4.77e-07 / 8.2e-08 / 2.38e-07 · 所选路径不含恢复 · `7d1a82764840`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST，每进程 64 张 · 2 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`64287757e186`) · PyTorch 通过 (`453c7b67e57c`)<br>Jittor 通过 (`819ff86cae3c`) · PyTorch 通过 (`30c91db33542`)<br>Jittor 失败 (`8b8ceebc85be`) · PyTorch 通过 (`5973f4cf1a52`)<br>Jittor 通过 (`bba7e5cdb111`) · PyTorch 通过 (`f82ae9ff2df5`)<br>FP32 · 4.47e-08 / 4.47e-08 / 2.38e-07 · 所选路径不含恢复 · `fd5f049f54cb`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -122,8 +122,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`76da2a00ce7f`) · PyTorch 通过 (`db9bac6ae165`)<br>Jittor 通过 (`6199744d1ea6`) · PyTorch 通过 (`89fb1a1336be`)<br>Jittor 失败 (`fcc5ab84b978`) · PyTorch 通过 (`30d6bed53a02`)<br>Jittor 通过 (`e771cbc93b8f`) · PyTorch 通过 (`db42409139ca`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`0ef0c3082f70`) · PyTorch 通过 (`f44ce027a027`)<br>Jittor 通过 (`ef7eccbcbf48`) · PyTorch 通过 (`9163e69ff69a`)<br>Jittor 失败 (`3fff2e14bdb2`) · PyTorch 通过 (`dbbd368a5608`)<br>Jittor 通过 (`34a56cd86bb5`) · PyTorch 通过 (`1173116be12a`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST，每进程 16 张，关闭 Dropout · 2 个进程 · x86_64 | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`76da2a00ce7f`) · PyTorch 通过 (`db9bac6ae165`)<br>Jittor 通过 (`6199744d1ea6`) · PyTorch 通过 (`89fb1a1336be`)<br>Jittor 失败 (`fcc5ab84b978`) · PyTorch 通过 (`30d6bed53a02`)<br>Jittor 通过 (`e771cbc93b8f`) · PyTorch 通过 (`db42409139ca`)<br>FP32 · 2.38e-07 / 2.38e-07 / 2.38e-07 · 所选路径不含恢复 · `25d10dfb8eba`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST，每进程 16 张，关闭 Dropout · 2 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`0ef0c3082f70`) · PyTorch 通过 (`f44ce027a027`)<br>Jittor 通过 (`ef7eccbcbf48`) · PyTorch 通过 (`9163e69ff69a`)<br>Jittor 失败 (`3fff2e14bdb2`) · PyTorch 通过 (`dbbd368a5608`)<br>Jittor 通过 (`34a56cd86bb5`) · PyTorch 通过 (`1173116be12a`)<br>FP32 · 8.94e-08 / 8.94e-08 / 7.45e-08 · 所选路径不含恢复 · `0d7aa1fb2e92`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -154,8 +154,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`9576aba61e76`) · PyTorch 通过 (`d4375742f627`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`3f00ad28e9c0`) · PyTorch 通过 (`fd84ea760aeb`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_pytorch.py`<br>L2/L3 · `92efde5b` · 单次 Tune 试验，MNIST，批量 16 · 1 个进程 · x86_64 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`9576aba61e76`) · PyTorch 通过 (`d4375742f627`)<br>FP32 · 4.77e-07 / 4.77e-07 / 5.96e-07 · 所选路径不含恢复 · `5d7f6f884746`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py`<br>L2/L3 · `92efde5b` · 单次 Tune 试验，MNIST，批量 16 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`3f00ad28e9c0`) · PyTorch 通过 (`fd84ea760aeb`)<br>FP32 · 2.24e-08 / 4.47e-08 / 5.96e-08 · 所选路径不含恢复 · `a1919861f0b9`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -170,8 +170,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`3aab0514ab08`) · PyTorch 通过 (`62536b442d58`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`e04b4b60a286`) · PyTorch 通过 (`f126d6881ece`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py`<br>L2/L3 · `92efde5b` · 奇偶分片，每进程 4 条，SGD · 2 个进程 · x86_64 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`3aab0514ab08`) · PyTorch 通过 (`62536b442d58`)<br>FP32 · 1.19e-07 / 1.19e-07 / 4.47e-08 · 从第 2 步恢复并重放第 3 步 · `8731b38812d4`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py`<br>L2/L3 · `92efde5b` · 奇偶分片，每进程 4 条，SGD · 2 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`e04b4b60a286`) · PyTorch 通过 (`f126d6881ece`)<br>FP32 · 2.98e-08 / 1.49e-08 / 1.49e-08 · 从第 2 步恢复并重放第 3 步 · `f39cf342ca87`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -186,8 +186,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`f453450f8a72`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`add5fc0ba160`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`844a53f970b4`) · PyTorch 通过 (`8b8334fce235`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`83167f4b0789`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`8132f04b2fe7`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`7733f2bcb5c7`) · PyTorch 通过 (`9e5c9ce6f516`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>L2/L3 · `92efde5b` · 小型 BERT，五分类，关闭 Dropout · 2 个进程 · x86_64 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`f453450f8a72`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`add5fc0ba160`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`844a53f970b4`) · PyTorch 通过 (`8b8334fce235`)<br>FP32 · 1.19e-07 / 1.49e-08 / 2.38e-07 · 仅恢复模型权重 · `12c2b3bda0c2`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>L2/L3 · `92efde5b` · 小型 BERT，五分类，关闭 Dropout · 2 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`83167f4b0789`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`8132f04b2fe7`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`7733f2bcb5c7`) · PyTorch 通过 (`9e5c9ce6f516`)<br>FP32 · 2.42e-08 / 3.82e-08 / 1.19e-07 · 仅恢复模型权重 · `51540d4cdc3a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -641,8 +641,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`2e559692ab85`) · PyTorch 通过 (`5b1c0272c45d`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`d3c3ad34fb9a`) · PyTorch 通过 (`78985ec385c7`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py`<br>L2/L3 · `92efde5b` · 小型 BERT，二分类，关闭 Dropout · 1 个进程 · x86_64 | L1 通过<br>FP32 L2/L3 阻塞 | Jittor 通过 (`2e559692ab85`) · PyTorch 通过 (`5b1c0272c45d`)<br>FP32 · 1.63e-08 / 1.63e-08 / 2.21e-08 · 保存整模型失败，未恢复 · `ab6ea66dbe9e`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py`<br>L2/L3 · `92efde5b` · 小型 BERT，二分类，关闭 Dropout · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 阻塞 | Jittor 通过 (`d3c3ad34fb9a`) · PyTorch 通过 (`78985ec385c7`)<br>FP32 · 2.06e-08 / 2.05e-08 / 2.24e-08 · 保存整模型失败，未恢复 · `e9b1ebe096f6`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -699,7 +699,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>锁定版 92efde5b 双进程训练 通过<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`7aa8f9edca9f`) · PyTorch 通过 (`9a21eae802eb`)<br>Jittor 通过 (`ba23c85bbdc3`) · PyTorch 通过 (`631d39d564f6`)<br>Jittor 通过 (`1d074b285332`) · PyTorch 通过 (`37920425fb6a`)<br>Jittor 失败 (`da7dbf84ee01`) · PyTorch 通过 (`228afb89e416`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>L2/L3 · `92efde5b` · Lightning 2.2.5，固定样本与 TensorBoard 损失 · 2 个进程 · x86_64 | 基线 L1 失败<br>锁定版 92efde5b 双进程训练 通过<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败<br>FP32 L2/L3 通过 | Jittor 失败 (`7aa8f9edca9f`) · PyTorch 通过 (`9a21eae802eb`)<br>Jittor 通过 (`ba23c85bbdc3`) · PyTorch 通过 (`631d39d564f6`)<br>Jittor 通过 (`1d074b285332`) · PyTorch 通过 (`37920425fb6a`)<br>Jittor 失败 (`da7dbf84ee01`) · PyTorch 通过 (`228afb89e416`)<br>FP32 · 1.49e-08 / 3.63e-08 / 4.47e-08 · 仅恢复模型权重 · `c40aaafcc345`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -728,7 +728,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 通过 | Jittor 通过 (`887751e76f3f`) · PyTorch 通过 (`57efed85cf66`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_trainer.py`<br>L2/L3 · `92efde5b` · 三行数据，线性模型，保留 MSE 广播 · 1 个进程 · x86_64 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`887751e76f3f`) · PyTorch 通过 (`57efed85cf66`)<br>FP32 · 0 / 0 / 0 · 所选路径不含恢复 · `af7522b32fdd`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1045,8 +1045,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`df98df89dfeb`) · PyTorch 通过 (`09e48f596fec`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`87c08b407adf`) · PyTorch 通过 (`46c5d2aa9823`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py`<br>L2/L3 · `92efde5b` · VPG · 10 回合 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`df98df89dfeb`) · PyTorch 通过 (`09e48f596fec`)<br>FP32 · 1.19e-07 / 1.19e-07 / 9.54e-07 · 所选路径不含恢复 · `6e4ae2a24bf9`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py`<br>L2/L3 · `92efde5b` · VPG · 10 回合 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`87c08b407adf`) · PyTorch 通过 (`46c5d2aa9823`)<br>FP32 · 9.54e-07 / 1.19e-07 / 2.38e-07 · 所选路径不含恢复 · `2593ca2f81a2`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1090,8 +1090,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`c5b5abdbb272`) · PyTorch 通过 (`61c2272bbe8a`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`ddc3af96d069`) · PyTorch 通过 (`4f9af2f6c02e`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_gym_env.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`c5b5abdbb272`) · PyTorch 通过 (`61c2272bbe8a`)<br>FP32 · 2.98e-07 / 2.83e-07 / 2.38e-07 · 所选路径不含恢复 · `cc06b84edb9b`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_gym_env.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`ddc3af96d069`) · PyTorch 通过 (`4f9af2f6c02e`)<br>FP32 · 1.66e-07 / 3.07e-07 / 3.56e-07 · 所选路径不含恢复 · `22d05ee44c55`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1106,8 +1106,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`7a2e94bf6f49`) · PyTorch 通过 (`5525594040ec`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`d036b73732ae`) · PyTorch 通过 (`73cf292d2eea`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py`<br>L2/L3 · `92efde5b` · PPO · 128 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过<br>FP64 L2/L3 通过 | Jittor 通过 (`7a2e94bf6f49`) · PyTorch 通过 (`5525594040ec`)<br>FP32 · 9.54e-07 / 2.38e-07 / 9.54e-07 · 所选路径不含恢复 · `ecfd53f8790e`<br>FP64 · 1.78e-15 / 5e-16 / 3.39e-09 · 所选路径不含恢复 · `ef9cc948429c`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py`<br>L2/L3 · `92efde5b` · PPO · 128 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`d036b73732ae`) · PyTorch 通过 (`73cf292d2eea`)<br>FP32 · 2.14e-06 / 2.16e-06 / 2.16e-06 · 所选路径不含恢复 · `dd1a2f6aac45` · 第 1 步 `updated/encoder.actor_encoder.net.mlp.0.weight`<br>FP64 · 1.3e-15 / 1.31e-15 / 4.37e-09 · 所选路径不含恢复 · `f6e69c839a4c`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1122,8 +1122,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`02454b6613ce`) · PyTorch 通过 (`ec20275ed7db`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`9a3b816714cf`) · PyTorch 通过 (`2e6e075a5c60`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py`<br>L2/L3 · `92efde5b` · PPO · 128 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`02454b6613ce`) · PyTorch 通过 (`ec20275ed7db`)<br>FP32 · 9.54e-07 / 2.53e-07 / 9.54e-07 · 所选路径不含恢复 · `0c3c658ae851`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py`<br>L2/L3 · `92efde5b` · PPO · 128 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`9a3b816714cf`) · PyTorch 通过 (`2e6e075a5c60`)<br>FP32 · 5.96e-08 / 1.19e-07 / 6.01e-08 · 所选路径不含恢复 · `93541762cba1`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1138,8 +1138,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`5b9400c5da9e`) · PyTorch 通过 (`6ffcb1f03061`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`f254aa4a130a`) · PyTorch 通过 (`910da7acad47`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`5b9400c5da9e`) · PyTorch 通过 (`6ffcb1f03061`)<br>FP32 · 4.77e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `0d7ba3f01187`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`f254aa4a130a`) · PyTorch 通过 (`910da7acad47`)<br>FP32 · 1.91e-06 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `5a0a6166997d`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1154,8 +1154,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`3ca4abb9a996`) · PyTorch 通过 (`f2d6aa0e6933`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`948dedcbbc5b`) · PyTorch 通过 (`038360ab4da0`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`3ca4abb9a996`) · PyTorch 通过 (`f2d6aa0e6933`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `559ffe65b66a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`948dedcbbc5b`) · PyTorch 通过 (`038360ab4da0`)<br>FP32 · 9.54e-07 / 9.54e-07 / 1.19e-07 · 所选路径不含恢复 · `d4067792e1ab`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1212,8 +1212,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`9bca3e660e05`) · PyTorch 通过 (`ebe27e7063b7`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`a1b87dbd6bc9`) · PyTorch 通过 (`b3ad159ca1ce`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`9bca3e660e05`) · PyTorch 通过 (`ebe27e7063b7`)<br>FP32 · 1.55e-06 / 1.56e-06 / 1.56e-06 · 所选路径不含恢复 · `9634e6544d19` · 第 1 步 `updated/_fc_net.0.weight`<br>FP64 · 2.16e-15 / 2.19e-15 / 2.2e-15 · 所选路径不含恢复 · `166ccc90a079`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`a1b87dbd6bc9`) · PyTorch 通过 (`b3ad159ca1ce`)<br>FP32 · 1.76e-06 / 1.76e-06 / 1.76e-06 · 所选路径不含恢复 · `fa9611cd2413` · 第 1 步 `updated/_fc_net.0.weight`<br>FP64 · 3.3e-15 / 3.31e-15 / 3.31e-15 · 所选路径不含恢复 · `364f8d8b6327`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1228,8 +1228,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`e523fc2947fe`) · PyTorch 通过 (`e57f8704b271`)<br>Jittor 通过 (`f2e190da6653`) · PyTorch 通过 (`1fa1b3c901ed`)<br>Jittor 失败 (`c6afa07fdfc1`) · PyTorch 通过 (`bed537d53983`)<br>Jittor 通过 (`b6a499096503`) · PyTorch 通过 (`db8bf3fd5c58`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`70c2b947084e`) · PyTorch 通过 (`cdcd8fcd811d`)<br>Jittor 通过 (`ed4235f3f083`) · PyTorch 通过 (`e13547465941`)<br>Jittor 失败 (`622284f9b3c5`) · PyTorch 通过 (`c5d2356a6c39`)<br>Jittor 通过 (`84b6e755df63`) · PyTorch 通过 (`e949eb01934d`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`e523fc2947fe`) · PyTorch 通过 (`e57f8704b271`)<br>Jittor 通过 (`f2e190da6653`) · PyTorch 通过 (`1fa1b3c901ed`)<br>Jittor 失败 (`c6afa07fdfc1`) · PyTorch 通过 (`bed537d53983`)<br>Jittor 通过 (`b6a499096503`) · PyTorch 通过 (`db8bf3fd5c58`)<br>FP32 · 4.77e-07 / 4.77e-07 / 4.77e-07 · 所选路径不含恢复 · `1fdba3b4283f`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`70c2b947084e`) · PyTorch 通过 (`cdcd8fcd811d`)<br>Jittor 通过 (`ed4235f3f083`) · PyTorch 通过 (`e13547465941`)<br>Jittor 失败 (`622284f9b3c5`) · PyTorch 通过 (`c5d2356a6c39`)<br>Jittor 通过 (`84b6e755df63`) · PyTorch 通过 (`e949eb01934d`)<br>FP32 · 4.77e-07 / 4.77e-07 / 4.77e-07 · 所选路径不含恢复 · `4066d62ea60a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1276,8 +1276,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`f8b9b9f7887c`) · PyTorch 通过 (`313feb7fcdda`)<br>Jittor 通过 (`67b5fdebabdf`) · PyTorch 通过 (`e20c7aa4ac5a`)<br>Jittor 通过 (`fc1d9574054e`) · PyTorch 通过 (`6d3f9fa228cf`)<br>Jittor 失败 (`3a6be50d3546`) · PyTorch 通过 (`ddd77d5ab75c`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`4b144e480c4f`) · PyTorch 通过 (`74b2327c6992`)<br>Jittor 通过 (`de2c42d32140`) · PyTorch 通过 (`d4cb8f1a35df`)<br>Jittor 通过 (`4a45163c9eaf`) · PyTorch 通过 (`115ab7790113`)<br>Jittor 失败 (`8512003a2957`) · PyTorch 通过 (`1698623b231a`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败<br>FP32 L2/L3 通过 | Jittor 失败 (`f8b9b9f7887c`) · PyTorch 通过 (`313feb7fcdda`)<br>Jittor 通过 (`67b5fdebabdf`) · PyTorch 通过 (`e20c7aa4ac5a`)<br>Jittor 通过 (`fc1d9574054e`) · PyTorch 通过 (`6d3f9fa228cf`)<br>Jittor 失败 (`3a6be50d3546`) · PyTorch 通过 (`ddd77d5ab75c`)<br>FP32 · 1.48e-06 / 1.48e-06 / 1.48e-06 · 所选路径不含恢复 · `4ec68636fe8a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败<br>FP32 L2/L3 通过 | Jittor 失败 (`4b144e480c4f`) · PyTorch 通过 (`74b2327c6992`)<br>Jittor 通过 (`de2c42d32140`) · PyTorch 通过 (`d4cb8f1a35df`)<br>Jittor 通过 (`4a45163c9eaf`) · PyTorch 通过 (`115ab7790113`)<br>Jittor 失败 (`8512003a2957`) · PyTorch 通过 (`1698623b231a`)<br>FP32 · 7.15e-07 / 7.15e-07 / 7.15e-07 · 所选路径不含恢复 · `3b7946b79372`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1292,8 +1292,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`0048618998a9`) · PyTorch 通过 (`eed3416285e4`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`2d211df7eaea`) · PyTorch 通过 (`13fb76247680`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`0048618998a9`) · PyTorch 通过 (`eed3416285e4`)<br>FP32 · 1.19e-07 / 1.19e-07 / 1.19e-07 · 所选路径不含恢复 · `7df91c704b2a`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`2d211df7eaea`) · PyTorch 通过 (`13fb76247680`)<br>FP32 · 5.96e-08 / 5.96e-08 / 9.54e-07 · 所选路径不含恢复 · `da42f6bd42a8`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1308,8 +1308,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`0d8d3d14b879`) · PyTorch 通过 (`a83c740b9731`)<br>Jittor 通过 (`25a383f4b67b`) · PyTorch 通过 (`6c8bfaf308d7`)<br>Jittor 失败 (`7aec72b443b9`) · PyTorch 通过 (`9388b645316c`)<br>Jittor 通过 (`76d305fac5ce`) · PyTorch 通过 (`9df162b845fb`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`d18d36507f04`) · PyTorch 通过 (`785515d9d6ff`)<br>Jittor 通过 (`ecad70c46331`) · PyTorch 通过 (`dc6b49b64232`)<br>Jittor 失败 (`5b78366e230e`) · PyTorch 通过 (`ac09aa035edd`)<br>Jittor 通过 (`b932f90a85d2`) · PyTorch 通过 (`805f151f2fc9`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`0d8d3d14b879`) · PyTorch 通过 (`a83c740b9731`)<br>Jittor 通过 (`25a383f4b67b`) · PyTorch 通过 (`6c8bfaf308d7`)<br>Jittor 失败 (`7aec72b443b9`) · PyTorch 通过 (`9388b645316c`)<br>Jittor 通过 (`76d305fac5ce`) · PyTorch 通过 (`9df162b845fb`)<br>FP32 · 7.1e-07 / 7.1e-07 / 7.1e-07 · 所选路径不含恢复 · `c5b782c0755e`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`d18d36507f04`) · PyTorch 通过 (`785515d9d6ff`)<br>Jittor 通过 (`ecad70c46331`) · PyTorch 通过 (`dc6b49b64232`)<br>Jittor 失败 (`5b78366e230e`) · PyTorch 通过 (`ac09aa035edd`)<br>Jittor 通过 (`b932f90a85d2`) · PyTorch 通过 (`805f151f2fc9`)<br>FP32 · 4.08e-07 / 4.19e-07 / 4.23e-07 · 所选路径不含恢复 · `2bf2fa4fedaf`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1324,8 +1324,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`c5f66332a56e`) · PyTorch 通过 (`5af8877e41f9`)<br>Jittor 通过 (`9c60b0b1db1c`) · PyTorch 通过 (`a9110a312c63`)<br>Jittor 失败 (`f1ea6f926eea`) · PyTorch 通过 (`1fabd4dc266e`)<br>Jittor 通过 (`238a71c14fc5`) · PyTorch 通过 (`1879efac3af0`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`3dfd73a47dec`) · PyTorch 通过 (`cf1fefcff2d5`)<br>Jittor 通过 (`57e87ee14cc4`) · PyTorch 通过 (`03cace0344dc`)<br>Jittor 失败 (`98af2102050d`) · PyTorch 通过 (`d666d2bab8e6`)<br>Jittor 通过 (`c6a9e6750850`) · PyTorch 通过 (`7f0268c1ab12`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`c5f66332a56e`) · PyTorch 通过 (`5af8877e41f9`)<br>Jittor 通过 (`9c60b0b1db1c`) · PyTorch 通过 (`a9110a312c63`)<br>Jittor 失败 (`f1ea6f926eea`) · PyTorch 通过 (`1fabd4dc266e`)<br>Jittor 通过 (`238a71c14fc5`) · PyTorch 通过 (`1879efac3af0`)<br>FP32 · 1.42e-06 / 1.42e-06 / 1.42e-06 · 所选路径不含恢复 · `eb8bf69bdac2`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过<br>FP32 L2/L3 通过 | Jittor 失败 (`3dfd73a47dec`) · PyTorch 通过 (`cf1fefcff2d5`)<br>Jittor 通过 (`57e87ee14cc4`) · PyTorch 通过 (`03cace0344dc`)<br>Jittor 失败 (`98af2102050d`) · PyTorch 通过 (`d666d2bab8e6`)<br>Jittor 通过 (`c6a9e6750850`) · PyTorch 通过 (`7f0268c1ab12`)<br>FP32 · 2.31e-07 / 2.53e-07 / 2.61e-07 · 所选路径不含恢复 · `9b719a2e6c45`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1340,8 +1340,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`2feddcdb8121`) · PyTorch 通过 (`2e7f4f79b779`)<br>Jittor 通过 (`a9cf497b50af`) · PyTorch 通过 (`6981b4fb600d`)<br>Jittor 通过 (`dfb349ec0d79`) · PyTorch 通过 (`a055b34f7c57`)<br>Jittor 失败 (`1a93b78573a1`) · PyTorch 通过 (`4beafedae740`) | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`37a6ada63c2f`) · PyTorch 通过 (`7f6249cc4ee1`)<br>Jittor 通过 (`f483669ca478`) · PyTorch 通过 (`b74eed4bab7c`)<br>Jittor 通过 (`2add00e92877`) · PyTorch 通过 (`2dd8331259f0`)<br>Jittor 失败 (`21bb903667ee`) · PyTorch 通过 (`7a4214a9c140`) | 其他配置 |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败<br>FP32 L2/L3 通过 | Jittor 失败 (`2feddcdb8121`) · PyTorch 通过 (`2e7f4f79b779`)<br>Jittor 通过 (`a9cf497b50af`) · PyTorch 通过 (`6981b4fb600d`)<br>Jittor 通过 (`dfb349ec0d79`) · PyTorch 通过 (`a055b34f7c57`)<br>Jittor 失败 (`1a93b78573a1`) · PyTorch 通过 (`4beafedae740`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `36bd68218491`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败<br>FP32 L2/L3 通过 | Jittor 失败 (`37a6ada63c2f`) · PyTorch 通过 (`7f6249cc4ee1`)<br>Jittor 通过 (`f483669ca478`) · PyTorch 通过 (`b74eed4bab7c`)<br>Jittor 通过 (`2add00e92877`) · PyTorch 通过 (`2dd8331259f0`)<br>Jittor 失败 (`21bb903667ee`) · PyTorch 通过 (`7a4214a9c140`)<br>FP32 · 1.64e-07 / 1.64e-07 / 1.64e-07 · 所选路径不含恢复 · `a3702e0e9c17`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1414,8 +1414,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`a49b7ad6d68a`) · PyTorch 通过 (`f5173a94e400`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`e697979c2ece`) · PyTorch 通过 (`74847078c8ba`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`a49b7ad6d68a`) · PyTorch 通过 (`f5173a94e400`)<br>FP32 · 6.05e-05 / 6.05e-05 / 6.05e-05 · 所选路径不含恢复 · `5979b7ec2c17` · 第 1 步 `updated/encoder.encoder.net.mlp.2.weight`<br>FP64 · 3.57e-14 / 8.96e-09 / 9.81e-09 · 所选路径不含恢复 · `99bed15643af`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`e697979c2ece`) · PyTorch 通过 (`74847078c8ba`)<br>FP32 · 6.13e-05 / 6.13e-05 / 6.15e-05 · 所选路径不含恢复 · `161df23dbdb2` · 第 1 步 `updated/encoder.encoder.net.mlp.2.weight`<br>FP64 · 1.44e-13 / 8.5e-09 / 1.02e-08 · 所选路径不含恢复 · `eac972297278`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1430,8 +1430,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`e8bdebd58831`) · PyTorch 通过 (`2bc0cf6a70cd`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`57acea7cc200`) · PyTorch 通过 (`ee2584956403`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`e8bdebd58831`) · PyTorch 通过 (`2bc0cf6a70cd`)<br>FP32 · 1.19e-07 / 1.79e-07 / 9.54e-07 · 所选路径不含恢复 · `e0ad36f95d77`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`57acea7cc200`) · PyTorch 通过 (`ee2584956403`)<br>FP32 · 9.54e-07 / 2.38e-07 / 1.19e-07 · 所选路径不含恢复 · `3346a205eb89`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1446,8 +1446,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`d94482acf908`) · PyTorch 通过 (`c12740e77d4c`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`3ed1cff89069`) · PyTorch 通过 (`d04dbd606e51`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`d94482acf908`) · PyTorch 通过 (`c12740e77d4c`)<br>FP32 · 2.25e-06 / 2.25e-06 / 2.25e-06 · 所选路径不含恢复 · `7f1b68618a9d` · 第 1 步 `updated/encoder.actor_encoder.net.mlp.2.weight`<br>FP64 · 4.27e-15 / 1.53e-09 / 8.08e-10 · 所选路径不含恢复 · `8c06d4ceb264`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步，三轮迭代 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`3ed1cff89069`) · PyTorch 通过 (`d04dbd606e51`)<br>FP32 · 1.51e-06 / 1.53e-06 / 1.53e-06 · 所选路径不含恢复 · `613b2354b690` · 第 1 步 `updated/encoder.actor_encoder.net.mlp.2.weight`<br>FP64 · 1.89e-15 / 1.66e-09 / 1.01e-10 · 所选路径不含恢复 · `4ff9966e2678`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1462,8 +1462,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`3ccccd0578e7`) · PyTorch 通过 (`246e9c655f9b`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`cb1a8ba4d188`) · PyTorch 通过 (`7a163e0d4e6a`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `autoregressive_actions.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`3ccccd0578e7`) · PyTorch 通过 (`246e9c655f9b`)<br>FP32 · 1.43e-06 / 7.15e-07 / 4.77e-07 · 所选路径不含恢复 · `afbe123b32bf`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`cb1a8ba4d188`) · PyTorch 通过 (`7a163e0d4e6a`)<br>FP32 · 4.77e-07 / 4.77e-07 / 2.38e-07 · 所选路径不含恢复 · `5aa241131165`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1478,8 +1478,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`dbcb6b0d466e`) · PyTorch 通过 (`e2cf0584c745`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`a861e0957550`) · PyTorch 通过 (`e77113ad35ca`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_action_distribution.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`dbcb6b0d466e`) · PyTorch 通过 (`e2cf0584c745`)<br>FP32 · 1.19e-07 / 9.54e-07 / 1.19e-07 · 所选路径不含恢复 · `2174a903678b`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`a861e0957550`) · PyTorch 通过 (`e77113ad35ca`)<br>FP32 · 9.54e-07 / 5.96e-08 / 9.54e-07 · 所选路径不含恢复 · `4d2c2fbfc811`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1494,8 +1494,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`edf93d71a488`) · PyTorch 通过 (`36da85eb6776`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`f7ff9a5dbb96`) · PyTorch 通过 (`b256c9174522`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `nested_action_spaces.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`edf93d71a488`) · PyTorch 通过 (`36da85eb6776`)<br>FP32 · 9.54e-07 / 1.91e-06 / 3.81e-06 · 所选路径不含恢复 · `2a3e55c78860`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`f7ff9a5dbb96`) · PyTorch 通过 (`b256c9174522`)<br>FP32 · 9.54e-07 / 1.91e-06 / 1.91e-06 · 所选路径不含恢复 · `28767c03a145`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1510,8 +1510,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`4b6f0e99abea`) · PyTorch 通过 (`cecc58d611d1`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`c9545e3fa836`) · PyTorch 通过 (`6a79652c64a8`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`4b6f0e99abea`) · PyTorch 通过 (`cecc58d611d1`)<br>FP32 · 9.54e-07 / 2.09e-07 / 9.54e-07 · 所选路径不含恢复 · `63d798356dab`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`c9545e3fa836`) · PyTorch 通过 (`6a79652c64a8`)<br>FP32 · 9.54e-07 / 5.96e-08 / 1.19e-07 · 所选路径不含恢复 · `d0529d89840f`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1526,8 +1526,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`09728e0bc551`) · PyTorch 通过 (`111f71a77a21`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`74ee4c6ab1fc`) · PyTorch 通过 (`8cb26b844762`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`09728e0bc551`) · PyTorch 通过 (`111f71a77a21`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `cd3afe7d43f6`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`74ee4c6ab1fc`) · PyTorch 通过 (`8cb26b844762`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `586aa5696720`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1542,8 +1542,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`195be0543628`) · PyTorch 通过 (`c40b5ba652d4`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`3de6073dc649`) · PyTorch 通过 (`c5343ef4d866`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`195be0543628`) · PyTorch 通过 (`c40b5ba652d4`)<br>FP32 · 9.54e-07 / 1.91e-06 / 4.77e-07 · 所选路径不含恢复 · `a9a5b1dc29b5`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`3de6073dc649`) · PyTorch 通过 (`c5343ef4d866`)<br>FP32 · 4.77e-07 / 4.77e-07 / 9.54e-07 · 所选路径不含恢复 · `7244d3766e3d`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1558,8 +1558,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`1214bad2dba1`) · PyTorch 通过 (`d7c2c3e5e982`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`38852d75fcbf`) · PyTorch 通过 (`435d65460a07`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`1214bad2dba1`) · PyTorch 通过 (`d7c2c3e5e982`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `3724f5f7b34b`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py`<br>L2/L3 · `92efde5b` · PPO · 64 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`38852d75fcbf`) · PyTorch 通过 (`435d65460a07`)<br>FP32 · 4.77e-07 / 4.77e-07 / 9.54e-07 · 所选路径不含恢复 · `c056d71eb966`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -2043,8 +2043,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`780ffcaa668f`) · PyTorch 通过 (`42472a55d7c6`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`1fdd65b66e7f`) · PyTorch 通过 (`fa567c0bcea6`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py`<br>L2/L3 · `92efde5b` · VPG · 10 回合 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`780ffcaa668f`) · PyTorch 通过 (`42472a55d7c6`)<br>FP32 · 1.79e-07 / 9.54e-07 / 1.19e-07 · 所选路径不含恢复 · `16f650e92786`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py`<br>L2/L3 · `92efde5b` · VPG · 10 回合 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`1fdd65b66e7f`) · PyTorch 通过 (`fa567c0bcea6`)<br>FP32 · 1.64e-07 / 1.19e-07 / 9.54e-07 · 所选路径不含恢复 · `ceaa6f12e6d5`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -2091,8 +2091,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`a8baba249618`) · PyTorch 通过 (`9895043cef83`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`cac6fe75caa4`) · PyTorch 通过 (`311be93dcbbf`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `count_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`a8baba249618`) · PyTorch 通过 (`9895043cef83`)<br>FP32 · 2.38e-07 / 2.38e-07 / 1.19e-07 · 所选路径不含恢复 · `4e8a3ba0add6`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`cac6fe75caa4`) · PyTorch 通过 (`311be93dcbbf`)<br>FP32 · 1.19e-07 / 2.38e-07 / 1.19e-07 · 所选路径不含恢复 · `242bca2c0f5f`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -2107,8 +2107,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`79016280d121`) · PyTorch 通过 (`9da37ba03246`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`04619e210763`) · PyTorch 通过 (`b7e4a0d44676`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`79016280d121`) · PyTorch 通过 (`9da37ba03246`)<br>FP32 · 7.41e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `c8c5c6491fcb`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`04619e210763`) · PyTorch 通过 (`b7e4a0d44676`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `70bda08fbe2c`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -2139,8 +2139,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`2c138f668930`) · PyTorch 通过 (`bf0c596fc730`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`9d51cf433a92`) · PyTorch 通过 (`15f52c6f87e7`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `curriculum_learning.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`2c138f668930`) · PyTorch 通过 (`bf0c596fc730`)<br>FP32 · 3.87e-07 / 4.02e-07 / 4.1e-07 · 所选路径不含恢复 · `e0a038d3e079`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `curriculum_learning.py`<br>L2/L3 · `92efde5b` · PPO · 256 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过 | Jittor 通过 (`9d51cf433a92`) · PyTorch 通过 (`15f52c6f87e7`)<br>FP32 · 2.27e-07 / 2.35e-07 / 2.38e-07 · 所选路径不含恢复 · `7b3bb14647ba`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -2155,8 +2155,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`63b55a0736f8`) · PyTorch 通过 (`ebf8133d75e4`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`f123ca98ad7c`) · PyTorch 通过 (`9ea4cf0afefe`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `hierarchical_training.py`<br>L2/L3 · `92efde5b` · PPO · 512 环境步 · 1 个进程 · AMD EPYC 7763 64-Core Processor | L1 通过<br>FP32 L2 通过，L3 超差<br>FP64 L2/L3 通过 | Jittor 通过 (`63b55a0736f8`) · PyTorch 通过 (`ebf8133d75e4`)<br>FP32 · 3.28e-06 / 3.3e-06 / 3.31e-06 · 所选路径不含恢复 · `269e676538cb` · 第 1 步 `updated/high_level_policy/pi.net.mlp.0.weight`<br>FP64 · 2.35e-15 / 2.41e-15 / 2.47e-15 · 所选路径不含恢复 · `9d3031086581`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `hierarchical_training.py`<br>L2/L3 · `92efde5b` · PPO · 512 环境步 · 1 个进程 · NVIDIA GeForce RTX 4090 | L1 通过<br>FP32 L2/L3 通过<br>FP64 L2/L3 通过 | Jittor 通过 (`f123ca98ad7c`) · PyTorch 通过 (`9ea4cf0afefe`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · 所选路径不含恢复 · `c5c2d1468eb8`<br>FP64 · 3.72e-15 / 3.92e-15 / 3.99e-15 · 所选路径不含恢复 · `137997492695`<br>[三步最大绝对差](testing.md#training-comparisons) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 

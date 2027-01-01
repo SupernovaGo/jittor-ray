@@ -106,8 +106,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`032296d6ea57`) · PyTorch Pass (`b200f068fe97`)<br>Jittor Pass (`abdb6cff0ef1`) · PyTorch Pass (`16d11fb7f09f`)<br>Jittor Fail (`1f21967df3e2`) · PyTorch Pass (`c95078b863f0`)<br>Jittor Pass (`7edb31a6890b`) · PyTorch Pass (`60e740f7d6dc`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`64287757e186`) · PyTorch Pass (`453c7b67e57c`)<br>Jittor Pass (`819ff86cae3c`) · PyTorch Pass (`30c91db33542`)<br>Jittor Fail (`8b8ceebc85be`) · PyTorch Pass (`5973f4cf1a52`)<br>Jittor Pass (`bba7e5cdb111`) · PyTorch Pass (`f82ae9ff2df5`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST, 64 images per worker · 4 workers · x86_64 | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass<br>FP32 L2/L3 passed | Jittor Fail (`032296d6ea57`) · PyTorch Pass (`b200f068fe97`)<br>Jittor Pass (`abdb6cff0ef1`) · PyTorch Pass (`16d11fb7f09f`)<br>Jittor Fail (`1f21967df3e2`) · PyTorch Pass (`c95078b863f0`)<br>Jittor Pass (`7edb31a6890b`) · PyTorch Pass (`60e740f7d6dc`)<br>FP32 · 4.77e-07 / 8.2e-08 / 2.38e-07 · No restore in this path · `7d1a82764840`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST, 64 images per worker · 2 workers · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass<br>FP32 L2/L3 passed | Jittor Fail (`64287757e186`) · PyTorch Pass (`453c7b67e57c`)<br>Jittor Pass (`819ff86cae3c`) · PyTorch Pass (`30c91db33542`)<br>Jittor Fail (`8b8ceebc85be`) · PyTorch Pass (`5973f4cf1a52`)<br>Jittor Pass (`bba7e5cdb111`) · PyTorch Pass (`f82ae9ff2df5`)<br>FP32 · 4.47e-08 / 4.47e-08 / 2.38e-07 · No restore in this path · `fd5f049f54cb`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -122,8 +122,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`76da2a00ce7f`) · PyTorch Pass (`db9bac6ae165`)<br>Jittor Pass (`6199744d1ea6`) · PyTorch Pass (`89fb1a1336be`)<br>Jittor Fail (`fcc5ab84b978`) · PyTorch Pass (`30d6bed53a02`)<br>Jittor Pass (`e771cbc93b8f`) · PyTorch Pass (`db42409139ca`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`0ef0c3082f70`) · PyTorch Pass (`f44ce027a027`)<br>Jittor Pass (`ef7eccbcbf48`) · PyTorch Pass (`9163e69ff69a`)<br>Jittor Fail (`3fff2e14bdb2`) · PyTorch Pass (`dbbd368a5608`)<br>Jittor Pass (`34a56cd86bb5`) · PyTorch Pass (`1173116be12a`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST, 16 images per worker, dropout off · 2 workers · x86_64 | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass<br>FP32 L2/L3 passed | Jittor Fail (`76da2a00ce7f`) · PyTorch Pass (`db9bac6ae165`)<br>Jittor Pass (`6199744d1ea6`) · PyTorch Pass (`89fb1a1336be`)<br>Jittor Fail (`fcc5ab84b978`) · PyTorch Pass (`30d6bed53a02`)<br>Jittor Pass (`e771cbc93b8f`) · PyTorch Pass (`db42409139ca`)<br>FP32 · 2.38e-07 / 2.38e-07 / 2.38e-07 · No restore in this path · `25d10dfb8eba`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST<br>L2/L3 · `92efde5b` · FashionMNIST, 16 images per worker, dropout off · 2 workers · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass<br>FP32 L2/L3 passed | Jittor Fail (`0ef0c3082f70`) · PyTorch Pass (`f44ce027a027`)<br>Jittor Pass (`ef7eccbcbf48`) · PyTorch Pass (`9163e69ff69a`)<br>Jittor Fail (`3fff2e14bdb2`) · PyTorch Pass (`dbbd368a5608`)<br>Jittor Pass (`34a56cd86bb5`) · PyTorch Pass (`1173116be12a`)<br>FP32 · 8.94e-08 / 8.94e-08 / 7.45e-08 · No restore in this path · `0d7aa1fb2e92`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -154,8 +154,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`9576aba61e76`) · PyTorch Pass (`d4375742f627`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`3f00ad28e9c0`) · PyTorch Pass (`fd84ea760aeb`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_pytorch.py`<br>L2/L3 · `92efde5b` · One Tune trial, MNIST, batch 16 · 1 worker · x86_64 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`9576aba61e76`) · PyTorch Pass (`d4375742f627`)<br>FP32 · 4.77e-07 / 4.77e-07 / 5.96e-07 · No restore in this path · `5d7f6f884746`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py`<br>L2/L3 · `92efde5b` · One Tune trial, MNIST, batch 16 · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`3f00ad28e9c0`) · PyTorch Pass (`fd84ea760aeb`)<br>FP32 · 2.24e-08 / 4.47e-08 / 5.96e-08 · No restore in this path · `a1919861f0b9`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -170,8 +170,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`3aab0514ab08`) · PyTorch Pass (`62536b442d58`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`e04b4b60a286`) · PyTorch Pass (`f126d6881ece`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py`<br>L2/L3 · `92efde5b` · Even/odd split, 4 rows per worker, SGD · 2 workers · x86_64 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`3aab0514ab08`) · PyTorch Pass (`62536b442d58`)<br>FP32 · 1.19e-07 / 1.19e-07 / 4.47e-08 · Step 3 replayed from step 2 · `8731b38812d4`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py`<br>L2/L3 · `92efde5b` · Even/odd split, 4 rows per worker, SGD · 2 workers · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`e04b4b60a286`) · PyTorch Pass (`f126d6881ece`)<br>FP32 · 2.98e-08 / 1.49e-08 / 1.49e-08 · Step 3 replayed from step 2 · `f39cf342ca87`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -186,8 +186,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`f453450f8a72`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`add5fc0ba160`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`844a53f970b4`) · PyTorch Pass (`8b8334fce235`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`83167f4b0789`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`8132f04b2fe7`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`7733f2bcb5c7`) · PyTorch Pass (`9e5c9ce6f516`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>L2/L3 · `92efde5b` · Tiny BERT, five classes, dropout off · 2 workers · x86_64 | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass<br>FP32 L2/L3 passed | Jittor Fail (`f453450f8a72`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`add5fc0ba160`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`844a53f970b4`) · PyTorch Pass (`8b8334fce235`)<br>FP32 · 1.19e-07 / 1.49e-08 / 2.38e-07 · Model weights restored only · `12c2b3bda0c2`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>L2/L3 · `92efde5b` · Tiny BERT, five classes, dropout off · 2 workers · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass<br>FP32 L2/L3 passed | Jittor Fail (`83167f4b0789`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`8132f04b2fe7`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`7733f2bcb5c7`) · PyTorch Pass (`9e5c9ce6f516`)<br>FP32 · 2.42e-08 / 3.82e-08 / 1.19e-07 · Model weights restored only · `51540d4cdc3a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -641,8 +641,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`2e559692ab85`) · PyTorch Pass (`5b1c0272c45d`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`d3c3ad34fb9a`) · PyTorch Pass (`78985ec385c7`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py`<br>L2/L3 · `92efde5b` · Tiny BERT, binary classification, dropout off · 1 worker · x86_64 | L1 Pass<br>FP32 L2/L3 blocked | Jittor Pass (`2e559692ab85`) · PyTorch Pass (`5b1c0272c45d`)<br>FP32 · 1.63e-08 / 1.63e-08 / 2.21e-08 · Full-model save failed before restore · `ab6ea66dbe9e`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py`<br>L2/L3 · `92efde5b` · Tiny BERT, binary classification, dropout off · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 blocked | Jittor Pass (`d3c3ad34fb9a`) · PyTorch Pass (`78985ec385c7`)<br>FP32 · 2.06e-08 / 2.05e-08 / 2.24e-08 · Full-model save failed before restore · `e9b1ebe096f6`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -699,7 +699,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`5683a577` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>Pinned 92efde5b Two-worker training Pass<br>5683a577 Two-worker training Pass<br>2f78cfaa Two-worker training Fail | Jittor Fail (`7aa8f9edca9f`) · PyTorch Pass (`9a21eae802eb`)<br>Jittor Pass (`ba23c85bbdc3`) · PyTorch Pass (`631d39d564f6`)<br>Jittor Pass (`1d074b285332`) · PyTorch Pass (`37920425fb6a`)<br>Jittor Fail (`da7dbf84ee01`) · PyTorch Pass (`228afb89e416`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`5683a577` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs<br>L2/L3 · `92efde5b` · Lightning 2.2.5, fixed samples and TensorBoard loss · 2 workers · x86_64 | Baseline L1 Fail<br>Pinned 92efde5b Two-worker training Pass<br>5683a577 Two-worker training Pass<br>2f78cfaa Two-worker training Fail<br>FP32 L2/L3 passed | Jittor Fail (`7aa8f9edca9f`) · PyTorch Pass (`9a21eae802eb`)<br>Jittor Pass (`ba23c85bbdc3`) · PyTorch Pass (`631d39d564f6`)<br>Jittor Pass (`1d074b285332`) · PyTorch Pass (`37920425fb6a`)<br>Jittor Fail (`da7dbf84ee01`) · PyTorch Pass (`228afb89e416`)<br>FP32 · 1.49e-08 / 3.63e-08 / 4.47e-08 · Model weights restored only · `c40aaafcc345`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -728,7 +728,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 Pass | Jittor Pass (`887751e76f3f`) · PyTorch Pass (`57efed85cf66`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_trainer.py`<br>L2/L3 · `92efde5b` · Three rows, linear model, original MSE broadcasting · 1 worker · x86_64 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`887751e76f3f`) · PyTorch Pass (`57efed85cf66`)<br>FP32 · 0 / 0 / 0 · No restore in this path · `af7522b32fdd`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1045,8 +1045,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`df98df89dfeb`) · PyTorch Pass (`09e48f596fec`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`87c08b407adf`) · PyTorch Pass (`46c5d2aa9823`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py`<br>L2/L3 · `92efde5b` · VPG · 10 episodes · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`df98df89dfeb`) · PyTorch Pass (`09e48f596fec`)<br>FP32 · 1.19e-07 / 1.19e-07 / 9.54e-07 · No restore in this path · `6e4ae2a24bf9`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py`<br>L2/L3 · `92efde5b` · VPG · 10 episodes · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`87c08b407adf`) · PyTorch Pass (`46c5d2aa9823`)<br>FP32 · 9.54e-07 / 1.19e-07 / 2.38e-07 · No restore in this path · `2593ca2f81a2`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1090,8 +1090,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`c5b5abdbb272`) · PyTorch Pass (`61c2272bbe8a`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`ddc3af96d069`) · PyTorch Pass (`4f9af2f6c02e`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_gym_env.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`c5b5abdbb272`) · PyTorch Pass (`61c2272bbe8a`)<br>FP32 · 2.98e-07 / 2.83e-07 / 2.38e-07 · No restore in this path · `cc06b84edb9b`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_gym_env.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`ddc3af96d069`) · PyTorch Pass (`4f9af2f6c02e`)<br>FP32 · 1.66e-07 / 3.07e-07 / 3.56e-07 · No restore in this path · `22d05ee44c55`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1106,8 +1106,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`7a2e94bf6f49`) · PyTorch Pass (`5525594040ec`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`d036b73732ae`) · PyTorch Pass (`73cf292d2eea`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py`<br>L2/L3 · `92efde5b` · PPO · 128 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed<br>FP64 L2/L3 passed | Jittor Pass (`7a2e94bf6f49`) · PyTorch Pass (`5525594040ec`)<br>FP32 · 9.54e-07 / 2.38e-07 / 9.54e-07 · No restore in this path · `ecfd53f8790e`<br>FP64 · 1.78e-15 / 5e-16 / 3.39e-09 · No restore in this path · `ef9cc948429c`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py`<br>L2/L3 · `92efde5b` · PPO · 128 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`d036b73732ae`) · PyTorch Pass (`73cf292d2eea`)<br>FP32 · 2.14e-06 / 2.16e-06 / 2.16e-06 · No restore in this path · `dd1a2f6aac45` · step 1 `updated/encoder.actor_encoder.net.mlp.0.weight`<br>FP64 · 1.3e-15 / 1.31e-15 / 4.37e-09 · No restore in this path · `f6e69c839a4c`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1122,8 +1122,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`02454b6613ce`) · PyTorch Pass (`ec20275ed7db`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`9a3b816714cf`) · PyTorch Pass (`2e6e075a5c60`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py`<br>L2/L3 · `92efde5b` · PPO · 128 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`02454b6613ce`) · PyTorch Pass (`ec20275ed7db`)<br>FP32 · 9.54e-07 / 2.53e-07 / 9.54e-07 · No restore in this path · `0c3c658ae851`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py`<br>L2/L3 · `92efde5b` · PPO · 128 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`9a3b816714cf`) · PyTorch Pass (`2e6e075a5c60`)<br>FP32 · 5.96e-08 / 1.19e-07 / 6.01e-08 · No restore in this path · `93541762cba1`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1138,8 +1138,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`5b9400c5da9e`) · PyTorch Pass (`6ffcb1f03061`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`f254aa4a130a`) · PyTorch Pass (`910da7acad47`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`5b9400c5da9e`) · PyTorch Pass (`6ffcb1f03061`)<br>FP32 · 4.77e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `0d7ba3f01187`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`f254aa4a130a`) · PyTorch Pass (`910da7acad47`)<br>FP32 · 1.91e-06 / 9.54e-07 / 9.54e-07 · No restore in this path · `5a0a6166997d`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1154,8 +1154,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`3ca4abb9a996`) · PyTorch Pass (`f2d6aa0e6933`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`948dedcbbc5b`) · PyTorch Pass (`038360ab4da0`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`3ca4abb9a996`) · PyTorch Pass (`f2d6aa0e6933`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `559ffe65b66a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`948dedcbbc5b`) · PyTorch Pass (`038360ab4da0`)<br>FP32 · 9.54e-07 / 9.54e-07 / 1.19e-07 · No restore in this path · `d4067792e1ab`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1212,8 +1212,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`9bca3e660e05`) · PyTorch Pass (`ebe27e7063b7`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`a1b87dbd6bc9`) · PyTorch Pass (`b3ad159ca1ce`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`9bca3e660e05`) · PyTorch Pass (`ebe27e7063b7`)<br>FP32 · 1.55e-06 / 1.56e-06 / 1.56e-06 · No restore in this path · `9634e6544d19` · step 1 `updated/_fc_net.0.weight`<br>FP64 · 2.16e-15 / 2.19e-15 / 2.2e-15 · No restore in this path · `166ccc90a079`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`a1b87dbd6bc9`) · PyTorch Pass (`b3ad159ca1ce`)<br>FP32 · 1.76e-06 / 1.76e-06 / 1.76e-06 · No restore in this path · `fa9611cd2413` · step 1 `updated/_fc_net.0.weight`<br>FP64 · 3.3e-15 / 3.31e-15 / 3.31e-15 · No restore in this path · `364f8d8b6327`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1228,8 +1228,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`e523fc2947fe`) · PyTorch Pass (`e57f8704b271`)<br>Jittor Pass (`f2e190da6653`) · PyTorch Pass (`1fa1b3c901ed`)<br>Jittor Fail (`c6afa07fdfc1`) · PyTorch Pass (`bed537d53983`)<br>Jittor Pass (`b6a499096503`) · PyTorch Pass (`db8bf3fd5c58`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`70c2b947084e`) · PyTorch Pass (`cdcd8fcd811d`)<br>Jittor Pass (`ed4235f3f083`) · PyTorch Pass (`e13547465941`)<br>Jittor Fail (`622284f9b3c5`) · PyTorch Pass (`c5d2356a6c39`)<br>Jittor Pass (`84b6e755df63`) · PyTorch Pass (`e949eb01934d`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`e523fc2947fe`) · PyTorch Pass (`e57f8704b271`)<br>Jittor Pass (`f2e190da6653`) · PyTorch Pass (`1fa1b3c901ed`)<br>Jittor Fail (`c6afa07fdfc1`) · PyTorch Pass (`bed537d53983`)<br>Jittor Pass (`b6a499096503`) · PyTorch Pass (`db8bf3fd5c58`)<br>FP32 · 4.77e-07 / 4.77e-07 / 4.77e-07 · No restore in this path · `1fdba3b4283f`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`70c2b947084e`) · PyTorch Pass (`cdcd8fcd811d`)<br>Jittor Pass (`ed4235f3f083`) · PyTorch Pass (`e13547465941`)<br>Jittor Fail (`622284f9b3c5`) · PyTorch Pass (`c5d2356a6c39`)<br>Jittor Pass (`84b6e755df63`) · PyTorch Pass (`e949eb01934d`)<br>FP32 · 4.77e-07 / 4.77e-07 / 4.77e-07 · No restore in this path · `4066d62ea60a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1276,8 +1276,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`f8b9b9f7887c`) · PyTorch Pass (`313feb7fcdda`)<br>Jittor Pass (`67b5fdebabdf`) · PyTorch Pass (`e20c7aa4ac5a`)<br>Jittor Pass (`fc1d9574054e`) · PyTorch Pass (`6d3f9fa228cf`)<br>Jittor Fail (`3a6be50d3546`) · PyTorch Pass (`ddd77d5ab75c`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`4b144e480c4f`) · PyTorch Pass (`74b2327c6992`)<br>Jittor Pass (`de2c42d32140`) · PyTorch Pass (`d4cb8f1a35df`)<br>Jittor Pass (`4a45163c9eaf`) · PyTorch Pass (`115ab7790113`)<br>Jittor Fail (`8512003a2957`) · PyTorch Pass (`1698623b231a`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail<br>FP32 L2/L3 passed | Jittor Fail (`f8b9b9f7887c`) · PyTorch Pass (`313feb7fcdda`)<br>Jittor Pass (`67b5fdebabdf`) · PyTorch Pass (`e20c7aa4ac5a`)<br>Jittor Pass (`fc1d9574054e`) · PyTorch Pass (`6d3f9fa228cf`)<br>Jittor Fail (`3a6be50d3546`) · PyTorch Pass (`ddd77d5ab75c`)<br>FP32 · 1.48e-06 / 1.48e-06 / 1.48e-06 · No restore in this path · `4ec68636fe8a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail<br>FP32 L2/L3 passed | Jittor Fail (`4b144e480c4f`) · PyTorch Pass (`74b2327c6992`)<br>Jittor Pass (`de2c42d32140`) · PyTorch Pass (`d4cb8f1a35df`)<br>Jittor Pass (`4a45163c9eaf`) · PyTorch Pass (`115ab7790113`)<br>Jittor Fail (`8512003a2957`) · PyTorch Pass (`1698623b231a`)<br>FP32 · 7.15e-07 / 7.15e-07 / 7.15e-07 · No restore in this path · `3b7946b79372`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1292,8 +1292,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`0048618998a9`) · PyTorch Pass (`eed3416285e4`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`2d211df7eaea`) · PyTorch Pass (`13fb76247680`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`0048618998a9`) · PyTorch Pass (`eed3416285e4`)<br>FP32 · 1.19e-07 / 1.19e-07 / 1.19e-07 · No restore in this path · `7df91c704b2a`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`2d211df7eaea`) · PyTorch Pass (`13fb76247680`)<br>FP32 · 5.96e-08 / 5.96e-08 / 9.54e-07 · No restore in this path · `da42f6bd42a8`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1308,8 +1308,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`0d8d3d14b879`) · PyTorch Pass (`a83c740b9731`)<br>Jittor Pass (`25a383f4b67b`) · PyTorch Pass (`6c8bfaf308d7`)<br>Jittor Fail (`7aec72b443b9`) · PyTorch Pass (`9388b645316c`)<br>Jittor Pass (`76d305fac5ce`) · PyTorch Pass (`9df162b845fb`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`d18d36507f04`) · PyTorch Pass (`785515d9d6ff`)<br>Jittor Pass (`ecad70c46331`) · PyTorch Pass (`dc6b49b64232`)<br>Jittor Fail (`5b78366e230e`) · PyTorch Pass (`ac09aa035edd`)<br>Jittor Pass (`b932f90a85d2`) · PyTorch Pass (`805f151f2fc9`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`0d8d3d14b879`) · PyTorch Pass (`a83c740b9731`)<br>Jittor Pass (`25a383f4b67b`) · PyTorch Pass (`6c8bfaf308d7`)<br>Jittor Fail (`7aec72b443b9`) · PyTorch Pass (`9388b645316c`)<br>Jittor Pass (`76d305fac5ce`) · PyTorch Pass (`9df162b845fb`)<br>FP32 · 7.1e-07 / 7.1e-07 / 7.1e-07 · No restore in this path · `c5b782c0755e`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`d18d36507f04`) · PyTorch Pass (`785515d9d6ff`)<br>Jittor Pass (`ecad70c46331`) · PyTorch Pass (`dc6b49b64232`)<br>Jittor Fail (`5b78366e230e`) · PyTorch Pass (`ac09aa035edd`)<br>Jittor Pass (`b932f90a85d2`) · PyTorch Pass (`805f151f2fc9`)<br>FP32 · 4.08e-07 / 4.19e-07 / 4.23e-07 · No restore in this path · `2bf2fa4fedaf`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1324,8 +1324,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`c5f66332a56e`) · PyTorch Pass (`5af8877e41f9`)<br>Jittor Pass (`9c60b0b1db1c`) · PyTorch Pass (`a9110a312c63`)<br>Jittor Fail (`f1ea6f926eea`) · PyTorch Pass (`1fabd4dc266e`)<br>Jittor Pass (`238a71c14fc5`) · PyTorch Pass (`1879efac3af0`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`3dfd73a47dec`) · PyTorch Pass (`cf1fefcff2d5`)<br>Jittor Pass (`57e87ee14cc4`) · PyTorch Pass (`03cace0344dc`)<br>Jittor Fail (`98af2102050d`) · PyTorch Pass (`d666d2bab8e6`)<br>Jittor Pass (`c6a9e6750850`) · PyTorch Pass (`7f0268c1ab12`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`c5f66332a56e`) · PyTorch Pass (`5af8877e41f9`)<br>Jittor Pass (`9c60b0b1db1c`) · PyTorch Pass (`a9110a312c63`)<br>Jittor Fail (`f1ea6f926eea`) · PyTorch Pass (`1fabd4dc266e`)<br>Jittor Pass (`238a71c14fc5`) · PyTorch Pass (`1879efac3af0`)<br>FP32 · 1.42e-06 / 1.42e-06 / 1.42e-06 · No restore in this path · `eb8bf69bdac2`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass<br>FP32 L2/L3 passed | Jittor Fail (`3dfd73a47dec`) · PyTorch Pass (`cf1fefcff2d5`)<br>Jittor Pass (`57e87ee14cc4`) · PyTorch Pass (`03cace0344dc`)<br>Jittor Fail (`98af2102050d`) · PyTorch Pass (`d666d2bab8e6`)<br>Jittor Pass (`c6a9e6750850`) · PyTorch Pass (`7f0268c1ab12`)<br>FP32 · 2.31e-07 / 2.53e-07 / 2.61e-07 · No restore in this path · `9b719a2e6c45`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1340,8 +1340,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`2feddcdb8121`) · PyTorch Pass (`2e7f4f79b779`)<br>Jittor Pass (`a9cf497b50af`) · PyTorch Pass (`6981b4fb600d`)<br>Jittor Pass (`dfb349ec0d79`) · PyTorch Pass (`a055b34f7c57`)<br>Jittor Fail (`1a93b78573a1`) · PyTorch Pass (`4beafedae740`) | Other configurations |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`37a6ada63c2f`) · PyTorch Pass (`7f6249cc4ee1`)<br>Jittor Pass (`f483669ca478`) · PyTorch Pass (`b74eed4bab7c`)<br>Jittor Pass (`2add00e92877`) · PyTorch Pass (`2dd8331259f0`)<br>Jittor Fail (`21bb903667ee`) · PyTorch Pass (`7a4214a9c140`) | Other configurations |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail<br>FP32 L2/L3 passed | Jittor Fail (`2feddcdb8121`) · PyTorch Pass (`2e7f4f79b779`)<br>Jittor Pass (`a9cf497b50af`) · PyTorch Pass (`6981b4fb600d`)<br>Jittor Pass (`dfb349ec0d79`) · PyTorch Pass (`a055b34f7c57`)<br>Jittor Fail (`1a93b78573a1`) · PyTorch Pass (`4beafedae740`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `36bd68218491`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail<br>FP32 L2/L3 passed | Jittor Fail (`37a6ada63c2f`) · PyTorch Pass (`7f6249cc4ee1`)<br>Jittor Pass (`f483669ca478`) · PyTorch Pass (`b74eed4bab7c`)<br>Jittor Pass (`2add00e92877`) · PyTorch Pass (`2dd8331259f0`)<br>Jittor Fail (`21bb903667ee`) · PyTorch Pass (`7a4214a9c140`)<br>FP32 · 1.64e-07 / 1.64e-07 / 1.64e-07 · No restore in this path · `a3702e0e9c17`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1414,8 +1414,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`a49b7ad6d68a`) · PyTorch Pass (`f5173a94e400`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`e697979c2ece`) · PyTorch Pass (`74847078c8ba`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`a49b7ad6d68a`) · PyTorch Pass (`f5173a94e400`)<br>FP32 · 6.05e-05 / 6.05e-05 / 6.05e-05 · No restore in this path · `5979b7ec2c17` · step 1 `updated/encoder.encoder.net.mlp.2.weight`<br>FP64 · 3.57e-14 / 8.96e-09 / 9.81e-09 · No restore in this path · `99bed15643af`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`e697979c2ece`) · PyTorch Pass (`74847078c8ba`)<br>FP32 · 6.13e-05 / 6.13e-05 / 6.15e-05 · No restore in this path · `161df23dbdb2` · step 1 `updated/encoder.encoder.net.mlp.2.weight`<br>FP64 · 1.44e-13 / 8.5e-09 / 1.02e-08 · No restore in this path · `eac972297278`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1430,8 +1430,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`e8bdebd58831`) · PyTorch Pass (`2bc0cf6a70cd`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`57acea7cc200`) · PyTorch Pass (`ee2584956403`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`e8bdebd58831`) · PyTorch Pass (`2bc0cf6a70cd`)<br>FP32 · 1.19e-07 / 1.79e-07 / 9.54e-07 · No restore in this path · `e0ad36f95d77`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`57acea7cc200`) · PyTorch Pass (`ee2584956403`)<br>FP32 · 9.54e-07 / 2.38e-07 / 1.19e-07 · No restore in this path · `3346a205eb89`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1446,8 +1446,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`d94482acf908`) · PyTorch Pass (`c12740e77d4c`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`3ed1cff89069`) · PyTorch Pass (`d04dbd606e51`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`d94482acf908`) · PyTorch Pass (`c12740e77d4c`)<br>FP32 · 2.25e-06 / 2.25e-06 / 2.25e-06 · No restore in this path · `7f1b68618a9d` · step 1 `updated/encoder.actor_encoder.net.mlp.2.weight`<br>FP64 · 4.27e-15 / 1.53e-09 / 8.08e-10 · No restore in this path · `8c06d4ceb264`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps, three iterations · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`3ed1cff89069`) · PyTorch Pass (`d04dbd606e51`)<br>FP32 · 1.51e-06 / 1.53e-06 / 1.53e-06 · No restore in this path · `613b2354b690` · step 1 `updated/encoder.actor_encoder.net.mlp.2.weight`<br>FP64 · 1.89e-15 / 1.66e-09 / 1.01e-10 · No restore in this path · `4ff9966e2678`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1462,8 +1462,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`3ccccd0578e7`) · PyTorch Pass (`246e9c655f9b`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`cb1a8ba4d188`) · PyTorch Pass (`7a163e0d4e6a`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `autoregressive_actions.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`3ccccd0578e7`) · PyTorch Pass (`246e9c655f9b`)<br>FP32 · 1.43e-06 / 7.15e-07 / 4.77e-07 · No restore in this path · `afbe123b32bf`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`cb1a8ba4d188`) · PyTorch Pass (`7a163e0d4e6a`)<br>FP32 · 4.77e-07 / 4.77e-07 / 2.38e-07 · No restore in this path · `5aa241131165`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1478,8 +1478,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`dbcb6b0d466e`) · PyTorch Pass (`e2cf0584c745`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`a861e0957550`) · PyTorch Pass (`e77113ad35ca`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_action_distribution.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`dbcb6b0d466e`) · PyTorch Pass (`e2cf0584c745`)<br>FP32 · 1.19e-07 / 9.54e-07 / 1.19e-07 · No restore in this path · `2174a903678b`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`a861e0957550`) · PyTorch Pass (`e77113ad35ca`)<br>FP32 · 9.54e-07 / 5.96e-08 / 9.54e-07 · No restore in this path · `4d2c2fbfc811`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1494,8 +1494,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`edf93d71a488`) · PyTorch Pass (`36da85eb6776`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`f7ff9a5dbb96`) · PyTorch Pass (`b256c9174522`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `nested_action_spaces.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`edf93d71a488`) · PyTorch Pass (`36da85eb6776`)<br>FP32 · 9.54e-07 / 1.91e-06 / 3.81e-06 · No restore in this path · `2a3e55c78860`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`f7ff9a5dbb96`) · PyTorch Pass (`b256c9174522`)<br>FP32 · 9.54e-07 / 1.91e-06 / 1.91e-06 · No restore in this path · `28767c03a145`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1510,8 +1510,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`4b6f0e99abea`) · PyTorch Pass (`cecc58d611d1`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`c9545e3fa836`) · PyTorch Pass (`6a79652c64a8`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`4b6f0e99abea`) · PyTorch Pass (`cecc58d611d1`)<br>FP32 · 9.54e-07 / 2.09e-07 / 9.54e-07 · No restore in this path · `63d798356dab`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`c9545e3fa836`) · PyTorch Pass (`6a79652c64a8`)<br>FP32 · 9.54e-07 / 5.96e-08 / 1.19e-07 · No restore in this path · `d0529d89840f`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1526,8 +1526,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`09728e0bc551`) · PyTorch Pass (`111f71a77a21`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`74ee4c6ab1fc`) · PyTorch Pass (`8cb26b844762`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`09728e0bc551`) · PyTorch Pass (`111f71a77a21`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `cd3afe7d43f6`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`74ee4c6ab1fc`) · PyTorch Pass (`8cb26b844762`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `586aa5696720`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1542,8 +1542,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`195be0543628`) · PyTorch Pass (`c40b5ba652d4`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`3de6073dc649`) · PyTorch Pass (`c5343ef4d866`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`195be0543628`) · PyTorch Pass (`c40b5ba652d4`)<br>FP32 · 9.54e-07 / 1.91e-06 / 4.77e-07 · No restore in this path · `a9a5b1dc29b5`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`3de6073dc649`) · PyTorch Pass (`c5343ef4d866`)<br>FP32 · 4.77e-07 / 4.77e-07 / 9.54e-07 · No restore in this path · `7244d3766e3d`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1558,8 +1558,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`1214bad2dba1`) · PyTorch Pass (`d7c2c3e5e982`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`38852d75fcbf`) · PyTorch Pass (`435d65460a07`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`1214bad2dba1`) · PyTorch Pass (`d7c2c3e5e982`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `3724f5f7b34b`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py`<br>L2/L3 · `92efde5b` · PPO · 64 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`38852d75fcbf`) · PyTorch Pass (`435d65460a07`)<br>FP32 · 4.77e-07 / 4.77e-07 / 9.54e-07 · No restore in this path · `c056d71eb966`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -2043,8 +2043,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`780ffcaa668f`) · PyTorch Pass (`42472a55d7c6`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`1fdd65b66e7f`) · PyTorch Pass (`fa567c0bcea6`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py`<br>L2/L3 · `92efde5b` · VPG · 10 episodes · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`780ffcaa668f`) · PyTorch Pass (`42472a55d7c6`)<br>FP32 · 1.79e-07 / 9.54e-07 / 1.19e-07 · No restore in this path · `16f650e92786`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py`<br>L2/L3 · `92efde5b` · VPG · 10 episodes · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`1fdd65b66e7f`) · PyTorch Pass (`fa567c0bcea6`)<br>FP32 · 1.64e-07 / 1.19e-07 / 9.54e-07 · No restore in this path · `ceaa6f12e6d5`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -2091,8 +2091,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`a8baba249618`) · PyTorch Pass (`9895043cef83`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`cac6fe75caa4`) · PyTorch Pass (`311be93dcbbf`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `count_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`a8baba249618`) · PyTorch Pass (`9895043cef83`)<br>FP32 · 2.38e-07 / 2.38e-07 / 1.19e-07 · No restore in this path · `4e8a3ba0add6`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`cac6fe75caa4`) · PyTorch Pass (`311be93dcbbf`)<br>FP32 · 1.19e-07 / 2.38e-07 / 1.19e-07 · No restore in this path · `242bca2c0f5f`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -2107,8 +2107,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`79016280d121`) · PyTorch Pass (`9da37ba03246`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`04619e210763`) · PyTorch Pass (`b7e4a0d44676`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`79016280d121`) · PyTorch Pass (`9da37ba03246`)<br>FP32 · 7.41e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `c8c5c6491fcb`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`04619e210763`) · PyTorch Pass (`b7e4a0d44676`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `70bda08fbe2c`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -2139,8 +2139,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`2c138f668930`) · PyTorch Pass (`bf0c596fc730`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`9d51cf433a92`) · PyTorch Pass (`15f52c6f87e7`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `curriculum_learning.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`2c138f668930`) · PyTorch Pass (`bf0c596fc730`)<br>FP32 · 3.87e-07 / 4.02e-07 / 4.1e-07 · No restore in this path · `e0a038d3e079`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `curriculum_learning.py`<br>L2/L3 · `92efde5b` · PPO · 256 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed | Jittor Pass (`9d51cf433a92`) · PyTorch Pass (`15f52c6f87e7`)<br>FP32 · 2.27e-07 / 2.35e-07 / 2.38e-07 · No restore in this path · `7b3bb14647ba`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -2155,8 +2155,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`63b55a0736f8`) · PyTorch Pass (`ebf8133d75e4`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`f123ca98ad7c`) · PyTorch Pass (`9ea4cf0afefe`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `hierarchical_training.py`<br>L2/L3 · `92efde5b` · PPO · 512 env steps · 1 worker · AMD EPYC 7763 64-Core Processor | L1 Pass<br>FP32 L2 passed, L3 mismatch<br>FP64 L2/L3 passed | Jittor Pass (`63b55a0736f8`) · PyTorch Pass (`ebf8133d75e4`)<br>FP32 · 3.28e-06 / 3.3e-06 / 3.31e-06 · No restore in this path · `269e676538cb` · step 1 `updated/high_level_policy/pi.net.mlp.0.weight`<br>FP64 · 2.35e-15 / 2.41e-15 / 2.47e-15 · No restore in this path · `9d3031086581`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `hierarchical_training.py`<br>L2/L3 · `92efde5b` · PPO · 512 env steps · 1 worker · NVIDIA GeForce RTX 4090 | L1 Pass<br>FP32 L2/L3 passed<br>FP64 L2/L3 passed | Jittor Pass (`f123ca98ad7c`) · PyTorch Pass (`9ea4cf0afefe`)<br>FP32 · 9.54e-07 / 9.54e-07 / 9.54e-07 · No restore in this path · `c5c2d1468eb8`<br>FP64 · 3.72e-15 / 3.92e-15 / 3.99e-15 · No restore in this path · `137997492695`<br>[Three-step max abs. errors](testing.en.md#training-comparisons) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
