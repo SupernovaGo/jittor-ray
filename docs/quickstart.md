@@ -36,6 +36,7 @@ python3.11 -m venv "$STATE/oracle"
 source "$STATE/oracle/bin/activate"
 python -m pip install -r requirements.txt
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install --no-deps .
 python examples/offline_training.py --backend torch --output "$STATE/oracle.json"
 python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/oracle.json" --output "$STATE/comparison.json"
 ```
@@ -59,11 +60,20 @@ jittor-ray find 生成结果流式服务 --device cuda
 
 <a id="fashion"></a>
 
-## 运行两个 FashionMNIST 训练示例
+## 用安装包运行 FashionMNIST
 
-[启动器](../examples/train_fashion_mnist.py)在每个 Jittor 训练进程首次导入 torchvision 时选择下方指定的源码。CPU 入门示例运行原脚本，使用 4 个训练进程。图像分类示例调用原训练函数，使用 2 个进程，每个进程的批大小为 64，训练 1 轮。使用各自默认的缓存目录，入门示例读取 `/tmp/data`，分类示例读取 `~/data`。首次下载需要联网。离线时先将解压后的 FashionMNIST 文件放在对应目录的 `FashionMNIST/raw/` 下。
+普通训练只需要一个环境。对比结果时，按本页开头的步骤分别准备 Jittor、原生 PyTorch 两个环境，安装同一份 jittor-ray。以下命令在 Linux 单机上运行，预留 8 个 CPU。安装后可以离开仓库目录。
 
-在已配置兼容层的独立 CPU 环境运行以下命令。原生对照请在单独的 PyTorch 环境安装匹配的 torchvision，改用 `--backend torch`。在已配置 CUDA 的环境中可传入 `--device cuda`，两个示例均使用原训练函数和两个单卡进程。
+| 示例 | 普通训练 | 加上 `--record` |
+|---|---|---|
+| `quickstart` 分布式训练入门 | CPU 执行 Ray 原脚本，含单进程和 4 进程训练。CUDA 用两个进程调用原分布式训练函数 | 每进程 64 张图，CPU 4 进程，CUDA 2 进程 |
+| `classification` 图像分类 | 调用原训练函数，两个进程各用 64 张图一批，训练并评估 1 轮，保留 Dropout | 两个进程各用 16 张图一批，关闭 Dropout，保留带动量的 SGD |
+
+首次运行会下载数据。离线时将解压后的训练和测试图像及标签放到 `/tmp/data/FashionMNIST/raw/`。普通分类训练从 `~/data/FashionMNIST/raw/` 读取。两个录制命令都从 `/tmp/data` 取固定训练样本。作业的临时目录可能随作业结束而清空。
+
+### 环境与普通训练
+
+在上面的 Jittor 环境中设置视觉库源码目录。启动器会在每个训练进程首次导入 torchvision 前选择该源码。自定义脚本也能复用同一函数。
 
 ```bash
 python -m pip install pillow tqdm filelock
@@ -73,40 +83,64 @@ if [ ! -d "$VISION_SOURCE" ]; then
     git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
 fi
 test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
-python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
-python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
 ```
-
-## 在 Ray 训练进程中使用 FashionMNIST
-
-分布式训练入门和图像分类复测使用 Jittor `2f78cfaa`。将 `VISION_SOURCE` 设为各训练进程均可读取的 [torchvision 源码根目录](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707)，其下应有 `torchvision/`。复测使用该提交的 Windows 检出副本，换行符为 CRLF。
-
-在 Jittor 环境中先导入 Torch 兼容层，再选择视觉库。对每个会导入 torchvision 的进程，在第一次导入前执行以下代码。
 
 ```python
-from pathlib import Path
-import os
-import sys
-
-
-def select_vision():
-    import torch
-
-    root = Path(os.environ["VISION_SOURCE"]).resolve()
-    sys.path.insert(0, str(root))
-    try:
-        import torchvision
-        from torchvision.datasets import FashionMNIST
-    finally:
-        sys.path.remove(str(root))
-    assert Path(torchvision.__file__).resolve() == root / "torchvision/__init__.py"
-    assert FashionMNIST.__module__ == "torchvision.datasets.mnist"
-
+import ray
+from jittor_ray.fashion import select_vision
 
 select_vision()
+ray.init(runtime_env={"worker_process_setup_hook": select_vision})
 ```
 
-若示例自行创建训练进程，可在调用示例之前用 `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` 注册初始化函数。复测从本地 FashionMNIST 文件读取数据，保留了训练集的随机打乱。该设置只处理数据集导入。离线目标检测另行绑定了 Jittor 的 NMS、分组 NMS 和 RoIAlign 算子。
+下面以 CPU 为例。换成图像分类时设置 `EXAMPLE=classification`。
+
+```bash
+export EXAMPLE=quickstart DEVICE=cpu RAY_TRAIN_V2_ENABLED=0
+jittor-ray find torch_quick_start.py --device "$DEVICE"
+jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE"
+```
+
+在原生环境使用匹配的 torchvision。CPU 版命令如下。CUDA 12.8 环境将索引末尾改为 `cu128`，同时安装对应的 torch 和 torchvision。
+
+```bash
+python -m pip install pillow tqdm filelock
+python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE"
+```
+
+运行 CUDA 时从获得两张可见 GPU 的新终端开始，保留调度器分配的设备。两个环境都设置 `DEVICE=cuda`。Jittor 环境保留前面的源码、兼容层和视觉库设置，使用独立的 CUDA 缓存，将 CPU 专用设置换成下面的配置。需要可用的 CUDA Toolkit 和 NCCL 开发库，非标准安装还需设置 `JT_BUILD_NCCL_INCLUDE_PATH` 和 `JT_BUILD_NCCL_LIB_PATH`。
+
+```bash
+export DEVICE=cuda JT_BACKEND=cuda JT_USE_CUDA=1 use_cuda=1
+export JITTOR_HOME="$STATE/cache/candidate-cuda"
+export JT_BUILD_USE_NCCL=1 JITTOR_TORCH_DISTRIBUTED_AUTO_INIT=1
+export JT_BUILD_NVCC_PATH="$(command -v nvcc)" nvcc_path="$(command -v nvcc)"
+```
+
+### 复现 L2 和 L3
+
+在同一节点、同一设备配置下分别执行下列命令。两个终端设置相同的 `STATE`、`EXAMPLE`、`DEVICE` 和 `RAY_TRAIN_V2_ENABLED=0`。每次使用新的输出目录。原生环境不要启用 Jittor 兼容层。
+
+**原生 PyTorch 环境，独立运行两次**
+
+```bash
+OUT="$STATE/$EXAMPLE/$DEVICE"
+for role in torch torch-repeat; do
+    jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE" --record "$OUT/$role"
+done
+```
+
+**Jittor 环境，保留上面的 `JITTOR_SOURCE_ROOT`**
+
+```bash
+OUT="$STATE/$EXAMPLE/$DEVICE"
+jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE" --record "$OUT/jittor"
+jittor-ray compare-fashion --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
+    --candidate "$OUT/jittor" --output "$OUT/comparison.json"
+```
+
+录制时调用 Ray 原训练函数，固定初始权重和输入，种子为 2026。每轮每个进程训练一个批次，共更新三次。L2 比较首步输出、损失、输入梯度和参数梯度。L3 还检查三步参数更新和相邻步骤的连续性。原生两次结果须完全一致。Jittor 逐元素误差上限为 `1e-6 + 1e-5 × |参考值|`。查看 `comparison.json` 的 `l2`、`l3` 和 `errors`。检查失败返回非零退出码。范围限于这三步，不涵盖收敛、性能或断点恢复。
 
 <a id="detection"></a>
 
