@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from jittor_ray import fashion, fashion_parity as parity
+from jittor_ray import fashion
+from tools import fashion_parity as parity
 from jittor_ray.cli import find, main
 from jittor_ray.versions import CORE_COMMIT
 
@@ -21,24 +22,24 @@ def test_quickstart_lookup_and_dispatch(device, monkeypatch, capsys):
     assert find("torch_quick_start.py", device, False) == 1
     text = capsys.readouterr().out
     assert f"jittor-ray fashion --example quickstart --backend jittor --device {device}" in text
-    assert "--record" in text
+    assert "--record" not in text
     calls = []
     monkeypatch.setattr(fashion, "run", lambda *args: calls.append(args))
     monkeypatch.setattr("sys.argv", ["jittor-ray", "fashion", "--device", device,
-                                    "--backend", "torch", "--record", "run"])
+                                    "--backend", "torch"])
     assert main() == 0
-    assert calls == [("torch", device, "quickstart", "run")]
+    assert calls == [("torch", device, "quickstart")]
 
 
 def test_classification_has_its_own_model_and_data(monkeypatch, capsys):
     assert find("torch_fashion_mnist_example.py", "cpu", False) == 1
     assert "--example classification" in capsys.readouterr().out
     monkeypatch.setattr("sys.argv", ["jittor-ray", "fashion", "--example", "classification",
-                                    "--device", "cpu", "--backend", "jittor", "--record", "run"])
+                                    "--device", "cpu", "--backend", "jittor"])
     calls = []
     monkeypatch.setattr(fashion, "run", lambda *args: calls.append(args))
     assert main() == 0
-    assert calls == [("jittor", "cpu", "classification", "run")]
+    assert calls == [("jittor", "cpu", "classification")]
     spec = parity.contract("cpu", "classification")
     assert spec["workers"] == 2 and spec["dropout"] == 0
     assert next(iter(spec["sources"])).endswith("torch_fashion_mnist_example.py")

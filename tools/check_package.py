@@ -30,15 +30,17 @@ def main():
                 if obj.is_file():
                     assert archive.extractfile(files[obj.relative_to(source).as_posix()]).read() == obj.read_bytes()
             assert {"LICENSE", "docs/support.md", "support/results.json", "examples/arguments.csv",
-                    "tools/support_matrix.py", "compatibility.json"} <= files.keys()
+                    "tools/support_matrix.py", "tools/fashion_record.py", "tools/fashion_parity.py",
+                    "tools/training/__main__.py", "tools/training/rl_record.py", "tools/training/rl_compare.py",
+                    "docs/training.md", "docs/training.en.md", "compatibility.json"} <= files.keys()
         wheel = next((source / "dist").glob("*.whl"))
         with zipfile.ZipFile(wheel) as archive:
             files = archive.namelist()
             assert all(name.startswith("jittor_ray/") or ".dist-info/" in name for name in files)
             assert any(name.endswith("/LICENSE") for name in files)
-            assert "jittor_ray/_examples.py" in files
-            assert {"jittor_ray/fashion.py", "jittor_ray/fashion_record.py",
-                    "jittor_ray/fashion_parity.py"} <= set(files)
+            assert {"jittor_ray/_examples.py", "jittor_ray/commands.py"} <= set(files)
+            assert {"jittor_ray/fashion.py", "jittor_ray/vision.py"} <= set(files)
+            assert not any(name.endswith(("/fashion_record.py", "/fashion_parity.py")) for name in files)
         target = tmp / "site"
         subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
                         "--target", str(target), str(wheel)], cwd=tmp, check=True)
@@ -54,7 +56,9 @@ assert ep["jittor-ray"].load()() == 0
 sys.argv = ["jittor-ray", "find", "torch_quick_start.py", "--device", "cuda"]
 assert ep["jittor-ray"].load()() == 0
 from jittor_ray.fashion import SOURCES
+from jittor_ray.vision import select_vision, detection_ops
 assert len(SOURCES) == 2
+assert "tools.fashion_record" not in sys.modules and "tools.fashion_parity" not in sys.modules
 assert not {"torch", "ray", "jittor"} & set(sys.modules)
 """, str(target)], cwd=tmp, check=True)
         print("Checked wheel, isolated CLI, entry point and upstream sdist contents")

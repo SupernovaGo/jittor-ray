@@ -1,7 +1,6 @@
 """One offline trial of Ray's Lightning tuning example in a fresh CPU process."""
 
 import os
-import sys
 from pathlib import Path
 
 
@@ -14,14 +13,11 @@ def setup(candidate):
         raise RuntimeError("Expected CPU")
     if candidate:
         torch.compat_report_torch_api_version(True)
+        from jittor_ray.vision import select_vision
+        select_vision()
+        from torchvision import transforms
+
         root = Path(os.environ["VISION_SOURCE"]).resolve()
-        sys.path.insert(0, str(root))
-        try:
-            import torchvision
-            from torchvision import transforms
-        finally:
-            sys.path.pop(0)
-        assert Path(torchvision.__file__).resolve() == root / "torchvision/__init__.py"
         assert (
             Path(transforms.__file__).resolve()
             == root / "torchvision/transforms/__init__.py"

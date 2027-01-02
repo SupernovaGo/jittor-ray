@@ -56,15 +56,15 @@ jittor-ray find streaming_tutorial.py --device cuda --en
 
 The metadata check does not compile Jittor. The runtime check imports Torch, verifies the Ray wheel and frontend, and checks the optional RLlib integration when enabled. It does not verify a device or a training run. Run it inside the target job. For a worker check, follow [testing](testing.en.md).
 
-`find` searches recorded paths and task names. Run the suggested commands from the checkout, after following the linked setup instructions. The wheel contains the lookup index and integration code. Examples, fixtures and datasets remain outside it. To search without installing, use `python -m jittor_ray.cli find` with the same arguments.
+`find` searches task names and source paths. Follow the linked instructions to set up the environment, paths and working directory before using the printed command. The wheel includes the index, integration code and FashionMNIST launcher. Commands under `examples/` or `tools/` require the jittor-ray checkout. For [scripts with recorded arguments](upstream-guide.en.md#arguments), add `--ray-root "$RAY_ROOT"` to `find` to verify the Ray file and print its launch command without a jittor-ray checkout. From a checkout, `python -m jittor_ray.cli find` also works before installation.
 
 <a id="fashion"></a>
 
 ## Run FashionMNIST from the installed package
 
-Training needs one environment. For comparison, prepare both environments at the top of this page and install the same jittor-ray build in each. Reserve eight CPUs on one Linux node. After installation these commands can run outside the checkout.
+Training needs one environment. For comparison, prepare both environments at the top of this page and install the same jittor-ray build in each. Reserve eight CPUs on one Linux node. Regular training can run outside the checkout.
 
-| Example | Training | With `--record` |
+| Example | Training | Three-step comparison |
 |---|---|---|
 | `quickstart` | CPU runs the original Ray script including single-process and four-worker training. CUDA calls the original distributed training function with two workers | 64 images per worker, four workers on CPU or two on CUDA |
 | `classification` | The original training function trains and evaluates for one epoch with two workers, 64 images per worker and Dropout enabled | Two workers with 16 images each, Dropout disabled and SGD momentum retained |
@@ -120,23 +120,25 @@ export JT_BUILD_NVCC_PATH="$(command -v nvcc)" nvcc_path="$(command -v nvcc)"
 
 ### Reproduce L2 and L3
 
-Use the same node and device configuration. Set the same `STATE`, `EXAMPLE`, `DEVICE` and `RAY_TRAIN_V2_ENABLED=0` in both shells. Use a fresh output directory each time. Keep the Jittor shim out of the native environment.
+Run the measurement tools from the root of the matching jittor-ray checkout on the same node and device configuration. Set the same `STATE`, `EXAMPLE`, `DEVICE` and `RAY_TRAIN_V2_ENABLED=0` in both shells. Use a fresh output directory each time. Keep the Jittor shim out of the native environment.
 
 **Native PyTorch environment, two independent runs**
 
 ```bash
+export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD"
 OUT="$STATE/$EXAMPLE/$DEVICE"
 for role in torch torch-repeat; do
-    jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE" --record "$OUT/$role"
+    python -m tools.fashion_record --example "$EXAMPLE" --backend torch --device "$DEVICE" --output "$OUT/$role"
 done
 ```
 
 **Jittor environment with `JITTOR_SOURCE_ROOT` set as above**
 
 ```bash
+export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD"
 OUT="$STATE/$EXAMPLE/$DEVICE"
-jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE" --record "$OUT/jittor"
-jittor-ray compare-fashion --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
+python -m tools.fashion_record --example "$EXAMPLE" --backend jittor --device "$DEVICE" --output "$OUT/jittor"
+python -m tools.fashion_parity --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
     --candidate "$OUT/jittor" --output "$OUT/comparison.json"
 ```
 
@@ -149,6 +151,21 @@ Recording calls the Ray training function with fixed initial weights and inputs,
 The [example](../examples/ray_data_detection.py) reads the preprocessing and inference cells of the pinned Ray notebook. It uses four synthetic images, random weights, a 64-pixel resize and batches of two. It checks image preservation, label counts and box shapes. Empty detections are valid. This exercise does not measure accuracy.
 
 Activate the Jittor environment above, set `VISION_SOURCE` and keep `JITTOR_HOME` set. Each inference actor routes torchvision NMS, batched NMS and RoIAlign to Jittor for one batch and restores the bindings on exit. For a native reference use a separate environment with matching PyTorch and torchvision and pass `--backend torch`. For `--device cuda`, configure CUDA with a separate compilation cache and one visible GPU. Preprocessing always runs on CPU.
+
+For your own Ray Data actor, select the source in the worker before importing torchvision. Enter the operator context only around inference in a single-threaded process. It temporarily changes module bindings shared by the process. Do not overlap calls from multiple threads or asynchronous tasks. The bindings are restored on exit, including when inference raises. Native PyTorch workers should use their installed torchvision directly.
+
+```python
+from jittor_ray.vision import detection_ops, select_vision
+
+select_vision()
+
+
+def predict(model, images):
+    import torch
+
+    with torch.no_grad(), detection_ops():
+        return model(images)
+```
 
 ```bash
 python -m pip install 'ray[data]==2.48.0' pillow

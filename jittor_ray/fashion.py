@@ -1,12 +1,13 @@
 """Launch the pinned Ray Train FashionMNIST examples on a single node."""
 
+from contextlib import contextmanager
 import hashlib
 import os
 from pathlib import Path
 import runpy
-import sys
 
 from .versions import verify_ray
+from .vision import select_vision as _select_vision
 
 # Mirrored from upstream/lock.json for standalone wheel installations.
 SOURCES = {
@@ -18,20 +19,10 @@ SOURCES = {
 
 
 def select_vision():
-    import torch
-    if not hasattr(torch, "_torch_compat_install_context"):
-        raise RuntimeError("Expected the Jittor Torch shim")
-    if not os.environ.get("VISION_SOURCE"):
-        raise RuntimeError("Set VISION_SOURCE to the torchvision source directory (see jittor-ray find torch_quick_start.py)")
-    source = Path(os.environ["VISION_SOURCE"]).resolve()
-    sys.path.insert(0, str(source))
-    try:
-        import torchvision
-        from torchvision.datasets import FashionMNIST
-    finally:
-        sys.path.pop(0)
-    if (Path(torchvision.__file__).resolve() != source / "torchvision/__init__.py"
-            or FashionMNIST.__module__ != "torchvision.datasets.mnist"):
+    _select_vision()
+    from torchvision.datasets import FashionMNIST
+
+    if FashionMNIST.__module__ != "torchvision.datasets.mnist":
         raise RuntimeError("Expected FashionMNIST from VISION_SOURCE")
 
 
@@ -44,7 +35,8 @@ def example_path(root, pin, example):
     return path
 
 
-def run(backend, device, example, record=None):
+@contextmanager
+def session(backend, device, example):
     if device == "cpu":
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
     if backend == "jittor":
@@ -66,17 +58,22 @@ def run(backend, device, example, record=None):
     if backend == "jittor":
         select_vision()
         env["worker_process_setup_hook"] = select_vision
-    if example == "quickstart" or record is not None:
+    if example == "quickstart":
         # Populate the official cache once before any worker tries to download it.
         from ray.train.examples.pytorch.torch_quick_start import get_dataset
         get_dataset()
     ray.init(address="local", num_cpus=8, num_gpus=2 if gpu else 0,
              runtime_env=env, include_dashboard=False)
     try:
-        if record is not None:
-            from .fashion_record import record_run
-            record_run(backend, device, example, Path(record).expanduser().resolve())
-        elif example == "quickstart" and not gpu:
+        yield path
+    finally:
+        ray.shutdown()
+
+
+def run(backend, device, example):
+    with session(backend, device, example) as path:
+        gpu = device == "cuda"
+        if example == "quickstart" and not gpu:
             runpy.run_path(str(path), run_name="__main__")
         else:
             from ray.train import ScalingConfig
@@ -105,5 +102,3 @@ def run(backend, device, example, record=None):
             if result.error is not None:
                 raise result.error
         print(f"Completed {example} with {backend} on {device}")
-    finally:
-        ray.shutdown()

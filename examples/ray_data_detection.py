@@ -1,13 +1,17 @@
 """Offline Ray Data inference with the pinned Faster R-CNN notebook cells."""
 
 import argparse
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
-from unittest.mock import patch
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from jittor_ray.vision import _bind_ops as detection_ops
 
 NOTEBOOK_SHA256 = "45b4769cd99d051cacb347cd265280b255cc4bac59280c891224df07428a8304"
 
@@ -18,15 +22,6 @@ def read_cells(path):
         raise ValueError("Expected the original Ray 2.48 object detection notebook")
     cells = json.loads(raw)["cells"]
     return ["".join(cells[i]["source"]) for i in (16, 21)]
-
-
-@contextmanager
-def detection_ops(boxes, poolers, vision):
-    """Route only the calls used by the single-threaded detection actor."""
-    with ExitStack() as stack:
-        for module, name in ((boxes, "nms"), (boxes, "batched_nms"), (poolers, "roi_align")):
-            stack.enter_context(patch.object(module, name, getattr(vision, name)))
-        yield
 
 
 def run(backend, device, notebook):
@@ -40,7 +35,6 @@ def run(backend, device, notebook):
     cells = read_cells(notebook)
     gpu = int(device == "cuda")
     candidate = backend == "jittor"
-    source = Path(os.environ["VISION_SOURCE"]).resolve() if candidate else None
     cache = Path(os.environ["JITTOR_HOME"]).resolve() if candidate else None
 
     def load(on_gpu):
@@ -53,13 +47,8 @@ def run(backend, device, notebook):
         if hasattr(torch, "_torch_compat_install_context") != candidate:
             raise RuntimeError("Unexpected Torch implementation in Ray worker")
         if candidate:
-            sys.path.insert(0, str(source))
-            try:
-                import torchvision
-            finally:
-                sys.path.pop(0)
-            if Path(torchvision.__file__).resolve() != source / "torchvision/__init__.py":
-                raise RuntimeError("Worker did not load VISION_SOURCE")
+            from jittor_ray.vision import select_vision
+            select_vision()
         namespace = {"__name__": "ray_offline_detection"}
         for cell in cells:
             exec(compile(cell, str(notebook), "exec"), namespace)
@@ -102,10 +91,9 @@ def run(backend, device, notebook):
             with ExitStack() as stack, torch.no_grad():
                 if candidate:
                     import jittor as jt
-                    from jittor.compat.torch import vision
-                    from torchvision.ops import boxes, poolers
+                    from jittor_ray.vision import detection_ops
                     stack.enter_context(jt.runtime.scope(use_cuda=gpu, backend_fallback="error"))
-                    stack.enter_context(detection_ops(boxes, poolers, vision))
+                    stack.enter_context(detection_ops())
                 result = self.predict(batch)
             if candidate and jt.core.backend_fallback_count() != self.before:
                 raise RuntimeError("Unexpected Jittor backend fallback")
@@ -136,5 +124,4 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
     parser.add_argument("--notebook", type=Path, required=True)
     args = parser.parse_args()
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     run(args.backend, args.device, args.notebook)

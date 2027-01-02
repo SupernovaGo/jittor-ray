@@ -225,7 +225,7 @@ def render(config,results,en):
                 evidence += '<br>' + result
             comparisons = training.get((task['id'], d.lower()), {})
             if comparisons:
-                reference = comparisons["float32"]
+                reference = comparisons.get("float32") or comparisons["float16"]
                 revision = reference.get("core_commit", config["core_commit"])
                 scope += f"<br>L2/L3 · `{revision[:8]}` · "
                 scope += training_evidence.details(reference, en)[1]
@@ -307,7 +307,7 @@ def main():
             pages['l1-baseline'] = render_l1_page(config, results, table, examples, en)
             if not en:
                 module = ROOT / 'jittor_ray/_examples.py'
-                code = example_routes.generate(example_routes.catalog(examples, table))
+                code = example_routes.generate(example_routes.catalog(examples, table), table)
                 if a.update:
                     module.write_bytes(code.encode('utf8'))
                 elif not module.exists() or module.read_text(encoding='utf8') != code:

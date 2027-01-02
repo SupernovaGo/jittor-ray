@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .fashion import SOURCES
-from .versions import CORE_COMMIT, RAY_COMMIT, RAY_VERSION
+from jittor_ray import fashion, vision
+from jittor_ray.versions import CORE_COMMIT, RAY_COMMIT, RAY_VERSION
 
 ATOL, RTOL = 1e-6, 1e-5
 SOURCE = {
@@ -54,9 +54,10 @@ def contract(device, example):
     return dict(example=example, device=device, workers=workers, dtype="float32", seed=2026,
                 dropout=0.0 if example == "classification" else None,
                 steps=3, atol=ATOL, rtol=RTOL, ray_commit=RAY_COMMIT, version=RAY_VERSION,
-                sources={src: SOURCES[src]}, dataset=RAW,
-                measurement={name: sha(Path(__file__).with_name(name))
-                             for name in ("fashion.py", "fashion_record.py", "fashion_parity.py")})
+                sources={src: fashion.SOURCES[src]}, dataset=RAW,
+                measurement={p.name: sha(p) for p in (
+                    Path(fashion.__file__), Path(vision.__file__), Path(__file__),
+                    Path(__file__).with_name("fashion_record.py"))})
 
 
 def validate_run(run, spec, backend):
@@ -168,3 +169,12 @@ def compare(reference, repeat, candidate, output):
         json.dump(report, stream, indent=2)
     print(f"{example} {spec['device']} L2={l2} L3={not errors} max_abs={peaks['jittor']}")
     return int(bool(errors))
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("reference", "repeat", "candidate", "output"):
+        parser.add_argument("--" + name, required=True)
+    raise SystemExit(compare(**vars(parser.parse_args())))

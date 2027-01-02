@@ -56,15 +56,15 @@ jittor-ray find 生成结果流式服务 --device cuda
 
 第一条检查安装元数据，不编译 Jittor。第二条导入 Torch，核对 Ray 版本、提交及当前前端。如果启用了 RLlib 适配，还会检查其是否生效。请在目标作业内执行，设备和实际训练情况另按[测试说明](testing.md)检查。
 
-`find` 按任务名和源码路径查询。先阅读返回的依赖和配置说明，再从仓库根目录执行对应命令。安装包包含查询索引及适配代码，示例、测试原件与数据集在包外。未安装时也可在仓库根目录用 `python -m jittor_ray.cli find` 加相同参数查询。
+`find` 按任务名和源码路径查询。先按链接准备环境、路径变量和工作目录，再执行输出的命令。安装包包含查询索引、适配代码和 FashionMNIST 启动器。以 `examples/` 或 `tools/` 开头的路径需要 jittor-ray 源码目录。对于[参数表中的脚本](upstream-guide.md#arguments)，给 `find` 加上 `--ray-root "$RAY_ROOT"` 即可校验 Ray 源文件、打印启动命令，无需 jittor-ray 源码目录。未安装时也可在仓库根目录用 `python -m jittor_ray.cli find` 查询。
 
 <a id="fashion"></a>
 
 ## 用安装包运行 FashionMNIST
 
-普通训练只需要一个环境。对比结果时，按本页开头的步骤分别准备 Jittor、原生 PyTorch 两个环境，安装同一份 jittor-ray。以下命令在 Linux 单机上运行，预留 8 个 CPU。安装后可以离开仓库目录。
+普通训练只需要一个环境。对比结果时，按本页开头的步骤分别准备 Jittor、原生 PyTorch 两个环境，安装同一份 jittor-ray。以下命令在 Linux 单机上运行，预留 8 个 CPU。普通训练可以在仓库目录外运行。
 
-| 示例 | 普通训练 | 加上 `--record` |
+| 示例 | 普通训练 | 三步对照 |
 |---|---|---|
 | `quickstart` 分布式训练入门 | CPU 执行 Ray 原脚本，含单进程和 4 进程训练。CUDA 用两个进程调用原分布式训练函数 | 每进程 64 张图，CPU 4 进程，CUDA 2 进程 |
 | `classification` 图像分类 | 调用原训练函数，两个进程各用 64 张图一批，训练并评估 1 轮，保留 Dropout | 两个进程各用 16 张图一批，关闭 Dropout，保留带动量的 SGD |
@@ -120,23 +120,25 @@ export JT_BUILD_NVCC_PATH="$(command -v nvcc)" nvcc_path="$(command -v nvcc)"
 
 ### 复现 L2 和 L3
 
-在同一节点、同一设备配置下分别执行下列命令。两个终端设置相同的 `STATE`、`EXAMPLE`、`DEVICE` 和 `RAY_TRAIN_V2_ENABLED=0`。每次使用新的输出目录。原生环境不要启用 Jittor 兼容层。
+对拍工具位于源码仓库的 `tools/` 目录。在同一节点、同一设备配置下，分别从对应版本的 jittor-ray 仓库根目录执行下列命令。两个终端设置相同的 `STATE`、`EXAMPLE`、`DEVICE` 和 `RAY_TRAIN_V2_ENABLED=0`。每次使用新的输出目录。原生环境不要启用 Jittor 兼容层。
 
 **原生 PyTorch 环境，独立运行两次**
 
 ```bash
+export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD"
 OUT="$STATE/$EXAMPLE/$DEVICE"
 for role in torch torch-repeat; do
-    jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE" --record "$OUT/$role"
+    python -m tools.fashion_record --example "$EXAMPLE" --backend torch --device "$DEVICE" --output "$OUT/$role"
 done
 ```
 
 **Jittor 环境，保留上面的 `JITTOR_SOURCE_ROOT`**
 
 ```bash
+export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD"
 OUT="$STATE/$EXAMPLE/$DEVICE"
-jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE" --record "$OUT/jittor"
-jittor-ray compare-fashion --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
+python -m tools.fashion_record --example "$EXAMPLE" --backend jittor --device "$DEVICE" --output "$OUT/jittor"
+python -m tools.fashion_parity --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
     --candidate "$OUT/jittor" --output "$OUT/comparison.json"
 ```
 
@@ -149,6 +151,21 @@ jittor-ray compare-fashion --reference "$OUT/torch" --repeat "$OUT/torch-repeat"
 [运行示例](../examples/ray_data_detection.py)读取固定版 Ray 笔记本的预处理和推理单元。使用 4 张合成图片、随机权重、64 像素缩放和每批 2 张图片，检查返回的图片、标签数量及检测框形状。空检测结果是允许的。这个流程不评估检测精度。
 
 先激活上文的 Jittor 环境，设置 `VISION_SOURCE` 并保留 `JITTOR_HOME`。每个推理进程只在执行单个批次时将 torchvision 的 NMS、分组 NMS 和 RoIAlign 调用转给 Jittor，退出时恢复绑定。原生对照请另用匹配的 PyTorch 和 torchvision 环境，将 `--backend` 改为 `torch`。CUDA 需要可用的单卡环境、独立编译缓存和可见的 GPU，使用 `--device cuda`。预处理始终使用 CPU。
+
+在自己的 Ray Data 任务中，在工作进程首次导入 torchvision 前选择源码。仅在单线程进程中用下方上下文包住推理调用。它临时修改进程内共享的模块绑定，请勿跨线程或异步任务交叠使用。正常返回或抛出异常后都会恢复原绑定。原生 PyTorch 进程直接使用配套的 torchvision。
+
+```python
+from jittor_ray.vision import detection_ops, select_vision
+
+select_vision()
+
+
+def predict(model, images):
+    import torch
+
+    with torch.no_grad(), detection_ops():
+        return model(images)
+```
 
 ```bash
 python -m pip install 'ray[data]==2.48.0' pillow

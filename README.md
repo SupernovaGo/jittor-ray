@@ -16,6 +16,8 @@ jittor-ray find streaming_tutorial.py --device cuda
 jittor-ray doctor --runtime
 ```
 
+对于[参数表中的脚本](docs/upstream-guide.md#arguments)，把 `RAY_ROOT` 设为固定版本的 Ray 源码目录，给 `find` 加上 `--ray-root "$RAY_ROOT"` 即可用安装包校验脚本并打印启动命令。查询结果中的 `examples/` 指向 jittor-ray 仓库里的可运行示例。自己的项目可以直接使用 [jittor_ray/](jittor_ray/) 中的适配接口。
+
 在[支持表](docs/support.md)中，点击任务名旁的**运行**查看用法，点击设备状态查看实测配置。部分任务需要其他 Jittor 版本、本地数据或显式模型配置。[RLlib 配置](docs/rllib-config.md)说明了可选的激活层处理方式。
 
 ## 验收进展
@@ -35,7 +37,7 @@ jittor-ray doctor --runtime
 
 <!-- l1-coverage:end -->
 
-累计结果包含显式模型配置和离线推理。当前锁定版本仅复测了部分示例，具体范围见[支持表](docs/support.md)。[官方单测](docs/validation.md#unit-tests)和[三步训练对照](docs/validation.md#offline-training)单独验收。
+累计结果包含显式模型配置和离线推理。当前锁定版本仅复测了部分示例，具体范围见[支持表](docs/support.md)。[官方单测](docs/validation.md#unit-tests)和[三步训练对照](docs/validation.md#offline-training)单独验收。需要复测具体官方示例时，按[训练对照指南](docs/training.md)选择设备和精度。
 
 [历史版本 `0a23c241` 的 CPU 运行记录](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · 两端均通过 11/11 项官方单测，三步训练的 60 个观测值最大绝对差为 0。
 

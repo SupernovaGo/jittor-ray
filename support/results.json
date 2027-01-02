@@ -2850,7 +2850,7 @@
         "profile": "fashion",
         "workers": 4,
         "dtype": "float32",
-        "hardware": "x86_64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
         "fallback": 0,
         "checkpoint": "none",
         "max_abs": [
@@ -2864,15 +2864,14 @@
           0.0
         ],
         "first_mismatch": null,
-        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "measurement_sha256": "a2320dfd71850c276e9b3e99213b04be76e34f63ecf6aab53dadd9708505f42a",
         "inputs": {
-          "torch": "e90c862cc73fec9cb92c942dea98089fc48ac00a98fbb6cf24807dba7111f303",
-          "torch-repeat": "8171b77414520b83d4658190515643e6f76b598e721cb8eaf82979e3367e0b84",
-          "jittor": "38c2762bb24b54cc67caba2f911fb712b150ce3a386e7c99bf902d15494a18c2"
+          "torch": "1cf0746993f0f98c1521735560a4e7e4c3e273e67948ad94dfbd2b132cd633a9",
+          "torch-repeat": "7467fdce0e6fe6fff53961a7817abf0cf6978c6234e032b3bfdcb728de4b7e5f",
+          "jittor": "e51d05cff6abd240b80f160b60d356960e55280f2cb0f135372b5e5a18621b0c"
         },
         "reports": [
-          "7d1a82764840ffbd1b152d3ede22cd4b576bf325699fc203b348e37859bbc134",
-          "617a92554f9b94586b3ea1dcd93adea0be06642dd90da39fe7baeca2c49b20d5"
+          "5f44a46e404e8c9d26f520463b700d1b8e7952ef0c8ec77abc643eba2e88895e"
         ],
         "trajectory_passed": true
       },
@@ -2898,15 +2897,14 @@
           0.0
         ],
         "first_mismatch": null,
-        "measurement_sha256": "4d20461e8592335ae56eff850973fca7574c746f81c052a5db48b1586c340f5c",
+        "measurement_sha256": "a2320dfd71850c276e9b3e99213b04be76e34f63ecf6aab53dadd9708505f42a",
         "inputs": {
-          "torch": "1dcdb5acad7888012b5d73420ffb1033b07e7fa9426634133c1a07be5d4c060d",
-          "torch-repeat": "f0f84e34fcb9ec013c6dd66333488a2b16c691e4f8eae30b1f03ff86d165880d",
-          "jittor": "613eaa2bcc9ff469fdfe4de126325990afbd30e11c60c7b9759492d5d02b5f2c"
+          "torch": "a9ea03a9671b8d32002c9daf481b989749436b067b2854f60f08a74d089600fd",
+          "torch-repeat": "3501589a8164ec8dcb18f1ef84929563f7cd383dae111593b0fa26079bd6cf6d",
+          "jittor": "57737cfbdc7f28b47eff7782d09db4889e76d044694eb47e10704195f4bf914b"
         },
         "reports": [
-          "fd5f049f54cb366fc6bead4834a83441e74f632994240a07a9e36bf8a2624faa",
-          "ef94fde1ab2e27e17f499b29475b53797b7fc8d74df99b3b23d0530dce11d6a5"
+          "087da79f5c3491fcc6a372afb9f6e94467f91cef7c6a4d39358881d953a5832d"
         ],
         "trajectory_passed": true
       },
@@ -2918,7 +2916,7 @@
         "profile": "fashion_no_dropout",
         "workers": 2,
         "dtype": "float32",
-        "hardware": "x86_64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
         "fallback": 0,
         "checkpoint": "none",
         "max_abs": [
@@ -2932,15 +2930,14 @@
           0.0
         ],
         "first_mismatch": null,
-        "measurement_sha256": "1c61d3a921ade05294a014683bb4cf2433737497a17df426ec5e04f2b422ed2e",
+        "measurement_sha256": "a2320dfd71850c276e9b3e99213b04be76e34f63ecf6aab53dadd9708505f42a",
         "inputs": {
-          "torch": "09448c826968935596378991dbdfe80e25d9110b39c7759c38606bb19b473bc3",
-          "torch-repeat": "3f2a0733d1c56fe1e7c4e2f3f9bb6cd0ca8f0528a459b4991b55d0747987228a",
-          "jittor": "67b0b7aad4e6d620624d0415043d41c1770a65a6ac2db937ba8d8f6c73b3e811"
+          "torch": "d23eb0bbcbcb37ed730dcca5673f5a281add120908c3662f5c42741815f15acd",
+          "torch-repeat": "9243e86619d745e6462a442f78b412f094bfe73e07e42ceecc843f0a519cea1f",
+          "jittor": "77385248a8bddb8e859474ed9ffa290fca7bdb7352e88db1b114453de0a35e4e"
         },
         "reports": [
-          "25d10dfb8ebaa97b2c82f114be930134dffbc0351694c95788f66785eb8dd6ed",
-          "239c75bc19900c37b2e7106e60d234cbe667e0191bd750f04bcb70a921d26f7e"
+          "6896f6eea6e05ad840863ce9980abf96e3c4d601e0c3798d8eb6684f2844536d"
         ],
         "trajectory_passed": true
       },
@@ -2966,15 +2963,14 @@
           0.0
         ],
         "first_mismatch": null,
-        "measurement_sha256": "1c61d3a921ade05294a014683bb4cf2433737497a17df426ec5e04f2b422ed2e",
+        "measurement_sha256": "a2320dfd71850c276e9b3e99213b04be76e34f63ecf6aab53dadd9708505f42a",
         "inputs": {
-          "torch": "9612b9021f39d2363634d0cf133ec419d417059a09d1ef4ff1f91bd29f8d0571",
-          "torch-repeat": "23fc5185f982c2e194eeb1d14e34c727e2101789f20ef9514d890224933a3311",
-          "jittor": "db4d24f181ded308c9b4d436aa660cf3ee83882209452d6b45a498afdce03321"
+          "torch": "919abd0b87f71465d21502bc2478c6330cbd9791a016a856fb5567b08c666cc6",
+          "torch-repeat": "a2c7e5fa2b5892401b7a2cef98fe511e26a57f31171c538083f38b3668f2d177",
+          "jittor": "11364013a659b3dacd320a8b5ceab1543f1a5c633f3eaca3ea08b8c59df3532a"
         },
         "reports": [
-          "0d7aa1fb2e9275caa22320c4b4c9ec9b946f203cbd6ceff883d5d22db3e1e1db",
-          "061dc6f6079646d365775302b06047cc53bb43fe947ba8bd57f5bd069159232a"
+          "7db71f784d6eb24a47957c89440304800ecb1dc239b8b5ec290e60846931a416"
         ],
         "trajectory_passed": true
       },
@@ -3540,6 +3536,86 @@
       },
       {
         "task": "task-7929d77180bd",
+        "device": "cpu",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.2489035725593567e-06,
+          1.2507662177085876e-06,
+          1.2516975402832031e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 1.2489035725593567e-06
+        },
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "5340716201d15e1d63cc14c227379ad33cd7c98612485c2ca38e4df5de6ddf97",
+          "torch-repeat": "b09775015b8fbb5c0455c65a5e3c5e531dfea78177a6803b8cceb2cc2f18b797",
+          "jittor": "9d5dc9069775d0defa6a4aae0ff4ee22583fff8f0e25e99b80f1ef538a1479f8"
+        },
+        "reports": [
+          "963460ac7ae9cbb8898cb289969afe8976db6eb3d4f96689f70838a1a597b505"
+        ],
+        "batch": 128,
+        "fixture_sha256": "8f5cc0e1e8d00d349725cee1c65c3ded0e13cb191fb66ad3773a8ad5f3c09e78",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": false,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cpu",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.3600232051658168e-14,
+          1.3607170945562075e-14,
+          9.47981249055374e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "4bb47d7db443b36e9147f5ae4a3d76036755d7fd17483c109e1da2ee52e7dcad",
+          "torch-repeat": "614d4300a1d2256b51799d6f9381ab205e1e6ffc610101d7fc47a03700368f9e",
+          "jittor": "d95fa7f76b46226711c526264da4dad906cc192dffff86c6175ff33b453194e6"
+        },
+        "reports": [
+          "eef501b176c41eaf09aa1a98bb4ce0bfe93bfbfd12b1b194cd3fef01df84ca55"
+        ],
+        "batch": 128,
+        "fixture_sha256": "8f5cc0e1e8d00d349725cee1c65c3ded0e13cb191fb66ad3773a8ad5f3c09e78",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-7929d77180bd",
         "device": "cuda",
         "source": "rllib/examples/envs/env_rendering_and_recording.py",
         "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
@@ -3615,6 +3691,86 @@
         "tf32": false,
         "reference_onednn": false,
         "trajectory_passed": true
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cuda",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.650303602218628e-06,
+          1.650303602218628e-06,
+          1.650303602218628e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 1.650303602218628e-06
+        },
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "e62b6d31b7b4cf3a7661692afaa6bdae4df53f2d114b38b7cc4a8b666bf1193b",
+          "torch-repeat": "3b87a049b310a7fbff6eb9959fd61959d0ce38e7d34cb31588de291cd2c24b3b",
+          "jittor": "11fcaf1c3a11a0a8c93921a3a6cf463d41230a33605118d633e3427429a3990b"
+        },
+        "reports": [
+          "069cf55b9dca27830b4f21e72e1b27c426a6a60c7cec5666b24ac81cc297f37b"
+        ],
+        "batch": 128,
+        "fixture_sha256": "14ee81759d52c6ad9364770f6e9483b1b903083645d350da2734cfc17343b315",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": false,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-7929d77180bd",
+        "device": "cuda",
+        "source": "rllib/examples/envs/env_rendering_and_recording.py",
+        "source_sha256": "09d8ca5b849f858cb264dea3507eec8dbff86f506502b2f73307727fe70acf73",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          7.153999614928352e-15,
+          7.153999614928352e-15,
+          9.47981040888557e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "2df3cf124a01276837ced6120397ad3732070369af0f3361b630918ad90c9cc9",
+          "torch-repeat": "7b42272ee6ad2c553791eb587afc14b11d5d43b7c92197c6cb529a059a5defb2",
+          "jittor": "8dfd4adf2a479c3db5f6dbe300fb646a3a1eee8fc65c8076ebb6ef4fe51bb0c8"
+        },
+        "reports": [
+          "b969a1750091dc0c73e6a15fda8d1cfe835d6cac4d9d28103752fad488ace64b"
+        ],
+        "batch": 128,
+        "fixture_sha256": "14ee81759d52c6ad9364770f6e9483b1b903083645d350da2734cfc17343b315",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
       },
       {
         "task": "task-620d973022ef",
@@ -3912,6 +4068,80 @@
       },
       {
         "task": "task-d873f1bc23de",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          5.029141902923584e-07,
+          5.029141902923584e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "542e08b82f6cb248798f709b7d75d8d320082e53f00927651322e8f9f295d4bc",
+          "torch-repeat": "cdaf33b8117af07fdab7ffc4334d6d24d5a2cdbd90442d2cfc35880cdee60389",
+          "jittor": "5ee11ac987707e8e45161ee76a41fd4f4810d7164bedc4be8b477882a346dc98"
+        },
+        "reports": [
+          "8986ba788d82698c574b6deda408896c0448b38edfe82e1d92abf1b8c4249ba9"
+        ],
+        "batch": 64,
+        "fixture_sha256": "46ba7e84a7898edec4807924a23d31da292d5e620ddd8eb24bba08c772f32875",
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-d873f1bc23de",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
+        "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7763568394002505e-15,
+          6.175615574477433e-16,
+          6.418476861114186e-16
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "5bed8bf9c5c7c3743df8f4cb1458f494899362374fdc05b9cee4cd51c40b2ce8",
+          "torch-repeat": "7314009a282434f0420fbd7aea8c10f4d348ae81cedcf1a4d9a2b37a5c966414",
+          "jittor": "2b2dd693438f4ba090f78d5ec255ab0904b1276bfe60b585b3f2aba9af0fba27"
+        },
+        "reports": [
+          "aeb6472ed48b127236e179f512c3b5ef4d3af3cf25defed68e89c8e9ceb25f76"
+        ],
+        "batch": 64,
+        "fixture_sha256": "46ba7e84a7898edec4807924a23d31da292d5e620ddd8eb24bba08c772f32875",
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-d873f1bc23de",
         "device": "cuda",
         "source": "rllib/examples/rl_modules/custom_lstm_rl_module.py",
         "source_sha256": "b4a34c344443dfbadc8ab66b33e414d8741c6e5c75be5e77a27a06e40805ac1f",
@@ -4098,6 +4328,82 @@
         "batch": 64,
         "fixture_sha256": "2983ae207cd49220e282c31438e5a94f6f0a466f24068100772a8ce35e433f3f",
         "trajectory_passed": true
+      },
+      {
+        "task": "task-4acc5348affb",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/single_agent_observation_preprocessor.py",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.4493783712387085e-06,
+          2.450309693813324e-06,
+          2.450309693813324e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.encoder.tokenizer.net.mlp.2.weight",
+          "max_abs": 2.4320906959474087e-06
+        },
+        "measurement_sha256": "4f0f47a6b7c9b53efe7c45b8455394484740d90efea3c53153a66140e874719a",
+        "inputs": {
+          "torch": "80e60a0e8ccb842309c1873d458ebbf3c844fa9fd5f4a8eab99b788207743197",
+          "torch-repeat": "ced79123917f7a3e57265e564ae2d45335293908cdf23b34fac7720c59b58273",
+          "jittor": "03a66f4ff1c978f00cd165604f2b088b5c6fabc52cdd689e32762a1f27ad2520"
+        },
+        "reports": [
+          "c98faffe94f93a4f40b651d915b810f6f7ce6a087118d1f60a4e960ba949a0e9"
+        ],
+        "batch": 64,
+        "fixture_sha256": "6b762be97f6cbf40ead5b644781d075c735f74c734a323f3d14cae4a67e4baad",
+        "trajectory_passed": false,
+        "rollout": "resampled"
+      },
+      {
+        "task": "task-4acc5348affb",
+        "device": "cpu",
+        "source": "rllib/examples/connectors/single_agent_observation_preprocessor.py",
+        "source_sha256": "3298b6c965b54f6db31c863c4b5a37f4d109e5dd0993c0a829081f503a2efe1c",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          6.230548024177551e-07,
+          6.235204637050629e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "6ad0d69d9fc710509219b9fcb2fddcd95b78faaab5dd905b7e5560f4d8e357f2",
+        "inputs": {
+          "torch": "d82da579f00582cbb1ff5bedde5b8944f2dee65227fb1c2b3cb232732575b157",
+          "torch-repeat": "f8d6b87429e73ae89240de9e57e0a1af4235dc6f6743b738688270efade1108e",
+          "jittor": "5c6a220294e833bb4398e39f4faaafcedc1b5ea5925eb11bf55d91eb201e3aac"
+        },
+        "reports": [
+          "f21d42ff5c0944f646dc5996cdebe477e06a2ba0bf961eb253ce17a83ee94a3e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "589ad7266526cb7ac15b43de644833b2d1e0d16286ad0929e1a174826c1b19e7",
+        "trajectory_passed": true,
+        "rollout": "seeded"
       },
       {
         "task": "task-4acc5348affb",
@@ -5489,6 +5795,86 @@
       },
       {
         "task": "task-4f2c75d6ee0d",
+        "device": "cpu",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.7401914596557617e-06,
+          3.7439167499542236e-06,
+          3.7439167499542236e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 3.7401914596557617e-06
+        },
+        "measurement_sha256": "604f13874aecd92a988d62b7378e225fd8b13ff41275fe208a8d2a6006248efd",
+        "inputs": {
+          "torch": "b59318e4219293a4e64bc047c601dfb76fd49471cac932e3449d018214d7ba1a",
+          "torch-repeat": "2aabbdca61be1fcc5d323891b16c230fec5c9711ca0d6612105c11c372dc8646",
+          "jittor": "170a75f84311e286d12c9100520df61756c9690fc228a577e077fbbc6a728a8e"
+        },
+        "reports": [
+          "a00914be24b28c42d884d4d40a5b8688afd47d20f1eda4fe01a499d0fc8f07ae"
+        ],
+        "batch": 256,
+        "fixture_sha256": "ec84b229f6e57dd0c9388863c10a80cf65b2a285a1192ef514b5921ffd01592e",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": false,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
+        "device": "cpu",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7763568394002505e-15,
+          1.7763568394002505e-15,
+          7.902982088192623e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "604f13874aecd92a988d62b7378e225fd8b13ff41275fe208a8d2a6006248efd",
+        "inputs": {
+          "torch": "4b2f514858724d085b7465e1e3ade19e7d9213874752573ac435a0bd3e2660af",
+          "torch-repeat": "11b6b74154c3b6d6d718ed0b5803e79186169190d784bff305e2dc4a77686eda",
+          "jittor": "7af2a99a5319dd5877f78359076ae858797c16269474c925e041e077f9dbc3e6"
+        },
+        "reports": [
+          "beb10afa9ab7119ec32a1d8aed60bec44939f4c8be43b56a1a34bf9acf450d45"
+        ],
+        "batch": 256,
+        "fixture_sha256": "ec84b229f6e57dd0c9388863c10a80cf65b2a285a1192ef514b5921ffd01592e",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
         "device": "cuda",
         "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
         "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
@@ -5523,6 +5909,82 @@
         "tf32": false,
         "reference_onednn": false,
         "trajectory_passed": true
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
+        "device": "cuda",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.1026859283447266e-06,
+          1.1064112186431885e-06,
+          1.1064112186431885e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "604f13874aecd92a988d62b7378e225fd8b13ff41275fe208a8d2a6006248efd",
+        "inputs": {
+          "torch": "4893d70769ec948a4ea254b56ebccb75e3217542411aa779e115d445950fdff9",
+          "torch-repeat": "33ed05cf958752b272336811c3e09b545d2d8173b610e481a8b4ae674ce7c2b9",
+          "jittor": "dbac5efdc37bc4f23ef0f4e2272bceb1ee644f2d8356e56235ad1fadc27e07e4"
+        },
+        "reports": [
+          "da5c269e3ad3c78339502969f854f3862e566fdf79b26e0bdc486fa7771f5f76"
+        ],
+        "batch": 256,
+        "fixture_sha256": "53bbe47827cba478753e7d2a7c95645232ea24561f0d29312ad29140bddaf66b",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
+      },
+      {
+        "task": "task-4f2c75d6ee0d",
+        "device": "cuda",
+        "source": "rllib/examples/curiosity/euclidian_distance_based_curiosity.py",
+        "source_sha256": "1c07b3bcf64666125a312d878c1147bec01340d46797c7db4941621aa3d42115",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7763568394002505e-15,
+          1.6375789613221059e-15,
+          7.902982018803684e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "604f13874aecd92a988d62b7378e225fd8b13ff41275fe208a8d2a6006248efd",
+        "inputs": {
+          "torch": "c5a41af4db737fe9831ae2c484bd53735d683995be1c5877f433166ba1f465eb",
+          "torch-repeat": "5161cbc4d6c85cadf078e3e687936b16f2917bca011911bc57cbea9287cef973",
+          "jittor": "79decef2cfa02663beff5154e457bd5570768b0c16b784c4e8e786fbed9a6551"
+        },
+        "reports": [
+          "e1c6c7b5e742dd6e0e155cf254f47494db6c5babe8dafd9826197a07bb7d7b24"
+        ],
+        "batch": 256,
+        "fixture_sha256": "53bbe47827cba478753e7d2a7c95645232ea24561f0d29312ad29140bddaf66b",
+        "tf32": false,
+        "reference_onednn": false,
+        "trajectory_passed": true,
+        "rollout": "seeded"
       },
       {
         "task": "task-af87df8a3b3c",
@@ -5909,6 +6371,1227 @@
           "a73e92a077ac761a236e0ab08ec2819edcab3fed773925da93ee246d4570d428"
         ],
         "trajectory_passed": true
+      },
+      {
+        "task": "task-b103b2b57d27",
+        "device": "cuda",
+        "source": "rllib/examples/evaluation/custom_evaluation.py",
+        "source_sha256": "64651d3d1385466d55ad3bd8c27cee57c11c7d191f938db016e45ac11d3d6acf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.0140002965927124e-07,
+          4.5355409383773804e-07,
+          4.647299647331238e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "fa9f569edd4df2dc3ae5fcdedcc078dccab70acb8d8292d1c197752e4fe3d3e0",
+        "inputs": {
+          "torch": "fce5e8a020dc5dc07606e8f167302d79ae9e58bed99538ab5f0b0b8f65f83324",
+          "torch-repeat": "d74af80577a835bc8e2392800741f09bc6f5c80c4d82190e901f0df8cea3b577",
+          "jittor": "935fa2e31307ce08e32e84df6e759f5284d6aab5f0479975e2fc255a231ff466"
+        },
+        "reports": [
+          "92756010250cb5b6c9a315db21835005aa55c9f62400d3f02fe72e3cc9a3fb2e"
+        ],
+        "batch": 64,
+        "fixture_sha256": "53f255adb72cca44eb3284b262a8d54524384e2e021a26796194072e5ebf69a5",
+        "comparator_sha256": "1751f0d1eb7d309117c945f450a78c9abd86c079996db25505b7dbe7be7feb23",
+        "eval_workers": 2,
+        "eval_steps": [
+          924,
+          634,
+          622
+        ],
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-f39d6dd959e6",
+        "device": "cuda",
+        "source": "rllib/examples/gpus/fractional_gpus_per_learner.py",
+        "source_sha256": "6d5094f5fffd1285aae4ca1fa4e6eccca89a1e1de51e0e1d5efaa28415839ea5",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.0712614059448242e-06,
+          2.074986696243286e-06,
+          2.074986696243286e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 2.0712614059448242e-06
+        },
+        "measurement_sha256": "fa9f569edd4df2dc3ae5fcdedcc078dccab70acb8d8292d1c197752e4fe3d3e0",
+        "inputs": {
+          "torch": "2d44e4180ff528144828d459da318c892795bad947e61690febe45440a67151d",
+          "torch-repeat": "b223e1a6a45a59a280863e3bffaca29f701837801b52aeb1e39d6b8fffb8941d",
+          "jittor": "3ea4245e5afaefd131be989d0af62b6aebd63339511d36e8b6c3db57b1b03a4e"
+        },
+        "reports": [
+          "e91bd16b51545e8867b9b78fc8ca78e8159b5cea83f350657db5b1d5179538f4"
+        ],
+        "batch": 64,
+        "fixture_sha256": "15f7203ca69778d24c7787c1be2552e8667b03652374eb023a7ebb0f0145bde2",
+        "comparator_sha256": "1751f0d1eb7d309117c945f450a78c9abd86c079996db25505b7dbe7be7feb23",
+        "gpu_fraction": 0.5,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-afc1fb2bfc9b",
+        "device": "cpu",
+        "source": "rllib/examples/checkpoints/checkpoint_by_custom_criteria.py",
+        "source_sha256": "edbfeb86428e4ecc719585499c8fa922ae385ae40c003438c7fa0de31a024150",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          2.0159408450126648e-05,
+          2.0172446966171265e-05,
+          2.0178034901618958e-05
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 2.0159408450126648e-05
+        },
+        "measurement_sha256": "e99675aebe14c237f68baf2651c002a6db0897bb8615a63dc37eeaa4058e6b27",
+        "inputs": {
+          "torch": "9fd0872b6b73cb4330c8589b4267d59a6947a9b96efbc54d3e921e05cbcfd678",
+          "torch-repeat": "26cc65f95796a637331b34b8fbb6bfb1f6be365f09eb7dec19613ea3d516a406",
+          "jittor": "9de6500a10f1a9dcb22e949e97be0f49c5f6bcafa3c93f24256383c3c9f64156"
+        },
+        "reports": [
+          "de1139e9648fdf540dcc160563049e2442123b59ef151471c6adb889c6df8a93"
+        ],
+        "batch": 64,
+        "fixture_sha256": "0a329fd80827dcc9270229ffb369c3ce935375870522c9b53b87558dc0eed780",
+        "comparator_sha256": "3674593ad9105a25eaed09395b0f07895f7b60c82ca95a9a0e941b0de9fd482d",
+        "restores": 1,
+        "learning_rates": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-5c52a8fd6591",
+        "device": "cpu",
+        "source": "rllib/examples/ray_tune/custom_experiment.py",
+        "source_sha256": "f4bfa5b0950bf27c22e882fba286c874ae061d002d57b393abd8f34b337862bd",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          4.647299647331238e-06,
+          4.647299647331238e-06,
+          7.230788469314575e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/encoder.actor_encoder.net.mlp.2.weight",
+          "max_abs": 4.647299647331238e-06
+        },
+        "measurement_sha256": "e99675aebe14c237f68baf2651c002a6db0897bb8615a63dc37eeaa4058e6b27",
+        "inputs": {
+          "torch": "724ce6379168e9d638c136b1e477ad99b78144b12fc697059f01beb740451d80",
+          "torch-repeat": "a1d0897cf4a6ccd07aefa443b35e277e8cd8bc05174451418d5b83a64675b97b",
+          "jittor": "23d5f52b665e6ec32618ddefe441c932e93037c96161095aa6de142adf6048e6"
+        },
+        "reports": [
+          "032880c261184b70749b20ceba4c7fff12fefd55004f5a1104e10a46029f4117"
+        ],
+        "batch": 64,
+        "fixture_sha256": "24bc230d49d46056622788b8f2304c86259bdf854031f033e4eb9b575a099e3b",
+        "comparator_sha256": "3674593ad9105a25eaed09395b0f07895f7b60c82ca95a9a0e941b0de9fd482d",
+        "restores": 2,
+        "learning_rates": [
+          0.001,
+          0.001,
+          0.0010000000474974513
+        ],
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-c511febc74e3",
+        "device": "cpu",
+        "source": "rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          7.934868335723877e-07,
+          7.972121238708496e-07,
+          7.990747690200806e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "66df6339be0332bd46d821067dfc05213391ea72c35ceffe5d85528734204565",
+        "inputs": {
+          "torch": "82777afb4d5b74b6cab86f88fde884d8211709f674c57d29580275f1477191d3",
+          "torch-repeat": "7f4b657cdf62e5753bb50c272667ed125ac4b39b2a96a8f09ffb710a2fda421c",
+          "jittor": "997e08c57d835ea217bc30ab973331b84b23dd9be637b37abfe3850f339c85f8"
+        },
+        "reports": [
+          "f0330223d905e28ecca61cf9f7a8d8922283fa1dab6121fc036bfa3547a70755"
+        ],
+        "batch": 64,
+        "fixture_sha256": "b77b32755b8eb7ced1157502d0eaad4dfe4fd0f040bd5b9508532e0b79695e5b",
+        "tf32": false,
+        "reference_onednn": false,
+        "comparator_sha256": "be699a22d03f477aa274d263b847989e005184beabc68d710aaaa73925393c01",
+        "icm_profile": {
+          "forward_loss_weight": 0.2,
+          "intrinsic_reward_coeff": 0.05,
+          "features": 288
+        },
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-c511febc74e3",
+        "device": "cuda",
+        "source": "rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py",
+        "source_sha256": "d5f7b55dc54f92ac79d249101e5944d17203332ec98963173bac4a0809434ad3",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          5.178153514862061e-07,
+          5.178153514862061e-07,
+          5.178153514862061e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "66df6339be0332bd46d821067dfc05213391ea72c35ceffe5d85528734204565",
+        "inputs": {
+          "torch": "8f920735f6c0802f0e66f1706e844af0e6ed306de52c336b6485465001cfd0a5",
+          "torch-repeat": "f3dd8cfc991e1ba6959a7f906e5a00ca3c8986479468ba718ee50093ae0a289e",
+          "jittor": "279bc1b71b96ca9d9b319b2ce897c18de9e4c41a2bb141d3345a8f0798df802c"
+        },
+        "reports": [
+          "7a8cc7e404e5a2c52b1018d0db926c55c35f06e72b1148c410d78549ac4f6fbe"
+        ],
+        "batch": 64,
+        "fixture_sha256": "a16bcce950f96ab84684d4fd5e32756c5cf8f9fd3881e5b77ce15d1d2d4452ee",
+        "tf32": false,
+        "reference_onednn": false,
+        "comparator_sha256": "be699a22d03f477aa274d263b847989e005184beabc68d710aaaa73925393c01",
+        "icm_profile": {
+          "forward_loss_weight": 0.2,
+          "intrinsic_reward_coeff": 0.05,
+          "features": 288
+        },
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-b103b2b57d27",
+        "device": "cpu",
+        "source": "rllib/examples/evaluation/custom_evaluation.py",
+        "source_sha256": "64651d3d1385466d55ad3bd8c27cee57c11c7d191f938db016e45ac11d3d6acf",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.818422555923462e-07,
+          4.377216100692749e-07,
+          4.5355409383773804e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "380251f1580bd8fc4c13178184a79b6ea71504bb407825db4068eadda688109e",
+        "inputs": {
+          "torch": "3d4e61ae0370676d456e69f05e36e3078047ad30427e270a2f5c80c9f447a965",
+          "torch-repeat": "5173bfe6247c785b3c021ed9c0cac3fb573a055dbab84404808a8066e20fdd61",
+          "jittor": "c8bcb3e04cd0f7a3131235c4b1cc538272fb4bcc9540fc19e2b1a7ea6d62b2f9"
+        },
+        "reports": [
+          "4ce89b830df76ac22e4cb45f6c82a2c478b0e84d34ac99e3bcee280f054a2971"
+        ],
+        "batch": 64,
+        "fixture_sha256": "2d57e5d8948e79953b0812e9d37fd91fa4eb0498820406b224c7a5f76cc9c2d7",
+        "comparator_sha256": "1751f0d1eb7d309117c945f450a78c9abd86c079996db25505b7dbe7be7feb23",
+        "eval_workers": 2,
+        "eval_steps": [
+          1183,
+          662,
+          614
+        ],
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7ea2466117c4",
+        "device": "cpu",
+        "source": "rllib/examples/evaluation/evaluation_parallel_to_training.py",
+        "source_sha256": "797f9711c6d9c7a082424a22b7b89a807f6ddcf7435cd9e1bf0ff09b36c32813",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "380251f1580bd8fc4c13178184a79b6ea71504bb407825db4068eadda688109e",
+        "inputs": {
+          "torch": "9b3576e3ec13848a26f6c53eb92956499ef1e4543221f2d59bc57202bd138e1a",
+          "torch-repeat": "e3654e8eb0bfa73be1e5eb6aeda20aaf54038cec2c776bb70120164b37292abd",
+          "jittor": "f6bfd641edab54b3b4aa250568546703f86a99da4168de0ba5f838def935863a"
+        },
+        "reports": [
+          "85183eb988b1a433ece9e40fc46f50204943291aa9407af9f713f874ab7e3b37"
+        ],
+        "batch": 64,
+        "fixture_sha256": "655b36efe4c6560e158085ba6d2eae1b6e5805bbffb411824f24ba8683c833ad",
+        "comparator_sha256": "1751f0d1eb7d309117c945f450a78c9abd86c079996db25505b7dbe7be7feb23",
+        "eval_workers": 2,
+        "eval_steps": [
+          38,
+          67,
+          146
+        ],
+        "versions": [
+          1,
+          2
+        ],
+        "episode_counts": [
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-7ea2466117c4",
+        "device": "cuda",
+        "source": "rllib/examples/evaluation/evaluation_parallel_to_training.py",
+        "source_sha256": "797f9711c6d9c7a082424a22b7b89a807f6ddcf7435cd9e1bf0ff09b36c32813",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.3387838155031204e-07,
+          5.308538675308228e-07,
+          6.118789315223694e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "380251f1580bd8fc4c13178184a79b6ea71504bb407825db4068eadda688109e",
+        "inputs": {
+          "torch": "e116d66d3b01f009034225a747d18ae841969926279618dd175e0def57c9ade3",
+          "torch-repeat": "a240dfd2df112fa4f2916abde6ecc93ae97e702819e475d09cd78ce890610f8a",
+          "jittor": "c959533f0bc8a061f71fa4112f87273905609b7fccf2a21e4bffa7c60e9b916f"
+        },
+        "reports": [
+          "f0a601300ef88fd5b98453c9ead95f28bb6cda3c3f9f5f94a6a1e36e2debd876"
+        ],
+        "batch": 64,
+        "fixture_sha256": "0acd84954bf872ee97886ecfc6e36d26ffad440f261afa3871f3a173e224e6dd",
+        "comparator_sha256": "1751f0d1eb7d309117c945f450a78c9abd86c079996db25505b7dbe7be7feb23",
+        "eval_workers": 2,
+        "eval_steps": [
+          41,
+          953,
+          1042
+        ],
+        "versions": [
+          1,
+          2
+        ],
+        "episode_counts": [
+          [
+            4,
+            4,
+            9
+          ],
+          [
+            4,
+            4,
+            8
+          ],
+          [
+            4,
+            4,
+            8
+          ]
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-22234902830e",
+        "device": "cpu",
+        "source": "rllib/examples/algorithms/maml_lr_supervised_learning.py",
+        "source_sha256": "4f648d2244819c8207efc824b79c34b4443e959eaeeea0b53d18b761ce6ac013",
+        "profile": "maml",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.384185791015625e-07,
+          1.7881393432617188e-07,
+          3.5762786865234375e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "63873346faa86b2aa182192b74ab8210fd26c2cf6bd06493a79d4df3448dc6dc",
+        "inputs": {
+          "torch": "827b1681e903fd331bafda7bd619df3885c87cf9af12829ef073289d5f045422",
+          "torch-repeat": "d5ee40f555a078d077ec8415cfc939bea53916b2979b73497045aca286b5c2e7",
+          "jittor": "57565a1fd79734b1b1a120d28ba15d93c35d40486d92338bef2b87c104e00177"
+        },
+        "reports": [
+          "55cde0c90385a4821da2d7279a50a9a8f4399ff9f9bc6412ef9ff1bfa8a95471"
+        ],
+        "batch": 5,
+        "fixture_sha256": "817bf874bea7a6ff0e34bc55c5914d73e75a938f602e65a08dafb9825447122e",
+        "comparator_sha256": "350fc33526f0b240dde575dedf5159cd250e64177fdd0f18a0d2313e0e381412",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-f39d6dd959e6",
+        "device": "cuda",
+        "source": "rllib/examples/gpus/fractional_gpus_per_learner.py",
+        "source_sha256": "6d5094f5fffd1285aae4ca1fa4e6eccca89a1e1de51e0e1d5efaa28415839ea5",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.3869795029440866e-15,
+          1.4354419874962332e-09,
+          9.933724953725687e-10
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "619e48f93c77d6e3f9b57f63ae1fdf91a3746a0f8fd7180861cd3136d614d2c2",
+        "inputs": {
+          "torch": "4c2f720c2303290136e9038d215a0b3521092c723112a584a102b9a71556ec95",
+          "torch-repeat": "53518399fdcafc8032f920999c7e503a6c345d629dbc3df3612537576ec683c0",
+          "jittor": "950440ef1e6781b45a21a799b737f9c0a0305ceddec95fbcaf276407893a30b8"
+        },
+        "reports": [
+          "1f569d3cb50dd8e3f46b7acc3201e7c652b3352cd8da5a0c805109bcd10ccbab"
+        ],
+        "batch": 64,
+        "fixture_sha256": "15f7203ca69778d24c7787c1be2552e8667b03652374eb023a7ebb0f0145bde2",
+        "comparator_sha256": "7d114709ab81a23fdcd8e52e03568cee5a2f5556d3a1708413aed34849bd0b0a",
+        "gpu_fraction": 0.5,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-42257cdb709f",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py",
+        "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.2945383787155151e-06,
+          1.3131648302078247e-06,
+          1.3131648302078247e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/_model_v2.lstm.weight_ih_l0",
+          "max_abs": 1.2945383787155151e-06
+        },
+        "measurement_sha256": "6b034ed54f5ba932d2a19e60c56f7345a24fefd38b9f5ad94aa5d585580c5fa4",
+        "inputs": {
+          "torch": "4bcdfe76f6cb351cd48bca7135b4f54cf1b86e96b39371470353ccd3b5dc9564",
+          "torch-repeat": "2af70b2e8eb6c88b3942b9f95046dc979ed1461733c71665dc6640cc145d5b3c",
+          "jittor": "ee3c2f8610011690952c2539e9bdbd21cca80c50eb044aff2d577155caa8ae50"
+        },
+        "reports": [
+          "2ad5d899d9e252b7b14e9ecffcd3547bdd3592c803946db5814ea0c104cc1f33"
+        ],
+        "batch": 64,
+        "fixture_sha256": "bf80f275c6cad31032f9a7824e6368f5eb3ea35e07f8d6c0b3de75d4f61bbad4",
+        "comparator_sha256": "3674593ad9105a25eaed09395b0f07895f7b60c82ca95a9a0e941b0de9fd482d",
+        "core_commit": "c4d276d954fcfa76fbaa3e608c10d6eb65566e64",
+        "legacy_parameters": 10,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-afc1fb2bfc9b",
+        "device": "cpu",
+        "source": "rllib/examples/checkpoints/checkpoint_by_custom_criteria.py",
+        "source_sha256": "edbfeb86428e4ecc719585499c8fa922ae385ae40c003438c7fa0de31a024150",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "fp32_restore",
+        "max_abs": [
+          4.274358644806853e-15,
+          5.004387182427905e-11,
+          4.277828091758806e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "df194954486ac727e341001a9c4ff03c3d8c49d8d3bbbb0dc185f82ec2c8bf65",
+        "inputs": {
+          "torch": "ae51e8dcd3e31759702f738e8c070f6b8f59fab0f0bd39b009d67490cbaa8e71",
+          "torch-repeat": "a7c05560aeecee750d1915d2b69efff75d8b281828205951fe16ce2fcfbe459c",
+          "jittor": "e54009a3908b0ec97f15972c80e260c5f4fb7f389c4b6b323f751f6989dbda37"
+        },
+        "reports": [
+          "adf4cc8b1f7e4ab72db0dba5f10df1d39bf961717fa1ae72c8a38397baf0cbab"
+        ],
+        "batch": 64,
+        "fixture_sha256": "0a329fd80827dcc9270229ffb369c3ce935375870522c9b53b87558dc0eed780",
+        "comparator_sha256": "09b69f544bbfc7954d71601889ab55a217d5d0796562cb4999c44ec9663ff90d",
+        "restores": 1,
+        "restore_max_abs": [
+          [
+            2.814215738222714e-08
+          ],
+          [
+            2.814215738222714e-08
+          ],
+          [
+            2.814215738222714e-08
+          ]
+        ],
+        "learning_rates": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-5c52a8fd6591",
+        "device": "cpu",
+        "source": "rllib/examples/ray_tune/custom_experiment.py",
+        "source_sha256": "f4bfa5b0950bf27c22e882fba286c874ae061d002d57b393abd8f34b337862bd",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "fp32_restore",
+        "max_abs": [
+          5.360295540768334e-15,
+          3.99953847818324e-10,
+          1.0387524174149121e-14
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "df194954486ac727e341001a9c4ff03c3d8c49d8d3bbbb0dc185f82ec2c8bf65",
+        "inputs": {
+          "torch": "fc00210f5ba14d51ea82b99f7f9894cef81cc3f40237ad99b30ac98c3cc10131",
+          "torch-repeat": "348a97101c78864dd09f069be347902779c708f846e996ae28396367a166f0f3",
+          "jittor": "abadd1a9f583dbac00ab33bc853a696e58a370447237b6b77ebee70553ee47cf"
+        },
+        "reports": [
+          "3ab4831b90cd8aecd92a12821ff0d1ef62c70322df66d5e9d0f3546f819ca4ed"
+        ],
+        "batch": 64,
+        "fixture_sha256": "24bc230d49d46056622788b8f2304c86259bdf854031f033e4eb9b575a099e3b",
+        "comparator_sha256": "09b69f544bbfc7954d71601889ab55a217d5d0796562cb4999c44ec9663ff90d",
+        "restores": 2,
+        "restore_max_abs": [
+          [
+            2.8757093151199342e-08,
+            2.9417388303087932e-08
+          ],
+          [
+            2.8757093151199342e-08,
+            2.9169855086941254e-08
+          ],
+          [
+            2.8757093151199342e-08,
+            2.6621624349409956e-08
+          ]
+        ],
+        "learning_rates": [
+          0.001,
+          0.001,
+          0.0010000000474974513
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-d192ed346c2f",
+        "device": "cpu",
+        "source": "rllib/examples/centralized_critic.py",
+        "source_sha256": "ebd176d5d9a4a9bd0fec759be0293c909f1a4cd36ae65a16614dde543511b77d",
+        "profile": "ccppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.086162567138672e-07,
+          2.5331974029541016e-07,
+          4.76837158203125e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "4d93684e58a2f44f598ed04ea872fda5ee3e57982087bf8e06fb2441f5d00e9f",
+        "inputs": {
+          "torch": "bda1d10f6d2d0d94dd25ae4ed392711a34bc25591e48f0d564d294e00f44194a",
+          "torch-repeat": "8d71b6298b6a6ea2acd36cbada7760b65dac98d52e484e71bbb7d3aef4eb2e72",
+          "jittor": "36a26462d3180cd920519bbd7006db678e438c35fd9d8d43ed24e551a4422c84"
+        },
+        "reports": [
+          "0528eb7cd108d75bbeb92817a5e84b55faf423120ac8a1e4a80af9a61a6ea902"
+        ],
+        "batch": 2,
+        "fixture_sha256": "1567263ef55cb86ac2ccaeab2c6123ffe01bb28604805c7b181bc1036f773a66",
+        "comparator_sha256": "fe79e457d5a368154095db54336e73d76144061d1bcfdb662cc2a2ce42f2e4b4",
+        "vf_clip": 10.0,
+        "clipped_steps": [
+          3
+        ],
+        "unused_parameters": 6,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-abbfad5799f4",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py",
+        "source_sha256": "457eee43e5a7efbd03bf7858c0999aac3df5826291f7fd45a03bb3d1bb54e400",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          9.5367431640625e-07,
+          9.5367431640625e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "3ccdce56a707cc1589616b4c92db511feb50e126687f8d4127063e7cd391c8f5",
+        "inputs": {
+          "torch": "93e7a6a2fd7438b669ffafd003cfd4d792834c6ad9e87c55033231444b8be512",
+          "torch-repeat": "dc73cd25d046f03b52d35188c0478112d99ccbfd4da3cd58e6d65aff18395e3d",
+          "jittor": "c7498b886ad5bb74bd5ba7ed83fc42344238074da372b6ad226c0cf67b58c2d1"
+        },
+        "reports": [
+          "22125ed2c8be22d37b3078d3f78f783ef9b7ac6b7acf5fe8d9f04b516581810d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "2cc3680c4f406b6d9853ff858a1afda8e1f06a20ea583d2ca6b777770f129bdf",
+        "tf32": false,
+        "reference_onednn": false,
+        "comparator_sha256": "9e9b7c8a91f80d1f34a51868c980dbdd5ee85b4f783edfd251ebe35f8e7782cd",
+        "pretrained_sha256": "fb4ca7f8dc754aba614db8268126fc65d5e69da96026e02cfbfced81b83f4ca4",
+        "transferred_parameters": 6,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-14543913c55c",
+        "device": "cpu",
+        "source": "rllib/examples/multi_agent/self_play_with_open_spiel.py",
+        "source_sha256": "95f7f8324cd2464be9527d1448f46edd95982217da287b20d46ca963c95da7fc",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          4.76837158203125e-07,
+          2.384185791015625e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "3ccdce56a707cc1589616b4c92db511feb50e126687f8d4127063e7cd391c8f5",
+        "inputs": {
+          "torch": "38befc9e0d874c2eabf15f4a26f266798365f709475fee098cd058c604af7a0c",
+          "torch-repeat": "c08c637f82126a14985c71d0ec8b7d40e66a1aa8c0ac7aefc392cbfefd9447e4",
+          "jittor": "b57fa9b52c0575f82ef751bb5f462f42537a7eaa909b0cb7d2b534b0637988fc"
+        },
+        "reports": [
+          "227e5e118aaaa6c0f1210e01e1ab0204298cd313b35b4bd200f995b396754144"
+        ],
+        "batch": 64,
+        "fixture_sha256": "4197b285408bdfc6b4e04ebc3c427c1a4966b97f0205ce84442008eccbbf88aa",
+        "tf32": false,
+        "reference_onednn": false,
+        "comparator_sha256": "9e9b7c8a91f80d1f34a51868c980dbdd5ee85b4f783edfd251ebe35f8e7782cd",
+        "opponent": "random",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-14543913c55c",
+        "device": "cuda",
+        "source": "rllib/examples/multi_agent/self_play_with_open_spiel.py",
+        "source_sha256": "95f7f8324cd2464be9527d1448f46edd95982217da287b20d46ca963c95da7fc",
+        "profile": "ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          2.384185791015625e-07,
+          2.384185791015625e-07,
+          2.384185791015625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "3ccdce56a707cc1589616b4c92db511feb50e126687f8d4127063e7cd391c8f5",
+        "inputs": {
+          "torch": "33a8180a8dc601ff02420e6e50af947ea26a75554051df48a32654b5a60d4d63",
+          "torch-repeat": "2f820ab29ee31c5d25f95d7ef53d6313a1162337d8e5a34603b55afda88e88aa",
+          "jittor": "d1b570593c68173d926669ada856b2c9eb0bb64ae2aa8a209a97973f1b6913bd"
+        },
+        "reports": [
+          "5ccae76d71dee174946e4f041488abd79382925fa071c5f590a570ee5d176ebe"
+        ],
+        "batch": 64,
+        "fixture_sha256": "e9454fde01918b792f3b163f4df6215ecf62bc45a27e3bffd13bfc554e1de030",
+        "tf32": false,
+        "reference_onednn": false,
+        "comparator_sha256": "9e9b7c8a91f80d1f34a51868c980dbdd5ee85b4f783edfd251ebe35f8e7782cd",
+        "opponent": "random",
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-a6a410ef61ee",
+        "device": "cpu",
+        "source": "rllib/examples/fault_tolerance/crashing_and_stalling_env.py",
+        "source_sha256": "38c0a1a16a61815a5a962b64eb359adc9cca882bcb9c8747007d719872f624ad",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.7881393432617188e-07,
+          9.5367431640625e-07,
+          1.9073486328125e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "0262cf2b4d6c5accd15ef7df1436a7544a73e9cd75c4d03a27249553d495878b",
+        "inputs": {
+          "torch": "20f2639131d0dc29be2e4990451d73ad48d40fd2ec66d5feb0962b8cf0344838",
+          "torch-repeat": "0ffae51cf48a47e85faa275fa45ce0532acce2442336f14270e72d29c38d1aaa",
+          "jittor": "a177b5665c895dab4971fcfea302e42ab483f8c994a182f5f6ee782a41352822"
+        },
+        "reports": [
+          "5aeeff7c32d4820d98afd89554129f8fdfd3d2dbc9766a0e95f9f6a91fe67d84"
+        ],
+        "batch": 64,
+        "fixture_sha256": "dbe83375027451ba6642c51f7fe2c75e7140c47852d7f55d73a8ade1e9737ef7",
+        "comparator_sha256": "c7be75c8b9abea48f5b4ae0fe3933c2950a248c79f912daeb73bcc2a5d012e3b",
+        "restarts": 1,
+        "injected_step": 3,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-a6a410ef61ee",
+        "device": "cuda",
+        "source": "rllib/examples/fault_tolerance/crashing_and_stalling_env.py",
+        "source_sha256": "38c0a1a16a61815a5a962b64eb359adc9cca882bcb9c8747007d719872f624ad",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.5367431640625e-07,
+          1.6624107956886292e-07,
+          9.5367431640625e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "0262cf2b4d6c5accd15ef7df1436a7544a73e9cd75c4d03a27249553d495878b",
+        "inputs": {
+          "torch": "1a327387508538e51fb6286e4f185bfd9be4b63139a8a3a5a8a509ed83415b6d",
+          "torch-repeat": "029a0e8b5967141551cf8abad7185afc12868e62ebb501ca67cdbc061dc12b8a",
+          "jittor": "656803749b3c378d05299af23ac899b7b4152cb4136cc4dea7747915904d9123"
+        },
+        "reports": [
+          "21b86ccaa31591dad3168137db313a48943a7aaac4d454ccae31696e2c2451a6"
+        ],
+        "batch": 64,
+        "fixture_sha256": "ca94578a6024d4b87d2e442713e28b0318f7b96a4ffc750ce76b95045945747d",
+        "comparator_sha256": "c7be75c8b9abea48f5b4ae0fe3933c2950a248c79f912daeb73bcc2a5d012e3b",
+        "restarts": 1,
+        "injected_step": 3,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-42257cdb709f",
+        "device": "cpu",
+        "source": "rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py",
+        "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          9.592622518539429e-07,
+          9.723007678985596e-07,
+          9.723007678985596e-07
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "942620984a75709c448f6fa79faf8858bef2e97522cf5988fd51cfb1c3223fac",
+        "inputs": {
+          "torch": "8a0c926015e99dc77f7018e2254bacaae7b51cb8ece8154ced86a641fa7a7c0b",
+          "torch-repeat": "aafeff2a3e4da1a9ca330d850d3fdf9a6ab4533b0a710176cf57b48d652e7a3a",
+          "jittor": "98d36630db0ccfdb63dff0912ad4e2164f0da3fd84faf508c9573031970a88dd"
+        },
+        "reports": [
+          "e112187b1b6a39402edece3c09c2ebb0e51e11030cbf69f8bdc3f0f8a9a70f2c"
+        ],
+        "batch": 64,
+        "fixture_sha256": "bf80f275c6cad31032f9a7824e6368f5eb3ea35e07f8d6c0b3de75d4f61bbad4",
+        "reference_onednn": false,
+        "comparator_sha256": "1b1a5008507f09a04d58dbf3ad772dfccc8db0c929b5699998b072be4aa83a56",
+        "core_commit": "c4d276d954fcfa76fbaa3e608c10d6eb65566e64",
+        "legacy_parameters": 10,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-70417023bb7c",
+        "device": "cpu",
+        "source": "rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py",
+        "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+        "profile": "bc_ppo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "weights",
+        "max_abs": [
+          3.4049153327941895e-06,
+          3.4049153327941895e-06,
+          3.4049153327941895e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "updated/bc/_pi.net.mlp.0.weight",
+          "max_abs": 3.4049153327941895e-06
+        },
+        "measurement_sha256": "01333580c67c14c2346d91e32c98668aad635425b6707f752f8919e6358aa841",
+        "inputs": {
+          "torch": "0fc0a31f576faef4d7498ddf895214e460874bf0ae6f8cfc0cf488af492652e6",
+          "torch-repeat": "79f671a9dba4a91ce34cff0bd4ed748ba93e5abc3aeff6fe4124316d16efaa50",
+          "jittor": "4b6e71659c22704b22d7af95da8b2e195b0fe4445caf8012d20e8bbf84c2bba4"
+        },
+        "reports": [
+          "68bda4d3b167e3879118fed631aea6e93e9c9dc2315c4cb0b749507e1b3d4a4d"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9280839716f8a0b66047fa3d40c23eb5252dcbab301af4a6c277b9ad3a95afba",
+        "reference_onednn": false,
+        "comparator_sha256": "543a53c844e6ed543e6d3e0a2d0eb0edeb9ed68b60d4783b722c60d9acdebb86",
+        "restores": 1,
+        "learning_rates": [
+          0.0008,
+          2e-05
+        ],
+        "shared_parameters": 8,
+        "ppo_initial_differences": 7,
+        "trajectory_passed": false
+      },
+      {
+        "task": "task-70417023bb7c",
+        "device": "cpu",
+        "source": "rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py",
+        "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+        "profile": "bc_ppo",
+        "workers": 1,
+        "dtype": "float64",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "fp32_restore",
+        "max_abs": [
+          9.929557176491244e-15,
+          9.929557176491244e-15,
+          9.929557176491244e-15
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "a2e12b5dccf2636780300f0a08f36519a3275f06a8ccc82dffbe1d2c849041fd",
+        "inputs": {
+          "torch": "c4abbf3e18aca9510b9c1cd9b982d327c1c8050403224319e9cb2e0412a8db6e",
+          "torch-repeat": "e3628f501ec7351046f008dc656183ac945c3a41720b7508a9a06b69f4e6d97a",
+          "jittor": "a33c9a7c226cecfafe591ec6b0130cdc438e9989185e1da83e20fd33f098e4c7"
+        },
+        "reports": [
+          "874eb26b2cdbe96ff4f7e840aa7de84b68e9430b88307c4620647780e4887284"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9280839716f8a0b66047fa3d40c23eb5252dcbab301af4a6c277b9ad3a95afba",
+        "reference_onednn": false,
+        "comparator_sha256": "7923e57fe7ba4db049248e4803ca4542d9d7e49b36b644f82b1867a161c7e074",
+        "restores": 1,
+        "learning_rates": [
+          0.0008,
+          2e-05
+        ],
+        "shared_parameters": 8,
+        "ppo_initial_differences": 0,
+        "restore_max_abs": [
+          [
+            2.8689881581556165e-08
+          ],
+          [
+            2.8689881581556165e-08
+          ],
+          [
+            2.8689881581556165e-08
+          ]
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-e4f17d8f4722",
+        "device": "cpu",
+        "source": "rllib/examples/offline_rl/offline_rl.py",
+        "source_sha256": "0dd063eab61e20921b1401a557efa5e585fb41dcf8f6b41569d0ad7232812997",
+        "profile": "cql",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          3.4570693969726562e-06,
+          2.384185791015625e-06,
+          1.5735626220703125e-05
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "0f0df9dd744d50f66db11cb57c6019ee5550b1de35d0c86cd6cc055f0fb0b990",
+        "inputs": {
+          "torch": "34d6b6ba8159bb7918e4585000be70d0a79cd1a26e7b03ae07ba52ba1daccf0b",
+          "torch-repeat": "22b34c5257f13d2ad7b17791c54048fefc8c68df00b4fbbad9b04c6119402e41",
+          "jittor": "777e073422441d9950883462372eaa72b8ffb5c51017da0bbe9995b989728cb1"
+        },
+        "reports": [
+          "dda51c88b2e228ba6433101c42d82c1e824c52ec157594dc17d2f094832fba7a"
+        ],
+        "batch": 256,
+        "fixture_sha256": "53b216bcbb1aec8822489faa68cfbd4ac87688ff055c806794c27605d4286cf9",
+        "reference_onednn": false,
+        "comparator_sha256": "fe7e230f81bac67fa508b2c8f98efb4e582f5e4d826d4ea2af5b816a29effaaa",
+        "unused_parameters": 6,
+        "optimizers": 4,
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-11db2d00e3ef",
+        "device": "cpu",
+        "source": "rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py",
+        "source_sha256": "b150c1e670d5d000f4fde1f90e51d94428dffb147c63051c16d974fd0d8a8fd6",
+        "profile": "appo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "AMD EPYC 7763 64-Core Processor",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.430511474609375e-06,
+          0.00018310546875,
+          7.62939453125e-06
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "654a44f73cd103d789f6b7d30caa2765cd89c9e09bad84c2d71af3193c931ea0",
+        "inputs": {
+          "torch": "b1ee9282f69df2f61a392c7895cce23c12249c756acf95b678c19f83ec5de069",
+          "torch-repeat": "146803f688fd712cf03ac669788ba8e71cfb0f1c3e77872870c38158cadd9b0f",
+          "jittor": "07cc18ebd68ebb3c900ce491919a8037337bb2110a6d484898b5c6c0199b82e0"
+        },
+        "reports": [
+          "be33ab08ca017b3139e091f43ef708d66072eaaf00843d4e6c249a502b4cf294"
+        ],
+        "batch": 64,
+        "fixture_sha256": "37a60a6f38c478c64973fb09b7cc842af4500fc116c131e57c672d854eae0ce2",
+        "reference_onednn": false,
+        "comparator_sha256": "3447bb85e796dcaca8790eae840334f1d65527884ddb5e69189dfa37a1cbdf38",
+        "reward_counts": [
+          63,
+          63,
+          63
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-11db2d00e3ef",
+        "device": "cuda",
+        "source": "rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py",
+        "source_sha256": "b150c1e670d5d000f4fde1f90e51d94428dffb147c63051c16d974fd0d8a8fd6",
+        "profile": "appo",
+        "workers": 1,
+        "dtype": "float32",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          1.9073486328125e-06,
+          0.000152587890625,
+          0.0001220703125
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": null,
+        "measurement_sha256": "654a44f73cd103d789f6b7d30caa2765cd89c9e09bad84c2d71af3193c931ea0",
+        "inputs": {
+          "torch": "8a9ea99af1489315d16fd24aef0185240de4b03ec99900f10d48607b8371c1c8",
+          "torch-repeat": "dd88a9622ec8c6dbc6338eddb4a402d912bed12fff38337f7fc1401b2813f87a",
+          "jittor": "65467b37e9c9c54df6b999aa9e727fba82480bb96c6efca6949b2187fec8f98c"
+        },
+        "reports": [
+          "8b61b67e2c32ec94285c9b1c4ca4df6fb033baa49f688f9385937c3f2e7055a9"
+        ],
+        "batch": 64,
+        "fixture_sha256": "37a60a6f38c478c64973fb09b7cc842af4500fc116c131e57c672d854eae0ce2",
+        "reference_onednn": false,
+        "comparator_sha256": "3447bb85e796dcaca8790eae840334f1d65527884ddb5e69189dfa37a1cbdf38",
+        "reward_counts": [
+          63,
+          63,
+          63
+        ],
+        "trajectory_passed": true
+      },
+      {
+        "task": "task-eda48d072fe8",
+        "device": "cuda",
+        "source": "rllib/examples/gpus/float16_training_and_inference.py",
+        "source_sha256": "4a19671b428f998db5d2dcf54cb18a7eff7c4ecd88b06d41b4b67f459af48109",
+        "profile": "ppo_iterations",
+        "workers": 1,
+        "dtype": "float16",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "fallback": 0,
+        "checkpoint": "none",
+        "max_abs": [
+          0.09170341491699219,
+          0.3007659912109375,
+          8.25
+        ],
+        "repeat_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_mismatch": {
+          "step": 1,
+          "field": "scaled_grad/encoder.actor_encoder.net.mlp.0.bias",
+          "max_abs": 0.00390625,
+          "count": 4
+        },
+        "measurement_sha256": "766b605adedf95150c67d7b90a35d4c84ee454363a321f86ee4ebf25f956291e",
+        "inputs": {
+          "torch": "7ace37dbdf837dba23f859b010555cbeb442f74b0b1395e1f3a57f1bb8c64835",
+          "torch-repeat": "0818b00d925e18fa027e9126b6b6c70ad1559c3a7551b1ab82ca72840b56efc6",
+          "jittor": "744acb573fed85ea61add9c16e7d2393d2ceca81bbfbb90b64d90854e79dd1fa"
+        },
+        "reports": [
+          "7ce59b8823b2bb74f2caea89aa905b8cc9a93628e255a2dea296809f79a60e09"
+        ],
+        "batch": 64,
+        "fixture_sha256": "9182e85e464e513bba631d4053ee28b517da65990d2d43d0a9e66acc891ae5ab",
+        "atol": 0.001,
+        "rtol": 0.01,
+        "scale": 1000,
+        "comparator_sha256": "31756023581406cc70710cd13c84de1f05e4b9de96ea61f1f9e0f5d226eafb82",
+        "entropy_dtype": [
+          "float16",
+          "float32"
+        ],
+        "unscaled_gradient_max_abs": [
+          6.103515625e-05,
+          6.103515625e-05,
+          0.0081787109375
+        ],
+        "updated_max_abs": [
+          0.000244140625,
+          0.0078277587890625,
+          0.0078125
+        ],
+        "trajectory_passed": false
       }
     ]
   }

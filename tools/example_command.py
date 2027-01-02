@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-import hashlib
+import sys
 import json
 from pathlib import Path
 import shlex
@@ -10,6 +10,10 @@ import shlex
 import l1_baseline
 from runtime import ROOT, verify_sources
 from support_matrix import tasks
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+from jittor_ray.commands import command
 
 
 def commands():
@@ -29,14 +33,6 @@ def commands():
                 raise ValueError(f"Duplicate arguments for {key}")
             records[key] = (hashes[key], shlex.split(row["arguments"]), row["setup"])
     return records
-
-
-def command(root, source, record):
-    expected, args, _ = record
-    path = root.resolve() / source
-    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-        raise ValueError(f"Source differs from the recorded Ray example: {source}")
-    return shlex.join(["python", str(path), *args])
 
 
 def main():

@@ -8,13 +8,15 @@ The offline example saves and restores a three-step model through Ray Train Torc
 
 ## Find a Ray example
 
-Use the [setup guide](docs/quickstart.en.md) to install the package and activate the Torch frontend. Look up a Ray filename or a task name from the checkout. The lookup does not start Ray.
+Use the [setup guide](docs/quickstart.en.md) to install the package and activate the Torch frontend. Look up a Ray filename or a task name from any directory. The lookup does not start Ray.
 
 ```bash
 jittor-ray find action_masking_rl_module.py --en
 jittor-ray find streaming_tutorial.py --device cuda --en
 jittor-ray doctor --runtime
 ```
+
+For [scripts with recorded arguments](docs/upstream-guide.en.md#arguments), set `RAY_ROOT` to the pinned Ray checkout and add `--ray-root "$RAY_ROOT"` to `find`. The installed package checks the script digest and prints the launch command. Paths under `examples/` refer to runnable workflows in the jittor-ray checkout. Reusable integrations are in [jittor_ray/](jittor_ray/).
 
 The [support table](docs/support.en.md) links each documented task to its instructions through **Run**. Device links open the measured configuration. Some entries require a different Jittor revision, a local dataset or explicit model settings. See [RLlib configuration](docs/rllib-config.en.md) for the opt-in activation resolver.
 
@@ -35,7 +37,7 @@ Excluding 11 external framework environment checks, cumulative passes are Jittor
 
 <!-- l1-coverage:end -->
 
-Cumulative results include explicit model configurations and offline inference. The [support matrix](docs/support.en.md) identifies the subset retested on the pinned build. [Official unit tests](docs/validation.en.md#unit-tests) and the [three-step training comparison](docs/validation.en.md#offline-training) are evaluated separately.
+Cumulative results include explicit model configurations and offline inference. The [support matrix](docs/support.en.md) identifies the subset retested on the pinned build. [Official unit tests](docs/validation.en.md#unit-tests) and the [three-step training comparison](docs/validation.en.md#offline-training) are evaluated separately. To compare a particular official example, follow the [training replay guide](docs/training.en.md).
 
 [Previous CPU run on `0a23c241`](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · Both backends passed 11/11 official tests. The three-step comparison matched across all 60 scalar observations.
 

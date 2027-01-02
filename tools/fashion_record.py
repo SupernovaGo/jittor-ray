@@ -12,9 +12,9 @@ from uuid import uuid4
 
 import numpy as np
 
-from .fashion import select_vision
+from jittor_ray.fashion import session, select_vision
 from .fashion_parity import RAW, contract, parameters, require, sha, validate_run, validate_step
-from .versions import CORE_COMMIT
+from jittor_ray.versions import CORE_COMMIT
 
 
 def bind(function, **overrides):
@@ -271,3 +271,19 @@ def record_run(backend, device, example, root):
     validate_run(run, spec, backend)
     with (root / "run.json").open("x", encoding="utf8") as stream:
         json.dump(run, stream, indent=2)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backend", choices=("jittor", "torch"), required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    parser.add_argument("--example", choices=("quickstart", "classification"), required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    with session(args.backend, args.device, args.example):
+        if args.example == "classification":
+            from ray.train.examples.pytorch.torch_quick_start import get_dataset
+            get_dataset()
+        record_run(args.backend, args.device, args.example, args.output.expanduser().resolve())
