@@ -36,6 +36,7 @@ python3.11 -m venv "$STATE/oracle"
 source "$STATE/oracle/bin/activate"
 python -m pip install -r requirements.txt
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install --no-deps .
 python examples/offline_training.py --backend torch --output "$STATE/oracle.json"
 python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/oracle.json" --output "$STATE/comparison.json"
 ```
@@ -59,11 +60,20 @@ The metadata check does not compile Jittor. The runtime check imports Torch, ver
 
 <a id="fashion"></a>
 
-## Run the two FashionMNIST training examples
+## Run FashionMNIST from the installed package
 
-The [launcher](../examples/train_fashion_mnist.py) selects the source tree below on the first torchvision import in each Jittor worker. On CPU the quickstart runs the original script with four workers. Classification runs the upstream training function for one epoch with two workers and a batch size of 64 per worker. The quickstart reads `/tmp/data` and classification reads `~/data`. The first download requires network access. Offline, place the extracted files under `FashionMNIST/raw/` in the respective directories.
+Training needs one environment. For comparison, prepare both environments at the top of this page and install the same jittor-ray build in each. Reserve eight CPUs on one Linux node. After installation these commands can run outside the checkout.
 
-Run these commands in the dedicated CPU environment with the shim enabled. For a reference run install a matching torchvision in a separate PyTorch environment and pass `--backend torch`. With CUDA configured, `--device cuda` runs both training functions with two workers and one GPU per worker.
+| Example | Training | With `--record` |
+|---|---|---|
+| `quickstart` | CPU runs the original Ray script including single-process and four-worker training. CUDA calls the original distributed training function with two workers | 64 images per worker, four workers on CPU or two on CUDA |
+| `classification` | The original training function trains and evaluates for one epoch with two workers, 64 images per worker and Dropout enabled | Two workers with 16 images each, Dropout disabled and SGD momentum retained |
+
+The first run downloads the dataset. For offline runs, put the extracted train and test images and labels under `/tmp/data/FashionMNIST/raw/`. Regular classification training reads `~/data/FashionMNIST/raw/`. Both recording modes use fixed training samples under `/tmp/data`. Temporary storage may be cleared between jobs.
+
+### Environment and training
+
+In the Jittor environment above, configure the torchvision source directory. The launcher selects this source before workers import torchvision. Custom scripts can reuse the same function.
 
 ```bash
 python -m pip install pillow tqdm filelock
@@ -73,40 +83,64 @@ if [ ! -d "$VISION_SOURCE" ]; then
     git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
 fi
 test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
-python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
-python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
 ```
-
-## Use FashionMNIST in Ray training workers
-
-The distributed training and image classification retests used Jittor `2f78cfaa`. Set `VISION_SOURCE` to the [torchvision source root](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) on storage accessible to each worker. It should contain the `torchvision/` directory. The retest used a Windows checkout with CRLF line endings.
-
-In the Jittor environment, load the Torch compatibility layer before selecting the vision package. Run this code before the first torchvision import in each process that uses it.
 
 ```python
-from pathlib import Path
-import os
-import sys
-
-
-def select_vision():
-    import torch
-
-    root = Path(os.environ["VISION_SOURCE"]).resolve()
-    sys.path.insert(0, str(root))
-    try:
-        import torchvision
-        from torchvision.datasets import FashionMNIST
-    finally:
-        sys.path.remove(str(root))
-    assert Path(torchvision.__file__).resolve() == root / "torchvision/__init__.py"
-    assert FashionMNIST.__module__ == "torchvision.datasets.mnist"
-
+import ray
+from jittor_ray.fashion import select_vision
 
 select_vision()
+ray.init(runtime_env={"worker_process_setup_hook": select_vision})
 ```
 
-For examples that create workers, register the setup function with `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` before running the example. Retests used local FashionMNIST data with training shuffling enabled. This setup covers dataset imports only. Offline object detection also used explicit bindings for Jittor NMS, batched NMS and RoIAlign.
+The commands below use CPU. Set `EXAMPLE=classification` for image classification.
+
+```bash
+export EXAMPLE=quickstart DEVICE=cpu RAY_TRAIN_V2_ENABLED=0
+jittor-ray find torch_quick_start.py --device "$DEVICE"
+jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE"
+```
+
+Use matching torchvision in the native environment. The following is for CPU. For CUDA 12.8 use the `cu128` index for both torch and torchvision.
+
+```bash
+python -m pip install pillow tqdm filelock
+python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE"
+```
+
+For CUDA, start in a fresh shell with exactly two visible devices, keeping the scheduler allocation. Set `DEVICE=cuda` in both environments. In Jittor keep the source, shim and vision settings above. Replace the CPU settings with the following and use a separate cache. Install the CUDA Toolkit and NCCL development libraries. Set `JT_BUILD_NCCL_INCLUDE_PATH` and `JT_BUILD_NCCL_LIB_PATH` for nonstandard NCCL locations.
+
+```bash
+export DEVICE=cuda JT_BACKEND=cuda JT_USE_CUDA=1 use_cuda=1
+export JITTOR_HOME="$STATE/cache/candidate-cuda"
+export JT_BUILD_USE_NCCL=1 JITTOR_TORCH_DISTRIBUTED_AUTO_INIT=1
+export JT_BUILD_NVCC_PATH="$(command -v nvcc)" nvcc_path="$(command -v nvcc)"
+```
+
+### Reproduce L2 and L3
+
+Use the same node and device configuration. Set the same `STATE`, `EXAMPLE`, `DEVICE` and `RAY_TRAIN_V2_ENABLED=0` in both shells. Use a fresh output directory each time. Keep the Jittor shim out of the native environment.
+
+**Native PyTorch environment, two independent runs**
+
+```bash
+OUT="$STATE/$EXAMPLE/$DEVICE"
+for role in torch torch-repeat; do
+    jittor-ray fashion --example "$EXAMPLE" --backend torch --device "$DEVICE" --record "$OUT/$role"
+done
+```
+
+**Jittor environment with `JITTOR_SOURCE_ROOT` set as above**
+
+```bash
+OUT="$STATE/$EXAMPLE/$DEVICE"
+jittor-ray fashion --example "$EXAMPLE" --backend jittor --device "$DEVICE" --record "$OUT/jittor"
+jittor-ray compare-fashion --reference "$OUT/torch" --repeat "$OUT/torch-repeat" \
+    --candidate "$OUT/jittor" --output "$OUT/comparison.json"
+```
+
+Recording calls the Ray training function with fixed initial weights and inputs, seed 2026 and one batch per worker per epoch for three updates. L2 compares first-step predictions, loss, input gradients and parameter gradients. L3 also checks all three updates and continuity between steps. Native runs must match exactly. Jittor uses an elementwise error limit of `1e-6 + 1e-5 × |reference|`. Inspect `l2`, `l3` and `errors` in `comparison.json`. A failed check exits nonzero. These three steps do not establish convergence, performance or checkpoint recovery.
 
 <a id="detection"></a>
 

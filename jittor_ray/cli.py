@@ -26,7 +26,12 @@ def find(query, device, en):
         for target, args in options.items():
             if device and device != target:
                 continue
-            if args is not None:
+            if guide == "quickstart#fashion":
+                example = entry.split()[-1]
+                cmd = f"jittor-ray fashion --example {example} --backend jittor --device {target}"
+                print(" ", cmd)
+                print(" ", cmd + f' --record "$STATE/{example}/{target}/jittor"')
+            elif args is not None:
                 print(f'  python tools/example_command.py --ray-root "$RAY_ROOT" --device {target} {shlex.quote(path)}')
                 if args[1]:
                     print("  setup:", args[1])
@@ -78,7 +83,22 @@ def main():
     lookup.add_argument("--en", action="store_true")
     check = subs.add_parser("doctor", help="Inspect installed distributions and environment")
     check.add_argument("--runtime", action="store_true", help="Import Ray and Torch to verify the active frontend")
+    fashion = subs.add_parser("fashion", help="Run a Ray Train FashionMNIST example")
+    fashion.add_argument("--example", choices=("quickstart", "classification"), default="quickstart")
+    fashion.add_argument("--backend", choices=("jittor", "torch"), required=True)
+    fashion.add_argument("--device", choices=("cpu", "cuda"), required=True)
+    fashion.add_argument("--record", metavar="DIR", help="Record three fixed updates in a new directory")
+    compare = subs.add_parser("compare-fashion", help="Verify two native recordings and one Jittor recording")
+    for name in ("reference", "repeat", "candidate", "output"):
+        compare.add_argument("--" + name, required=True)
     args = parser.parse_args()
+    if args.command == "fashion":
+        from .fashion import run
+        run(args.backend, args.device, args.example, args.record)
+        return 0
+    if args.command == "compare-fashion":
+        from .fashion_parity import compare
+        return compare(args.reference, args.repeat, args.candidate, args.output)
     if args.command == "doctor":
         return doctor(args.runtime)
     if not args.query.strip() or not find(args.query, args.device, args.en):

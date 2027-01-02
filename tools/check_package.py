@@ -37,6 +37,8 @@ def main():
             assert all(name.startswith("jittor_ray/") or ".dist-info/" in name for name in files)
             assert any(name.endswith("/LICENSE") for name in files)
             assert "jittor_ray/_examples.py" in files
+            assert {"jittor_ray/fashion.py", "jittor_ray/fashion_record.py",
+                    "jittor_ray/fashion_parity.py"} <= set(files)
         target = tmp / "site"
         subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
                         "--target", str(target), str(wheel)], cwd=tmp, check=True)
@@ -49,6 +51,10 @@ assert ep["jittor_ray"].group == "jittor.module_patches"
 assert ep["jittor_ray"].load().__name__ == "register"
 sys.argv = ["jittor-ray", "find", "ax_example.py", "--device", "cpu"]
 assert ep["jittor-ray"].load()() == 0
+sys.argv = ["jittor-ray", "find", "torch_quick_start.py", "--device", "cuda"]
+assert ep["jittor-ray"].load()() == 0
+from jittor_ray.fashion import SOURCES
+assert len(SOURCES) == 2
 assert not {"torch", "ray", "jittor"} & set(sys.modules)
 """, str(target)], cwd=tmp, check=True)
         print("Checked wheel, isolated CLI, entry point and upstream sdist contents")
